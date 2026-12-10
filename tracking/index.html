@@ -1517,6 +1517,27 @@ body.locked #view,body.locked .rail,body.locked .tabbar,body.locked .mtop,body.l
 .ndp .ne .nem{font-size:30px}
 .recw{display:flex;flex-direction:column;gap:7px;padding:11px 13px;border-radius:14px;background:var(--s1);border:1px solid var(--line2)}
 @media (prefers-reduced-motion:reduce){.nd:hover .nc::after,.nd:focus-visible .nc::after{animation:none}.nd:hover{transform:none}}
+
+/* ---------- AGENDA : voyages, rendez-vous, échéances ---------- */
+.evl{display:flex;flex-direction:column;gap:8px}
+.evc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border-radius:16px;background:var(--s1);border:1px solid var(--line2)}
+.evc.run{border-color:var(--acc);background:var(--acc-s)}
+.evc.old{opacity:.52}
+.evc .eve{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--s3);font-size:20px}
+.evc .evt{font:700 14px/1.25 var(--disp)}
+.evc .evm{font:500 11.5px/1.4 var(--body);color:var(--mut)}
+.evc .evr{display:flex;align-items:center;gap:8px}
+.evc .evd{font:700 11px var(--mono);color:var(--acc);white-space:nowrap}
+.evc .evd b{font-size:16px}
+.evstrip{display:flex;flex-wrap:wrap;gap:8px}
+.evb{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:var(--acc-s);border:1px solid var(--acc);color:var(--fg);font:650 12px var(--body);cursor:pointer}
+.evb b{font-size:14px}
+.evb small{font:600 10px var(--mono);color:var(--mut)}
+.qev{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font:650 12px var(--body);cursor:pointer;max-width:100%}
+.qev i{font-style:normal;font-size:14px}
+.qev b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qev span{font:600 10.5px var(--mono);opacity:.78;white-space:nowrap}
+.qev:hover{background:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -1790,6 +1811,7 @@ const DOC_DEF = {
   coach: () => ({msgs:[], journal:[]}),
   phys: () => ({meals:MEAL_SEED.map(m => ({...m}))}),
   journal: () => ({folders:[{id:"jf1", n:"Débriefs du soir", e:"🌙"}, {id:"jf2", n:"Vider ma tête", e:"🧠"}, {id:"jf3", n:"Idées", e:"💡"}, {id:"jf4", n:"Dîn", e:"🕌"}, {id:"jf5", n:"Lilia & famille", e:"💛"}], notes:[]}),
+  agenda: () => ({events:[]}),
   meta: () => ({}),
   game: () => ({seen:{}, rseen:{}, rewards:REWARDS_SEED.map((r, i) => ({id:"rw" + i, ...r, claimedAt:null}))}),
   din: () => ({favs:{}, mine:[], khatma:0}),
@@ -2013,9 +2035,15 @@ function fixKL(){
   S.store.meta = {...(S.store.meta || {}), klFix:Date.now()}; persist("meta");
   if (n) render();
 }
+function fixEV(){ // son départ au Maroc, posé une seule fois ; s'il le retire, il ne revient pas
+  if (S.store.meta && S.store.meta.evFix) return;
+  if (!doc("agenda").events.length) mut("agenda", a => { a.events = [{id:uid(), t:"Départ au Maroc", d1:"2026-12-14", d2:null, kind:"voyage", note:""}]; }, false);
+  S.store.meta = {...(S.store.meta || {}), evFix:Date.now()}; persist("meta");
+}
 let migrating = false;
 async function migrate(){
   fixKL();
+  fixEV();
   if (migrating || (S.store.meta && S.store.meta.migrated)) return;
   migrating = true;
   const olds = [...S.legacy];
@@ -2684,6 +2712,7 @@ function viewToday(){
     <div class="qtop">
       <div class="wm" aria-label="Transcendation">TRANSCEN<span>DATION</span></div>
       <div class="js">${esc(cap(longDate(today)))} · jour ${Math.max(0, Math.min(dn, NDAYS))}/${NDAYS} · <b>J−${j}</b> avant le 30.04.2027</div>
+      ${(e1 => e1 ? `<button class="qev" data-evgo="1"><i>${evKind(e1).e}</i><b>${esc(e1.t)}</b><span>${esc(evWhen(e1, today))}</span></button>` : "")(nextEv())}
     </div>
     <div class="qcap" data-go="money">
       <div class="k">${esc(cap1.lieu)} · ${esc(cap1.quand)}</div>
@@ -2866,9 +2895,52 @@ function calendar(cols, opts = {}){
 function goalsEditor(list, scope){
   return list.map((g, i) => `<div class="goal"><span class="n">${i + 1}</span><input class="in grow" id="${scope}-g${i}" data-goal="${scope}" data-gi="${i}" value="${esc(g.t)}" placeholder="Objectif n°${i + 1}">${cbx(`${scope}-gc${i}`, g.done, null, `data-gdone="${scope}" data-gi="${i}" aria-label="Atteint"`)}</div>`).join("");
 }
+/* ---------- AGENDA : voyages, rendez-vous, échéances ---------- */
+const EV_KIND = {voyage:{l:"Voyage", e:"✈️"}, rdv:{l:"Rendez-vous", e:"📍"}, ech:{l:"Échéance", e:"⏳"}, perso:{l:"Perso", e:"💛"}};
+const evKind = e => EV_KIND[e.kind] || EV_KIND.perso;
+const evAll = () => (doc("agenda").events || []).slice().sort((a, b) => (a.d1 || "").localeCompare(b.d1 || ""));
+const evEnd = e => e.d2 || e.d1;
+const evIn = (e, k) => e.d1 <= k && k <= evEnd(e);
+const evRange = e => e.d2 && e.d2 !== e.d1 ? `du ${shortDate(e.d1)} au ${shortDate(e.d2)}` : shortDate(e.d1);
+const nextEv = () => { const t = logicalToday(); return evAll().find(e => evEnd(e) >= t) || null; };
+const evWhen = (e, today) => evIn(e, today) ? "en cours" : (n => n === 0 ? "aujourd'hui" : n === 1 ? "demain" : `dans ${n} jours`)(diffDays(today, e.d1));
+function viewAgenda(sg){
+  const today = logicalToday(), all = evAll();
+  const up = all.filter(e => evEnd(e) >= today), past = all.filter(e => evEnd(e) < today).reverse().slice(0, 12);
+  const card = (e, old) => { const k = evKind(e), n = diffDays(today, e.d1), run = evIn(e, today);
+    return `<div class="evc${old ? " old" : run ? " run" : ""}"><span class="eve">${k.e}</span>
+      <div style="min-width:0"><div class="evt">${esc(e.t)}</div><div class="evm">${esc(k.l)} · ${esc(evRange(e))}${e.note ? ` · ${esc(e.note)}` : ""}</div></div>
+      <div class="evr">${old ? `<span class="small mut">passé</span>` : run ? `<span class="pill ok">en cours</span>` : `<span class="evd num"><b>${n}</b> ${n > 1 ? "jours" : n === 1 ? "jour" : "aujourd'hui"}</span>`}<button class="ib sm bare del" data-evdel="${esc(e.id)}" aria-label="Retirer">${ic("x")}</button></div></div>`; };
+  $("view").innerHTML = `${head("Agenda", "Ce qui <em>arrive</em>", sg)}
+    <section class="card rise" style="--d:1"><div class="ch"><h3 class="h sm">À venir</h3><span class="pill num">${up.length}</span></div>
+      <div class="evl">${up.map(e => card(e, false)).join("") || `<div class="emptyx">Rien de calé. Ajoute tes voyages, tes rendez-vous et tes échéances : ils apparaissent dans ta semaine et en haut du QG.</div>`}</div></section>
+    <div class="g2 rise" style="--d:2">
+      <section class="card"><h3 class="h sm">Ajouter une date</h3>
+        <form class="stack" style="gap:10px" data-evadd="1"><input class="in" id="ev-t" placeholder="Départ au Maroc, RDV banque, fin d'essai…" autocomplete="off">
+          <div class="row wrap" style="gap:8px"><input class="in" type="date" id="ev-a" value="${today}" style="flex:1 1 150px" aria-label="Date de début"><input class="in" type="date" id="ev-b" style="flex:1 1 150px" aria-label="Date de fin, facultative"><select class="in" id="ev-k" style="flex:1 1 150px" aria-label="Type">${Object.keys(EV_KIND).map(k => `<option value="${k}">${esc(EV_KIND[k].e)} ${esc(EV_KIND[k].l)}</option>`).join("")}</select></div>
+          <input class="in" id="ev-n" placeholder="Note : vol, adresse, qui, combien">
+          <button class="btn pri" type="submit">Ajouter à l'agenda</button></form>
+        <span class="small mut">La date de fin ne sert qu'à ce qui dure : un voyage, un salon, un déplacement.</span></section>
+      <section class="card"><h3 class="h sm">Déjà passé</h3><div class="evl">${past.map(e => card(e, true)).join("") || `<div class="emptyx">Rien derrière toi pour l'instant.</div>`}</div></section></div>`;
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-evdel],[data-evgo]"); if (!el) return;
+  S.acted = Date.now();
+  if (el.dataset.evgo){ closeSheet(); S.view = "plan"; S.sub.plan = "ev"; render(); window.scrollTo({top:0}); return; }
+  const id = el.dataset.evdel;
+  mut("agenda", a => { a.events = (a.events || []).filter(x => x.id !== id); }); toast("Retiré de l'agenda.");
+});
+document.addEventListener("submit", e => {
+  const f = e.target; if (!f.dataset || !f.dataset.evadd) return; e.preventDefault(); e.stopPropagation(); S.acted = Date.now();
+  const t = valOf("ev-t"); if (!t){ toast("Il faut un titre."); return; }
+  const a = valOf("ev-a") || logicalToday(); let b = valOf("ev-b") || null; if (b && b < a) b = null;
+  mut("agenda", ag => { ag.events = [...(ag.events || []), {id:uid(), t, d1:a, d2:b, kind:valOf("ev-k") || "perso", note:valOf("ev-n")}]; });
+  toast("Ajouté à l'agenda.");
+}, true);
 function viewPlan(){
   const sub = S.sub.plan;
-  const sg = seg([["week","Ma semaine"],["day","Préparer un jour"],["type","Semaine type"]], sub, "data-psub");
+  const sg = seg([["week","Ma semaine"],["ev","À venir"],["day","Préparer un jour"],["type","Semaine type"]], sub, "data-psub");
+  if (sub === "ev") return viewAgenda(sg);
   if (sub === "day") return viewDay(sg);
   if (sub === "type") return viewType(sg);
   return viewWeek(sg);
@@ -2899,6 +2971,7 @@ function viewWeek(sg){
       <div class="row"><button class="ib" data-act="prevWeek" aria-label="Semaine précédente">${ic("left")}</button><span class="h" style="font-size:24px">${esc(title)}</span><button class="ib" data-act="nextWeek" aria-label="Semaine suivante">${ic("right")}</button>${wk !== mondayOf(today) ? `<button class="btn sm" data-act="thisWeek">Cette semaine</button>` : ""}</div>
       <button class="btn pri" data-open="${addDays(today, 1)}">Préparer demain ${ic("arrow")}</button>
     </div>
+    ${(ws => ws.length ? `<div class="evstrip rise" style="--d:2">${ws.map(ev => `<button class="evb" data-evgo="1"><b>${evKind(ev).e}</b>${esc(ev.t)}<small>${esc(evRange(ev))}</small></button>`).join("")}</div>` : "")(evAll().filter(ev => days.some(k => evIn(ev, k))))}
     <div class="rise" style="--d:2">${calendar(cols, {now:true, foot:true})}</div>
     <div class="legend rise" style="--d:3">${FAM_ORDER.filter(f => f !== "mer" || MER()).map(f => `<span><i style="--fc:${fc(f)}"></i>${FAM[f].l}</span>`).join("")}<span class="mut">· Seuls les jours validés s'affichent.</span></div>
     <div class="card rise" style="--d:3"><div class="ch"><h3 class="h">Bilan de la semaine</h3></div>
@@ -4382,7 +4455,7 @@ document.addEventListener("click", e => {
     mut("growth", gr => { gr.logs = [...(gr.logs || []), {date:today, node, min:+ds.practice, ts:Date.now()}]; });
     const after = nodeLv(nodeXP(nn, g()));
     if (after > before) skillUp(nn, after, e);
-    else notify({e:"\U0001f9e0", t:"Pratique not\u00e9e", b:`${ds.practice} min \u00b7 ${nn.n}`, xp:`+${ds.practice} XP`}); }
+    else notify({e:"🧠", t:"Pratique not\u00e9e", b:`${ds.practice} min \u00b7 ${nn.n}`, xp:`+${ds.practice} XP`}); }
   else if (ds.rec){ const v = num(valOf("rec-" + ds.rec));
     if (!v || v < 0){ toast("Entre ton record."); const i = $("rec-" + ds.rec); if (i) i.focus(); return; }
     const nn = TREE.flatMap(b => b.nodes).find(n => n.id === ds.rec) || {}, rc = nn.rec || {r:1, u:""}, old = +(doc("growth").recs || {})[ds.rec] || 0;

@@ -1538,6 +1538,8 @@ body.locked #view,body.locked .rail,body.locked .tabbar,body.locked .mtop,body.l
 .qev b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qev span{font:600 10.5px var(--mono);opacity:.78;white-space:nowrap}
 .qev:hover{background:rgba(255,255,255,.14)}
+/* une carte qui porte une photo n'a plus besoin de l'emoji géant en fond : on garde le voile, on retire la lettre */
+.vt:has(img)::before{content:"";inset:0}
 </style>
 </head>
 <body>
@@ -2035,6 +2037,13 @@ function fixKL(){
   S.store.meta = {...(S.store.meta || {}), klFix:Date.now()}; persist("meta");
   if (n) render();
 }
+function fixIMG(){ // les photos du vision board, posées une seule fois ; les siennes priment toujours
+  if (S.store.meta && S.store.meta.imgFix) return;
+  const vs = S.store.vision; let c = 0;
+  if (vs) (vs.tiles || []).forEach(t => { const p = VISION_IMG[t.t]; if (p && !t.url && !t.img){ t.url = unsp(p); c++; } });
+  if (c){ persist("vision"); render(); }
+  S.store.meta = {...(S.store.meta || {}), imgFix:Date.now()}; persist("meta");
+}
 function fixEV(){ // son départ au Maroc, posé une seule fois ; s'il le retire, il ne revient pas
   if (S.store.meta && S.store.meta.evFix) return;
   if (!doc("agenda").events.length) mut("agenda", a => { a.events = [{id:uid(), t:"Départ au Maroc", d1:"2026-12-14", d2:null, kind:"voyage", note:""}]; }, false);
@@ -2043,6 +2052,7 @@ function fixEV(){ // son départ au Maroc, posé une seule fois ; s'il le retire
 let migrating = false;
 async function migrate(){
   fixKL();
+  fixIMG();
   fixEV();
   if (migrating || (S.store.meta && S.store.meta.migrated)) return;
   migrating = true;
@@ -2359,6 +2369,21 @@ const PASSIONS_SEED = [
 ];
 
 /* ---------- vision board ---------- */
+/* Photos libres de droits (Unsplash). Licence : usage libre, sans autorisation
+   ni attribution obligatoire. On ne pose une photo que sur une carte qui n'en a pas. */
+const unsp = id => `https://images.unsplash.com/photo-${id}?w=640&q=60&auto=format&fit=crop`;
+const VISION_IMG = {
+  "Lilia arrête de travailler":"1724582586529-62622e50c0b3",
+  "Kuala Lumpur au 31 décembre":"1597148543182-830ef7bbb904",
+  "Mercedes-AMG CLE 53":"1617814086906-d847a8bc6fca",
+  "90 kg":"1674834726923-3ba828d37846",
+  "L'agence à 30k/mois":"1517245386807-bb43f82c33c4",
+  "Être père":"1644941002474-6ee8ab0ee8cb",
+  "Hawaï":"1765062122442-29cb50509c47",
+  "L'Algérie, fier":"1595168318069-217391d91943",
+  "Le grand bureau tech":"1603481546238-487240415921",
+  "100 000 € de CA en 2027":"1760301269447-fbc82b5a8d14",
+};
 const VISION_SEED = [
   {e:"💍", t:"Lilia arrête de travailler", s:"Le deal avant le 30 avril", vb:"linear-gradient(150deg,#1A1F12,#4C5E12)", metric:"manual"},
   {e:"✈️", t:"Kuala Lumpur au 31 décembre", s:"10 000 € encaissés", vb:"linear-gradient(150deg,#080B14,#5E4A12)", metric:"cash", target:10000, tall:1},
@@ -2370,7 +2395,7 @@ const VISION_SEED = [
   {e:"🇩🇿", t:"L'Algérie, fier", s:"Rentrer avec une réussite à raconter", vb:"linear-gradient(150deg,#06301B,#0E6B3A)", metric:"manual"},
   {e:"🖥️", t:"Le grand bureau tech", s:"Hardware, software, projets", vb:"linear-gradient(150deg,#0E0F1A,#25306B)", metric:"manual"},
   {e:"🏆", t:"100 000 € de CA en 2027", s:"L'année du businessman", vb:"linear-gradient(150deg,#1F1A06,#6B5A0E)", metric:"manual"},
-];
+].map(t => VISION_IMG[t.t] ? {...t, url:unsp(VISION_IMG[t.t])} : t);
 const GOALS_SEED = [
   {h:"court", t:"2 000 € encaissés cette semaine", m:"weekCash", v:2000},
   {h:"court", t:"10 RDV Meridia validés cette semaine", m:"meridiaWeek", v:10},
@@ -4512,10 +4537,10 @@ function viewVision(){
   if (sg === "board"){
     body = `<div class="vgrid rise" style="--d:1">${vs.tiles.map(t => { const mt = t.metric && t.metric !== "manual" ? metricOf(t.metric, t.target) : null, p = mt ? Math.max(0, Math.min(100, mt.cur / Math.max(1, mt.goal) * 100)) : 0, src = t.url || (t.img ? "/_blob/" + t.img : "");
       return `<article data-e="${esc(t.e || "")}" class="vt lift${t.tall ? " tall" : ""}" style="--vb:${esc(t.vb || "linear-gradient(150deg,#080B14,#2A3313)")}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ""}<span class="ve">${esc(t.e || "✨")}</span>
-        <div class="vact"><label class="vimg" title="Ajouter ta photo"><input type="file" accept="image/*" data-vimg="${esc(t.id)}" hidden><span style="width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer">${ic("upload")}</span></label><button data-vdel="${esc(t.id)}" aria-label="Retirer">${ic("x")}</button></div>
+        <div class="vact"><label class="vimg" title="Ajouter ta photo"><input type="file" accept="image/*" data-vimg="${esc(t.id)}" hidden><span style="width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer">${ic("upload")}</span></label><button data-vurl="${esc(t.id)}" aria-label="Photo par lien" title="Coller le lien d'une photo">${ic("edit")}</button><button data-vdel="${esc(t.id)}" aria-label="Retirer">${ic("x")}</button></div>
         <div class="vtt">${esc(t.t)}</div>${t.s ? `<div class="vs">${esc(t.s)}</div>` : ""}${mt ? `<div class="vbar"><i style="width:${p}%"></i></div><div class="vs num">${esc(mt.txt)}</div>` : ""}</article>`; }).join("")}</div>
       <section class="card rise" style="--d:2"><h3 class="h sm">Ajouter un rêve</h3><form class="form" data-vadd="1" style="flex-wrap:wrap"><input class="in" id="v-e" placeholder="✨" maxlength="4" style="flex:0 0 64px;text-align:center"><input class="in" id="v-t" placeholder="Ex. Une semaine à Hawaï avec Lilia" autocomplete="off" style="flex:2 1 240px"><input class="in" id="v-s" placeholder="Pourquoi, ou quand" autocomplete="off" style="flex:1 1 200px"><button class="btn pri" type="submit">Ajouter</button></form>
-        <span class="small mut">Ajoute tes propres photos sur chaque carte (icône en haut à droite) : ta CLE 53, Hawaï, l'Algérie…</span></section>`;
+        <span class="small mut">Chaque carte a une photo. Remplace-la par la tienne avec le crayon en haut à droite : colle le lien d'une de tes photos, et elle prend la place.</span></section>`;
   } else if (sg === "goals"){
     const H3 = [["court","Court terme","Cette semaine"],["moyen","Moyen terme","D'ici fin décembre"],["long","Long terme","Le 30 avril et au-delà"]];
     body = `<div class="hz rise" style="--d:1">${H3.map(([h, l, s]) => `<section class="card hzc"><div><div class="k">${esc(s)}</div><h3 class="h">${esc(l)}</h3></div>
@@ -4546,10 +4571,12 @@ function viewPassions(){
     </div>`;
 }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-vseg],[data-vdel],[data-gtog],[data-gdel2],[data-pstar],[data-pdel]"); if (!el) return;
+  const el = e.target.closest("[data-vseg],[data-vdel],[data-vurl],[data-gtog],[data-gdel2],[data-pstar],[data-pdel]"); if (!el) return;
   const ds = el.dataset; S.acted = Date.now();
   if (ds.vseg){ S.sub.vision = ds.vseg; render(); }
   else if (ds.vdel) mut("vision", v => { v.tiles = v.tiles.filter(t => t.id !== ds.vdel); });
+  else if (ds.vurl){ const u = prompt("Colle le lien d'une photo (clic droit sur l'image → Copier le lien de l'image). Vide = retirer la photo.", ""); if (u === null) return;
+    mut("vision", v => { const t = v.tiles.find(x => x.id === ds.vurl); if (t){ t.url = u.trim(); t.img = null; } }); toast(u.trim() ? "Photo changée." : "Photo retirée."); }
   else if (ds.gtog) mut("vision", v => { const x = v.goals.find(y => y.id === ds.gtog); if (x){ x.done = !x.done; if (x.done) notify({e:"🎯", t:"Objectif atteint", b:x.t, cls:"gold"}); } });
   else if (ds.gdel2) mut("vision", v => { v.goals = v.goals.filter(y => y.id !== ds.gdel2); });
   else if (ds.pstar) mut("passions", p => { const x = p.items.find(y => y.id === ds.pstar); if (x) x.star = !x.star; });

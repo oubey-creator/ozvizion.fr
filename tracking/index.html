@@ -1493,6 +1493,30 @@ body.locked #view,body.locked .rail,body.locked .tabbar,body.locked .mtop,body.l
 .logo.wm2 i{font-style:normal;color:var(--acc)}
 .mtop .logo.wm2{font-size:14px;letter-spacing:.01em}
 @media (max-width:400px){ .mtop .logo.wm2{font-size:12.5px;letter-spacing:0} }
+
+/* ---------- SKILL TREE : icônes dessinées, anneau animé au survol, records ---------- */
+@keyframes nspin{to{transform:rotate(360deg)}}
+.nd{transition:transform .2s ease}
+.nd:hover{transform:translateY(-2px)}
+.nd .nc svg{position:relative;width:27px;height:27px}
+.nd .nc .nem{position:relative;font-size:24px}
+.nd .nc::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .22s ease;
+  background:conic-gradient(from 0deg,transparent 0 58%,var(--acc) 84%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
+.nd:hover .nc::after,.nd:focus-visible .nc::after{opacity:.95;animation:nspin 2.4s linear infinite}
+.nd.max .nc::after{background:conic-gradient(from 0deg,transparent 0 58%,var(--gold) 84%,transparent 100%)}
+.nd .nn{transition:color .2s ease}
+.nd:hover .nn{color:var(--acc)}
+.nd.lock .nc svg{opacity:.7}
+.br .bh .bi{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--s3);color:var(--acc)}
+.br .bh .bi svg{width:20px;height:20px}
+.br .bh .bi .nem{font-size:18px}
+.atag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font:700 8.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;font-style:normal;vertical-align:1px;background:var(--acc-s);color:var(--acc)}
+.atag.rec{background:var(--s3);color:var(--mut)}
+.ndp .ne svg{width:32px;height:32px}
+.ndp .ne .nem{font-size:30px}
+.recw{display:flex;flex-direction:column;gap:7px;padding:11px 13px;border-radius:14px;background:var(--s1);border:1px solid var(--line2)}
+@media (prefers-reduced-motion:reduce){.nd:hover .nc::after,.nd:focus-visible .nc::after{animation:none}.nd:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1589,7 +1613,7 @@ const SECTIONS = [
   ["today","QG","Chaque jour"],["plan","Agenda","Chaque jour"],["biz","Prospection","Chaque jour"],["din","Dîn","Chaque jour"],["body","Physique","Chaque jour"],
   ["prog","Progression","Suivre"],["game","Trophées","Suivre"],["dash","Dashboard","Suivre"],["money","Cash","Suivre"],["content","Contenu","Suivre"],
   ["tasks","Missions","Quand tu veux"],["coach","Coach","Quand tu veux"],["mind","Mental","Quand tu veux"],["journal","Journal","Quand tu veux"],
-  ["vision","Vision","Quand tu veux"],["passions","Passions","Quand tu veux"],["skills","Compétences","Quand tu veux"],["books","Livres","Quand tu veux"],
+  ["vision","Vision","Quand tu veux"],["passions","Passions","Quand tu veux"],["skills","Skill tree","Quand tu veux"],["books","Livres","Quand tu veux"],
 ];
 const TABS = [["today","QG","today"],["plan","Agenda","plan"],["biz","Prospect.","biz"],["din","Dîn","din"],["more","Plus","more"]];
 
@@ -1769,7 +1793,7 @@ const DOC_DEF = {
   meta: () => ({}),
   game: () => ({seen:{}, rseen:{}, rewards:REWARDS_SEED.map((r, i) => ({id:"rw" + i, ...r, claimedAt:null}))}),
   din: () => ({favs:{}, mine:[], khatma:0}),
-  growth: () => ({xp:{}, logs:[], ratings:{}, sel:"cold"}),
+  growth: () => ({xp:{}, logs:[], ratings:{}, recs:{}, sel:"cold"}),
   vision: () => ({tiles:VISION_SEED.map((t, i) => ({id:"v" + i, ...t})), goals:GOALS_SEED.map((g, i) => ({id:"g" + i, done:false, ...g})), why:""}),
   passions: () => ({items:PASSIONS_SEED.map(([cat, e, t, star], i) => ({id:"ps" + i, cat, e, t, star:!!star, why:""})), ideal:""}),
   content: () => ({accounts:ACCOUNTS_SEED.map(a => ({...a, f:a.f.slice()})), hooks:[], likes:{}, hype:{start:null, done:{}, days:HYPE_SEED.map(h => ({...h}))}, places:Object.fromEntries(DEPS.map(d => [d, {cap:1, taken:0}])), leads:{}}),
@@ -2335,43 +2359,43 @@ const GOALS_SEED = [
 /* ---------- arbre de compétences ---------- */
 const SKILL_LV = [0, 60, 200, 500, 1000, 2000];
 let TREE = [
-  {id:"vente", n:"Vente", e:"📞", nodes:[
+  {id:"vente", n:"SALES", e:"📞", nodes:[
     {id:"cold", n:"Cold call", e:"📞", auto:"calls", d:"Ouvrir un appel, passer le barrage, garder la main."},
     {id:"obj", n:"Objections", e:"🛡️", auto:"objections", d:"Répondre à « pas le temps », « trop cher », « déjà essayé » sans pousser."},
     {id:"set", n:"Setting", e:"🎯", auto:"rdv", d:"Qualifier et poser un RDV qui sera honoré."},
     {id:"close", n:"Closing", e:"🤝", auto:"closing", d:"Mener l'appel de closing jusqu'à la décision."},
     {id:"nego", n:"Négociation", e:"💎", d:"Tenir ton prix, proposer, conclure."}]},
-  {id:"acq", n:"Acquisition", e:"🎯", nodes:[
+  {id:"acq", n:"ACQUISITION", e:"🎯", nodes:[
     {id:"meta", n:"Meta Ads", e:"📣", d:"Campagnes Facebook et Instagram pour artisans."},
     {id:"gads", n:"Google Ads", e:"🔎", d:"Recherche locale : dépannage, IRVE, tableau électrique."},
     {id:"lp", n:"Landing pages", e:"🧲", d:"Une page, une offre, un formulaire."},
     {id:"track", n:"Tracking", e:"📊", d:"Pixel, conversions, coût par lead, coût par chantier."},
     {id:"crm", n:"CRM & automatisation", e:"⚙️", d:"Le lead arrive, il est rappelé en 5 minutes."}]},
-  {id:"cont", n:"Contenu", e:"🎬", nodes:[
+  {id:"cont", n:"CONTENT", e:"🎬", nodes:[
     {id:"hook", n:"Hooks & scripts", e:"🪝", auto:"scripts", d:"La première phrase qui arrête le pouce."},
     {id:"tourn", n:"Tournage", e:"🎥", auto:"shot", d:"Lumière, son, cadrage au téléphone."},
     {id:"mont", n:"Montage vidéo", e:"✂️", auto:"published", d:"Rythme, sous-titres, coupes."},
     {id:"story", n:"Storytelling", e:"📖", d:"Raconter ton parcours, du terrain à l'agence."},
     {id:"brand", n:"Marque perso", e:"⭐", auto:"followers", d:"Qu'on te reconnaisse et qu'on te DM."}]},
-  {id:"tech", n:"Tech & IA", e:"🤖", nodes:[
+  {id:"tech", n:"TECH & AI", e:"🤖", nodes:[
     {id:"html", n:"HTML & CSS", e:"🧱", d:"Construire une page proprement."},
     {id:"js", n:"JavaScript", e:"⚡", d:"Rendre une page vivante."},
     {id:"wf", n:"Automatisations", e:"🔁", d:"Workflows qui travaillent pendant que tu appelles."},
     {id:"ia", n:"Agents IA", e:"🧠", d:"Des assistants qui prospectent et qualifient."},
     {id:"web", n:"Projets réels", e:"🚀", d:"Sites et outils livrés à de vrais clients."}]},
-  {id:"design", n:"Design", e:"🎨", nodes:[
+  {id:"design", n:"DESIGN", e:"🎨", nodes:[
     {id:"canva", n:"Canva", e:"🖌️", d:"Visuels rapides et propres."},
     {id:"ps", n:"Photoshop", e:"🖼️", d:"Retouche et montages."},
     {id:"soc", n:"Visuels réseaux", e:"📱", d:"Carrousels, miniatures, stories."},
     {id:"brandg", n:"Branding", e:"🏷️", d:"Une identité qui inspire confiance."},
     {id:"crea", n:"Créas pub", e:"🧪", d:"Des visuels qui font cliquer les bons artisans."}]},
-  {id:"biz", n:"Business", e:"💼", nodes:[
+  {id:"biz", n:"COMPANY", e:"💼", nodes:[
     {id:"orga", n:"Organisation", e:"🗓️", auto:"prepared", d:"La journée préparée la veille, tenue le lendemain."},
     {id:"fin", n:"Finance", e:"💶", auto:"cashlog", d:"Trésorerie, marge, dettes, réserve."},
     {id:"recru", n:"Recruter", e:"🧑‍💼", d:"Trouver un setter puis un closer."},
     {id:"mgmt", n:"Manager", e:"🧭", d:"Fixer les objectifs, suivre les chiffres chaque semaine."},
     {id:"deleg", n:"Déléguer", e:"🦅", d:"Te sortir des tâches pour piloter."}]},
-  {id:"mental", n:"Mental", e:"🧠", nodes:[
+  {id:"mental", n:"EDGE", e:"🧠", nodes:[
     {id:"disc", n:"Discipline", e:"🔥", auto:"streak", d:"Tenir quand l'envie n'est pas là."},
     {id:"focus", n:"Focus", e:"🎯", d:"Une chose à la fois, téléphone retourné."},
     {id:"conf", n:"Confiance", e:"🦁", d:"Parler en patron, même au premier client."},
@@ -4215,6 +4239,20 @@ document.addEventListener("submit", e => {
 /* =========================================================
    COMPÉTENCES (arbre + bilan) · LIVRES
    ========================================================= */
+/* agrégats recalculés une fois par rendu de l'arbre (les boucles sur 180 jours coûtent cher) */
+let _AG = null;
+function sAgg(G){
+  if (_AG) return _AG;
+  let dzd = 0, ist = 0;
+  for (let k = START; k <= G.today; k = addDays(k, 1)){
+    const d = savedDay(k); if (!d) continue;
+    const dn = dinOf(d), z = dn.dz || {};
+    if ((+z.s || 0) + (+z.h || 0) + (+z.k || 0) >= 99) dzd++;
+    ist += +dn.ist || 0;
+  }
+  const pages = doc("mind").books.reduce((a, b) => a + (+b.cur || 0), 0);
+  return (_AG = {dzd, ist, pages});
+}
 function skillAuto(id, G){
   const st = G.stats, ctx = G.ctx, sum = m => Object.values(m).reduce((a, v) => a + v, 0);
   switch (id){
@@ -4223,33 +4261,48 @@ function skillAuto(id, G){
     case "followers": return st.followers; case "prepared": { let n = 0; for (let k = START; k <= G.today; k = addDays(k, 1)) if (prepState(k) === "ok") n++; return n * 20; }
     case "cashlog": return doc("money").cash.length * 15; case "streak": return st.streak * 15 + st.prepStreak * 5;
     case "objections": return (doc("growth").logs || []).filter(l => l.node === "obj").length * 0;
+    case "lost": return Math.round(st.lost * 60);
+    case "pray": return st.prayOnTime * 4;
+    case "quran": return st.quran * 8;
+    case "adhkar": { const a = sAgg(G); return a.dzd * 25 + Math.round(a.ist / 8); }
+    case "pages": return Math.round(sAgg(G).pages * 1.2);
     default: return 0;
   }
 }
-function nodeXP(n, G){ const gr = doc("growth"), man = (gr.logs || []).filter(l => l.node === n.id).reduce((a, l) => a + (+l.min || 0), 0); return man + (n.auto ? skillAuto(n.auto, G) : 0); }
+function nodeXP(n, G){
+  const gr = doc("growth"), ids = [n.id, ...(n.al || [])];
+  const man = (gr.logs || []).filter(l => ids.indexOf(l.node) >= 0).reduce((a, l) => a + (+l.min || 0), 0);
+  const rec = n.rec ? Math.round((+(gr.recs || {})[n.id] || 0) * n.rec.r) : 0;
+  return man + rec + (n.auto ? skillAuto(n.auto, G) : 0);
+}
 const nodeLv = xp => { let l = 0; SKILL_LV.forEach((v, i) => { if (xp >= v) l = i; }); return l; };
 function treeState(G){
+  _AG = null;
   const out = {};
-  TREE.forEach(br => { let prevLv = 5; br.nodes.forEach((n, i) => { const xp = nodeXP(n, G), lv = nodeLv(xp), lock = !br.free && i > 0 && prevLv < 1; const nx = SKILL_LV[Math.min(5, lv + 1)], cu = SKILL_LV[lv];
+  TREE.forEach(br => { let prevLv = 5; br.nodes.forEach((n, i) => { const xp = nodeXP(n, G), lv = nodeLv(xp), lock = !br.free && i > 0 && prevLv < 1 && !n.auto && !n.rec; const nx = SKILL_LV[Math.min(5, lv + 1)], cu = SKILL_LV[lv];
     out[n.id] = {xp, lv, lock, p:lv >= 5 ? 100 : (xp - cu) / Math.max(1, nx - cu) * 100}; prevLv = lv; }); });
   return out;
 }
 function viewSkills(){
   TREE = treeFor(S.sub.tree || "biz");
   const G = g(), sg = S.sub.skills || "tree", gr = doc("growth"), ts = treeState(G), sel = gr.sel || "cold";
+  const recOf = id => +(gr.recs || {})[id] || 0;
   const segs = seg([["tree","Arbre"],["bilan","Bilan"],["log","Historique"]], sg, "data-kseg");
   let body = "";
   if (sg === "tree"){
-    const node = TREE.flatMap(b => b.nodes.map(n => ({...n, br:b}))).find(n => n.id === sel) || {...TREE[0].nodes[0], br:TREE[0]}, s0 = ts[node.id] || {xp:0, lv:0, p:0};
+    const node = TREE.flatMap(b => b.nodes.map(n => ({...n, br:b}))).find(n => n.id === sel) || {...TREE[0].nodes[0], br:TREE[0]}, s0 = ts[node.id] || {xp:0, lv:0, p:0}, recv = recOf(node.id);
     const total = Object.values(ts).reduce((a, x) => a + x.lv, 0), cur = TREE.map(b => b.nodes.find(n => !ts[n.id].lock && ts[n.id].lv < 5)).filter(Boolean).map(n => n.id);
     body = `<section class="card rise" style="--d:1"><div class="ch"><h3 class="h sm">Ton arbre · ${total} / ${TREE.reduce((a, b) => a + b.nodes.length * 5, 0)} niveaux</h3><span class="small mut">Chaque branche se débloque nœud par nœud. Les nœuds marqués ⚡ montent tout seuls avec tes chiffres.</span></div>
-      <div class="treew"><div class="tree" id="tree">${TREE.map(br => `<div class="br"><div class="bh"><span style="font-size:24px">${br.e}</span><b>${esc(br.n)}</b><span class="num">${br.nodes.reduce((a, n) => a + ts[n.id].lv, 0)} / 25</span></div>
-        ${br.nodes.map(n => { const s = ts[n.id]; return `<button class="nd${s.lock ? " lock" : ""}${s.lv >= 5 ? " max" : ""}${cur.includes(n.id) ? " cur" : ""}${sel === n.id ? " sel" : ""}" data-node="${n.id}" data-br="${br.id}" aria-label="${esc(n.n)} niveau ${s.lv}"><span class="nc" style="--p:${s.lv >= 5 ? 100 : s.p}"><span>${s.lock ? "🔒" : n.e}</span></span><span class="nn">${esc(n.n)}${n.auto ? " ⚡" : ""}</span><span class="nl num">Niv. ${s.lv}</span></button>`; }).join("")}</div>`).join("")}<svg class="lk" id="treeLinks" aria-hidden="true"></svg></div></div></section>
-      <section class="card rise" style="--d:2"><div class="ndp"><span class="ne">${node.e}</span><div class="stack" style="gap:8px">
+      <div class="treew"><div class="tree" id="tree">${TREE.map(br => `<div class="br"><div class="bh"><span class="bi">${brico(br)}</span><b>${esc(br.n)}</b><span class="num">${br.nodes.reduce((a, n) => a + ts[n.id].lv, 0)} / ${br.nodes.length * 5}</span></div>
+        ${br.nodes.map(n => { const s = ts[n.id]; return `<button class="nd${s.lock ? " lock" : ""}${s.lv >= 5 ? " max" : ""}${cur.includes(n.id) ? " cur" : ""}${sel === n.id ? " sel" : ""}" data-node="${n.id}" data-br="${br.id}" aria-label="${esc(n.n)} niveau ${s.lv}"><span class="nc" style="--p:${s.lv >= 5 ? 100 : s.p}"><span>${nico(n, s.lock)}</span></span><span class="nn">${esc(n.n)}${n.auto ? `<i class="atag">auto</i>` : n.rec ? `<i class="atag rec">record</i>` : ""}</span><span class="nl num">Niv. ${s.lv}</span></button>`; }).join("")}</div>`).join("")}<svg class="lk" id="treeLinks" aria-hidden="true"></svg></div></div></section>
+      <section class="card rise" style="--d:2"><div class="ndp"><span class="ne">${nico(node)}</span><div class="stack" style="gap:8px">
         <div class="row wrap" style="justify-content:space-between"><div><span class="k">${esc(node.br.n)}</span><div class="h">${esc(node.n)} · niveau ${s0.lv}/5</div></div><span class="pill num">${nf(s0.xp)} XP</span></div>
         <span class="small">${esc(node.d)}</span>
         <div class="xpbar" style="height:9px"><i style="width:${s0.lv >= 5 ? 100 : s0.p}%"></i></div>
         <span class="small mut num">${s0.lv >= 5 ? "Maîtrisé." : `Encore ${nf(SKILL_LV[s0.lv + 1] - s0.xp)} XP pour le niveau ${s0.lv + 1}.`}${node.auto ? " Ce nœud monte aussi avec tes chiffres réels." : ""}${s0.lock ? " Débloque d'abord le nœud précédent (niveau 1)." : ""}</span>
+        ${node.rec ? `<div class="recw"><span class="k">Mon record \u00b7 ${esc(node.rec.l)}</span>
+          <div class="row" style="gap:8px"><input class="in num" id="rec-${esc(node.id)}" value="${recv || ""}" placeholder="0" inputmode="decimal" style="width:120px" aria-label="${esc(node.rec.l)}"><button class="btn sm acc" data-rec="${esc(node.id)}">Enregistrer</button></div>
+          <span class="small mut num">${recv ? `${nf(recv)}${esc(node.rec.u)} \u00b7 ${nf(Math.round(recv * node.rec.r))} XP. Bats-le.` : "Pas encore de record. Fais le test une fois, note le chiffre."}</span></div>` : ""}
         ${s0.lock ? "" : `<div class="row wrap" style="gap:6px"><span class="k">J'ai pratiqué</span>${[15, 30, 60].map(m => `<button class="btn sm" data-practice="${m}">${m} min</button>`).join("")}</div>`}
       </div></div></section>`;
   } else if (sg === "bilan"){
@@ -4267,7 +4320,7 @@ function viewSkills(){
     const logs = (gr.logs || []).slice().reverse().slice(0, 40), names = Object.fromEntries(TREE.flatMap(b => b.nodes.map(n => [n.id, n.n])));
     body = `<section class="card rise" style="--d:1"><h3 class="h sm">Journal de pratique</h3><div class="list">${logs.length ? logs.map(l => `<div class="li"><span class="tag">${esc(shortDate(l.date))}</span><span class="t" style="flex:1">${esc(names[l.node] || l.node)}</span><b class="num">${l.min} min</b></div>`).join("") : `<div class="emptyx">Ouvre l'arbre, choisis une compétence, et note ta pratique : 15, 30 ou 60 min.</div>`}</div></section>`;
   }
-  $("view").innerHTML = `${head("Compétences", "Ton arbre de <em>compétences</em>", TREE_SEG() + segs)}${body}`;
+  $("view").innerHTML = `${head("Skill tree", "Ce que tu <em>deviens</em>", TREE_SEG() + segs)}${body}`;
   if (sg === "tree") requestAnimationFrame(drawTreeLinks);
 }
 function drawTreeLinks(){
@@ -4314,12 +4367,31 @@ function viewBooks(){
     <section class="card rise" style="--d:3"><h3 class="h sm">Ajouter un livre</h3><form class="form" data-bookadd="1" style="flex-wrap:wrap"><input class="in" id="bk-t" placeholder="Titre" autocomplete="off" style="flex:2 1 220px"><input class="in" id="bk-a" placeholder="Auteur" autocomplete="off" style="flex:1 1 160px"><input class="in num" id="bk-p" placeholder="Pages" inputmode="numeric" style="flex:0 0 100px"><select class="in" id="bk-k" style="flex:0 1 130px"><option value="livre">Livre</option><option value="audio">Livre audio</option></select><button class="btn pri" type="submit">Ajouter</button></form>
       <span class="small mut">Le Coran se suit dans Dîn. Chaque page lue te donne 1 XP et fait monter le nœud « Mental ».</span></section>`;
 }
+/* passage de niveau : la seule animation qui compte, au moment exact ou il se passe quelque chose */
+function skillUp(n, lv, e){
+  try { burst(e.clientX, e.clientY, 90); } catch(x){}
+  notify({e:"\u2b50", t:`${n.n} \u00b7 niveau ${lv}`, b:lv >= 5 ? "Ma\u00eetris\u00e9. Celui-l\u00e0, personne ne te l'enl\u00e8ve." : "Un niveau de plus. Le prochain co\u00fbte plus cher.", xp:`Niv. ${lv}`, cls:"gold", dur:9000});
+}
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-kseg],[data-node],[data-practice],[data-bseg],[data-read],[data-btotal],[data-bdel]"); if (!el) return;
+  const el = e.target.closest("[data-kseg],[data-node],[data-practice],[data-rec],[data-bseg],[data-read],[data-btotal],[data-bdel]"); if (!el) return;
   const ds = el.dataset, today = logicalToday(); S.acted = Date.now();
   if (ds.kseg){ S.sub.skills = ds.kseg; render(); }
   else if (ds.node) mut("growth", gr => { gr.sel = ds.node; });
-  else if (ds.practice){ const node = doc("growth").sel || "cold"; mut("growth", gr => { gr.logs = [...(gr.logs || []), {date:today, node, min:+ds.practice, ts:Date.now()}]; }); notify({e:"🧠", t:"Pratique notée", b:`${ds.practice} min · ${(TREE.flatMap(b => b.nodes).find(n => n.id === node) || {}).n || ""}`, xp:`+${ds.practice} XP`}); }
+  else if (ds.practice){ const node = doc("growth").sel || "cold", nn = TREE.flatMap(b => b.nodes).find(n => n.id === node) || {id:node, n:""};
+    const before = nodeLv(nodeXP(nn, g()));
+    mut("growth", gr => { gr.logs = [...(gr.logs || []), {date:today, node, min:+ds.practice, ts:Date.now()}]; });
+    const after = nodeLv(nodeXP(nn, g()));
+    if (after > before) skillUp(nn, after, e);
+    else notify({e:"\U0001f9e0", t:"Pratique not\u00e9e", b:`${ds.practice} min \u00b7 ${nn.n}`, xp:`+${ds.practice} XP`}); }
+  else if (ds.rec){ const v = num(valOf("rec-" + ds.rec));
+    if (!v || v < 0){ toast("Entre ton record."); const i = $("rec-" + ds.rec); if (i) i.focus(); return; }
+    const nn = TREE.flatMap(b => b.nodes).find(n => n.id === ds.rec) || {}, rc = nn.rec || {r:1, u:""}, old = +(doc("growth").recs || {})[ds.rec] || 0;
+    const before = nodeLv(nodeXP(nn, g()));
+    mut("growth", gr => { gr.recs = {...(gr.recs || {}), [ds.rec]:v}; });
+    const after = nodeLv(nodeXP(nn, g()));
+    if (after > before) skillUp(nn, after, e);
+    else if (v > old) notify({e:"\ud83c\udfcb\ufe0f", t:"Nouveau record", b:`${nn.n || ""} \u00b7 ${nf(v)}${rc.u}`, xp:`+${nf(Math.round((v - old) * rc.r))} XP`, cls:"gold"});
+    else toast("Record mis \u00e0 jour."); }
   else if (ds.bseg){ S.sub.books = ds.bseg; render(); }
   else if (ds.read){ const n = +ds.n; mut("mind", m => { const b = m.books.find(x => x.id === ds.read); if (b){ b.cur = Math.max(0, (b.cur || 0) + n); if (b.total && b.cur >= b.total){ b.cur = b.total; notify({e:"📚", t:"Livre terminé", b:b.t, cls:"gold"}); } } }, false); mutateDay(today, d => { d.log.read = (+d.log.read || 0) + n; }); }
   else if (ds.btotal){ const v = num(valOf("bt-" + ds.btotal)); if (!v) return; mut("mind", m => { const b = m.books.find(x => x.id === ds.btotal); if (b) b.total = Math.round(v); }); }
@@ -5059,22 +5131,123 @@ setInterval(() => {
    RÉCOMPENSE DU JEÛNE, SURLIGNAGE DES PHRASES
    ========================================================= */
 const TREE_BIZ = TREE;
-const mkB = (id, n, e, nodes) => ({id, n, e, nodes:nodes.map(([nid, nn, ne, d]) => ({id:nid, n:nn, e:ne, d}))});
+/* ---------- icônes dessinées des nœuds : plus d'emojis dans l'arbre ---------- */
+const NI = {
+  phone:'<path d="M6.3 4.5h3.1l1.5 3.9-2 1.5a11 11 0 0 0 5.2 5.2l1.5-2 3.9 1.5v3.1c0 1-.8 1.8-1.8 1.8C10.8 19 5 13.2 4.5 6.3c0-1 .8-1.8 1.8-1.8z"/>',
+  shield:'<path d="M12 3.5 19 6v6c0 4-3 6.7-7 8.5C8 18.7 5 16 5 12V6z"/>',
+  target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>',
+  hands:'<path d="M3.5 11.5 7 8h4.2l2 2-2 1.8-1.6-1.4M20.5 11.5 17 8h-3.2M13.2 10.4l3.4 3.4M11.2 13l2.9 2.9M9.2 15.3l2.3 2.3"/>',
+  gem:'<path d="m12 4 5.5 4-5.5 12L6.5 8z"/><path d="M6.5 8h11"/>',
+  mega:'<path d="M4.5 10v4h3l7 4V6l-7 4zM18 9.5a4 4 0 0 1 0 5"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 3.5 3.5"/>',
+  magnet:'<path d="M6 4.5h4v8a2 2 0 0 0 4 0v-8h4v8a6 6 0 0 1-12 0zM6 9h4M14 9h4"/>',
+  chart:'<path d="M4.5 19.5h15M8 16V9.5M12 16V5.5M16 16v-4"/>',
+  gears:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/>',
+  hook:'<path d="M12 4.5v8.2a3.6 3.6 0 1 1-3.6-3.6"/><path d="M9.5 6.5 12 4l2.5 2.5"/>',
+  cam:'<rect x="3.5" y="7" width="12" height="10" rx="2.5"/><path d="m15.5 11 5-2.5v7l-5-2.5z"/>',
+  cut:'<circle cx="7" cy="7" r="2.3"/><circle cx="7" cy="17" r="2.3"/><path d="M9 8.4 19 17M9 15.6 19 7"/>',
+  book:'<path d="M5 5.5h8a2.5 2.5 0 0 1 2.5 2.5v11H7.5A2.5 2.5 0 0 1 5 16.5z"/><path d="M19 7v12"/>',
+  star:'<path d="m12 3.5 2.3 5.5 5.7.4-4.4 3.8 1.4 5.6L12 15.8l-5 3 1.4-5.6L4 9.4l5.7-.4z"/>',
+  code:'<path d="m8.5 8.5-4 3.5 4 3.5M15.5 8.5l4 3.5-4 3.5M13.5 5.5l-3 13"/>',
+  bolt:'<path d="M13 3.5 6 13h5l-1 7.5L18 11h-5z"/>',
+  loop:'<path d="M5 9.5A5.5 5.5 0 0 1 10.5 4h3A5.5 5.5 0 0 1 19 9.5M19 14.5A5.5 5.5 0 0 1 13.5 20h-3A5.5 5.5 0 0 1 5 14.5"/><path d="m3 12 2 2.5 2-2.5M21 12l-2-2.5-2 2.5"/>',
+  brain:'<path d="M9.5 5.2A2.7 2.7 0 0 0 6.8 8 2.6 2.6 0 0 0 5 10.6c0 1.1.7 2 1.7 2.4-.2 2 1.3 3.9 3.3 4.1M14.5 5.2A2.7 2.7 0 0 1 17.2 8 2.6 2.6 0 0 1 19 10.6c0 1.1-.7 2-1.7 2.4.2 2-1.3 3.9-3.3 4.1M12 4.8v14.4"/>',
+  rocket:'<path d="M12 3.5c3 2 4.5 5 4.5 8l-2 3h-5l-2-3c0-3 1.5-6 4.5-8z"/><circle cx="12" cy="9.5" r="1.4"/><path d="M9.5 17.5 8 20.5M14.5 17.5 16 20.5"/>',
+  brush:'<path d="m5 19 3-1 9-9-2-2-9 9z"/><path d="m15 7 2-2a1.8 1.8 0 0 1 2.6 2.6l-2 2"/>',
+  image:'<rect x="4" y="5.5" width="16" height="13" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m5 16 4-3.5 3.5 3 3-2.5L19 16"/>',
+  mobile:'<rect x="7.5" y="3.5" width="9" height="17" rx="2.5"/><path d="M11 18h2"/>',
+  tag:'<path d="M4.5 11V5.5h5.5l9 9-5.5 5.5z"/><circle cx="8" cy="9" r="1.2"/>',
+  ads:'<rect x="4" y="6" width="16" height="12" rx="2.5"/><path d="M8 14.5 10.5 9l2.5 5.5M9 13h3M15.5 9.5v5"/>',
+  cal:'<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+  money:'<rect x="3.5" y="6.5" width="17" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/>',
+  users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 6.2a3.2 3.2 0 0 1 0 6M17.2 14.9c1.9.7 3.1 2.3 3.5 4.6"/>',
+  manager:'<path d="M12 4.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 20c.5-3 2.9-4.8 6-4.8s5.5 1.8 6 4.8"/><path d="M4.5 9.5h2M17.5 9.5h2"/>',
+  dumb:'<path d="M6.5 9v6M17.5 9v6M3.5 10.5v3M20.5 10.5v3M6.5 12h11"/>',
+  run:'<circle cx="14" cy="5.2" r="1.6"/><path d="m8 20.5 2.6-4.8 2.1-1.6 1.3 3.3 3.1 2.1M5.3 11.2l3.1-2.6 3.1.4 2.7 2.7 3.1.5"/>',
+  jump:'<path d="M12 3.5v7.5M8.4 7 12 3.4 15.6 7M5 14c2.4 1.9 4.5 2.9 7 2.9s4.6-1 7-2.9M5 19.3c2.4 1.6 4.5 2.4 7 2.4s4.6-.8 7-2.4"/>',
+  weight:'<path d="M7 7.5h10l1.7 12H5.3z"/><path d="M9.4 7.5V6a2.6 2.6 0 0 1 5.2 0v1.5"/>',
+  feather:'<path d="M19 4.8c-7 0-11.2 4.2-11.2 9.2v5M19 4.8c0 7-4.2 11.2-9.2 11.2M5.2 19.8 10 15"/>',
+  ear:'<path d="M8 10.2a4.1 4.1 0 1 1 8.2 0c0 2.2-2 2.7-2.7 4.1-.5 1.1-.2 2.7-1.6 3.3-1.3.6-2.6-.2-2.9-1.5"/>',
+  no:'<circle cx="12" cy="12" r="7.5"/><path d="m7 17 10-10"/>',
+  mic:'<rect x="9.5" y="3.5" width="5" height="10" rx="2.5"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3M9 20.5h6"/>',
+  moon:'<path d="M17.5 15.5A6.5 6.5 0 1 1 11 5a5.2 5.2 0 0 0 6.5 10.5z"/>',
+  beads:'<circle cx="12" cy="5.6" r="1.8"/><circle cx="17.2" cy="9.4" r="1.5"/><circle cx="18" cy="15" r="1.5"/><circle cx="6.8" cy="9.4" r="1.5"/><circle cx="6" cy="15" r="1.5"/><circle cx="12" cy="18.4" r="1.5"/>',
+  heart:'<path d="M12 19.6 5.4 13A4.1 4.1 0 0 1 12 8.1 4.1 4.1 0 0 1 18.6 13z"/>',
+  flame:'<path d="M12 3.5s4.6 4.1 4.6 8.1a4.6 4.6 0 0 1-9.2 0c0-1.6.8-3 1.7-4 .3 1 1 1.8 1.7 1.8 1.1 0 1.2-3 1.2-5.9z"/>',
+  clock:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7.8V12l2.6 2"/>',
+  shirt:'<path d="m8 4.5 4 3.5 4-3.5 3.6 2.5-3 4v8.5h-9.2V11l-3-4z"/>',
+  drop:'<path d="M12 3.8c3 3.7 5 6.3 5 8.8a5 5 0 0 1-10 0c0-2.5 2-5.1 5-8.8z"/>',
+  anchor:'<circle cx="12" cy="5.4" r="2"/><path d="M12 7.4v12.2M5.4 13.4c0 3.6 2.9 6.2 6.6 6.2s6.6-2.6 6.6-6.2M8.6 10.4h6.8"/>',
+  eye:'<path d="M2.8 12S6.5 6.5 12 6.5 21.2 12 21.2 12 17.5 17.5 12 17.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.6"/>',
+};
+/* chaque nœud de l'arbre Work a son icône ; les branches aussi */
+const NI_BY_ID = {
+  cold:"phone", obj:"shield", set:"target", close:"hands", nego:"gem",
+  meta:"mega", gads:"search", lp:"magnet", track:"chart", crm:"gears",
+  hook:"hook", tourn:"cam", mont:"cut", story:"book", brand:"star",
+  html:"code", js:"bolt", wf:"loop", ia:"brain", web:"rocket",
+  canva:"brush", ps:"image", soc:"mobile", brandg:"tag", crea:"ads",
+  orga:"cal", fin:"money", recru:"users", mgmt:"manager", deleg:"rocket",
+  disc:"flame", focus:"target", conf:"anchor", comm:"mic", eng:"eye",
+};
+const BR_I = {vente:"phone", acq:"target", cont:"cam", tech:"code", design:"brush", biz:"money", mental:"brain"};
+const LOCK_I = '<rect x="5" y="10.5" width="14" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>';
+const nsvg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+/* un nœud affiche son icône dessinée ; les passions gardent leur emoji */
+const nico = (n, lock) => lock ? nsvg(LOCK_I) : (NI[n.i || NI_BY_ID[n.id]] ? nsvg(NI[n.i || NI_BY_ID[n.id]]) : `<span class="nem">${n.e || ""}</span>`);
+const brico = br => NI[br.i || BR_I[br.id]] ? nsvg(NI[br.i || BR_I[br.id]]) : `<span class="nem">${br.e || ""}</span>`;
+
+/* ---------- l'arbre SELF : le corps, le dîn, la tête, la voix, le rythme, l'allure ----------
+   rec  : un record que tu saisis toi-même (pompes, kilos, minutes…). XP = valeur × r.
+   auto : le nœud monte tout seul avec tes chiffres réels.
+   al   : anciens identifiants de nœuds dont on récupère la pratique déjà notée. */
+const mkB = (id, n, i, nodes) => ({id, n, i, nodes:nodes.map(o => ({...o}))});
 const TREE_MOI = [
-  mkB("pat","Patience","🧘",[["pa1","Respirer avant de répondre","🌬️","3 secondes de silence avant chaque réponse tendue."],["pa2","Laisser finir","👂","Ne couper la parole à personne, ni au téléphone ni à la maison."],["pa3","Accepter le délai","⏳","Un résultat qui tarde n'est pas un échec."],["pa4","Persévérer sans résultat","🪨","Continuer les appels un jour où rien ne tombe."],["pa5","Sabr","🤲","La patience qui vient de la confiance en Allah."]]),
-  mkB("comp","Comportement","🤝",[["co1","Ponctualité","⏰","À l'heure à chaque RDV, chaque prière, chaque bloc."],["co2","Tenir parole","🫱","Ce que tu dis, tu le fais."],["co3","Calme","🧊","Gérer la colère et la frustration."],["co4","Bienveillance","💛","Avec Lilia, la famille, les prospects."],["co5","Exemplarité","🦁","Être celui qu'on veut suivre."]]),
-  mkB("voc","Vocabulaire","🗣️",[["vo1","Un mot par jour","📘","Un mot nouveau, utilisé 3 fois dans la journée."],["vo2","Lire à voix haute","📖","10 minutes par jour."],["vo3","Reformuler","🔁","Redire ce que dit le prospect avec tes mots."],["vo4","Parler sans tics","🎯","Moins de « euh », « genre », « en vrai »."],["vo5","Éloquence","🎤","Raconter une histoire qui accroche."]]),
-  mkB("car","Cardio","🏃",[["ca1","Marcher 30 min","🚶","Tous les jours."],["ca2","Nager 20 min","🏊","Sans t'arrêter."],["ca3","Courir 10 min","🏃","En continu, allure lente."],["ca4","5 km","🥇","Marche-course puis course."],["ca5","10 km","🏅","Le corps du 30 avril."]]),
-  mkB("foc","Concentration","🎯",[["fo1","Bloc 25 min","⏱️","Un seul sujet, téléphone retourné."],["fo2","Téléphone loin","📵","Hors de la pièce pendant les blocs."],["fo3","Bloc 90 min","🧠","Une session d'appels sans pause réseaux."],["fo4","Deep work 3 h","🏗️","Une matinée entière sur une seule chose."],["fo5","Flow","🌊","Oublier l'heure en travaillant."]]),
-  mkB("rel","Religion","🕌",[["re1","Prières à l'heure","🕰️","Les 5, à l'heure."],["re2","Adhkar","📿","Matin et soir."],["re3","Coran quotidien","📖","Même une page."],["re4","Tahajjud","🌙","La nuit, quand personne ne voit."],["re5","Ihsan","✨","Adorer Allah comme si tu Le voyais."]]),
-  mkB("com","Communication","💬",[["cm1","Écouter","👂","Parler 30 %, écouter 70 %."],["cm2","Bonnes questions","❓","Des questions ouvertes qui font parler."],["cm3","Raconter","📚","Une histoire plutôt qu'un argument."],["cm4","Parler en public","🎙️","Face caméra, puis devant des gens."],["cm5","Convaincre","🏆","Sans pression, avec des preuves."]])];
+  mkB("corps", "BODY", "dumb", [
+    {id:"sforce", n:"Force", i:"dumb", rec:{l:"pompes d'affilée", u:"", r:15}, d:"Des pompes propres, poitrine au sol, sans poser les genoux. Refais le test tous les quinze jours."},
+    {id:"scurl", n:"Curl biceps", i:"dumb", rec:{l:"kg au curl barre", u:" kg", r:20}, d:"Huit répétitions strictes, sans balancer le dos. C'est ce poids-là que tu notes, pas celui que tu soulèves en trichant."},
+    {id:"sbench", n:"Développé couché", i:"weight", rec:{l:"kg posés au développé", u:" kg", r:6}, d:"Combien tu poses pour une répétition propre, pieds au sol, sans rebond sur la poitrine."},
+    {id:"sexplo", n:"Explosivité", i:"jump", rec:{l:"burpees en 1 minute", u:"", r:20}, d:"Le corps qui répond tout de suite. Une minute, chrono, tu comptes."},
+    {id:"scardio", n:"Cardio", i:"run", al:["ca1","ca2","ca3","ca4","ca5"], rec:{l:"minutes courues sans pause", u:" min", r:12}, d:"Courir sans s'arrêter. Lentement s'il le faut, mais sans s'arrêter."},
+    {id:"sweight", n:"Poids", i:"feather", auto:"lost", d:"Monte tout seul à chaque kilo perdu depuis ton poids de départ. Rien à noter ici : pèse-toi le matin."}]),
+  mkB("dinb", "DEEN", "moon", [
+    {id:"spray", n:"Prières à l'heure", i:"clock", auto:"pray", al:["re1"], d:"Les cinq, à l'heure. Le reste de la journée se range derrière."},
+    {id:"squran", n:"Coran", i:"book", auto:"quran", al:["re3"], d:"Une page par jour vaut mieux qu'un juz' une fois par mois."},
+    {id:"sadhk", n:"Adhkar & istighfar", i:"beads", auto:"adhkar", al:["re2"], d:"Le tasbih complet dans la journée, et l'istighfar qui tourne en fond pendant que tu conduis."},
+    {id:"stahaj", n:"Tahajjud", i:"moon", al:["re4"], d:"La nuit, quand personne ne voit. Note tes minutes les jours où tu te lèves."},
+    {id:"sakhl", n:"Caractère", i:"heart", al:["re5","co4","co5"], d:"Langue tenue, promesses tenues, colère ravalée. Le plus dur des cinq, et le seul que les gens voient."}]),
+  mkB("ment", "MIND", "brain", [
+    {id:"sdisc", n:"Discipline", i:"flame", auto:"streak", d:"Faire ce qui était prévu le jour où tu n'en as pas envie. Monte avec ta série de jours tenus."},
+    {id:"spatience", n:"Patience", i:"anchor", al:["pa1","pa2","pa3","pa4","pa5"], d:"Trois secondes de silence avant de répondre. Continuer d'appeler un jour où rien ne tombe."},
+    {id:"sfocus", n:"Concentration", i:"target", al:["fo1","fo2","fo3","fo4","fo5"], rec:{l:"minutes sans toucher le téléphone", u:" min", r:3}, d:"Un bloc, un sujet, téléphone hors de la pièce. Note ton plus long bloc."},
+    {id:"scalm", n:"Calme", i:"drop", al:["co3"], d:"Respirer avant de répondre. Te voir de l'extérieur avant de monter en pression."},
+    {id:"smem", n:"Mémoire", i:"brain", auto:"pages", d:"Monte avec les pages que tu lis. Résume chaque chapitre en trois lignes et tu retiendras."}]),
+  mkB("voix", "VOICE", "mic", [
+    {id:"spres", n:"Présence", i:"users", al:["cm3","cm5"], d:"Entrer, saluer, regarder dans les yeux. Ne pas se faire petit parce qu'on est le plus jeune."},
+    {id:"secoute", n:"Écoute", i:"ear", al:["cm1","cm2"], d:"Parler 30 %, écouter 70 %. Reformuler avant de répondre."},
+    {id:"soratoire", n:"Art oratoire", i:"mic", al:["vo1","vo2","vo3","vo4","vo5","cm4"], rec:{l:"prises de parole devant du monde", u:"", r:60}, d:"Live, réunion, face caméra. Moins de « euh », plus de silences assumés."},
+    {id:"snon", n:"Dire non", i:"no", d:"Refuser sans se justifier pendant dix minutes, et sans s'énerver."},
+    {id:"sreseau", n:"Réseau", i:"hands", rec:{l:"personnes rencontrées en vrai", u:"", r:40}, d:"Des gens rencontrés en vrai, pas des abonnés."}]),
+  mkB("prod", "MOMENTUM", "cal", [
+    {id:"sprep", n:"Journée préparée", i:"cal", auto:"prepared", d:"Préparée la veille, tenue le lendemain. Monte tout seul."},
+    {id:"sblocs", n:"Blocs profonds", i:"clock", rec:{l:"minutes sur un seul sujet", u:" min", r:3}, d:"Une seule chose, du début à la fin, sans rien ouvrir d'autre."},
+    {id:"sponct", n:"Ponctualité", i:"loop", al:["co1"], d:"Arriver en avance. Toujours. C'est la première chose qu'on sait de toi avant que tu parles."},
+    {id:"sparole", n:"Tenue de parole", i:"anchor", al:["co2"], d:"Ce que tu dis, tu le fais. Même les petites choses — surtout les petites."},
+    {id:"scloture", n:"Clôture du soir", i:"gears", auto:"cashlog", d:"Chiffres notés, demain préparé, téléphone posé. La journée se ferme, elle ne s'éteint pas."}]),
+  mkB("styl", "STYLE", "shirt", [
+    {id:"stenue", n:"Tenue", i:"shirt", d:"T'habiller comme le Oubey du 30 avril, pas comme celui d'hier."},
+    {id:"ssoin", n:"Soin", i:"drop", d:"Sommeil, peau, barbe, ongles. Ça se voit en RDV avant que tu ouvres la bouche."},
+    {id:"sposture", n:"Posture", i:"anchor", d:"Dos droit, épaules basses, menton haut. Le corps parle avant toi."},
+    {id:"sregard", n:"Regard", i:"eye", d:"Tenir le regard sans défier. Trois secondes, puis tu relâches."},
+    {id:"svoix", n:"Voix", i:"mega", d:"Plus bas, plus lent, plus fort. Finir ses phrases vers le bas, pas vers le haut."}]),
+];
 function passionTree(){
   const ps = doc("passions").items || [];
   return PASSION_CATS.map(([c, l]) => { const it = ps.filter(x => x.cat === c).sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0)).slice(0, 5);
     return it.length ? {id:"pc_" + c, n:l.split(" ")[0], e:(it[0] || {}).e || "⭐", free:true, nodes:it.map(x => ({id:"p_" + x.id, n:x.t, e:x.e, d:(x.how || "Pratique-la et note tes minutes : elle monte de niveau.")}))} : null; }).filter(Boolean);
 }
 const treeFor = k => k === "moi" ? TREE_MOI : k === "pas" ? passionTree() : TREE_BIZ;
-const TREE_SEG = () => seg([["biz","Business"],["moi","Moi"],["pas","Passions"]], S.sub.tree || "biz", "data-tree");
+const TREE_SEG = () => seg([["biz","Work"],["moi","Self"],["pas","Passions"]], S.sub.tree || "biz", "data-tree");
 
 /* ---------- Journal (dossiers) ---------- */
 function viewJournal(){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oubey · OZ Vizion</title>
-<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. J'aide les artisans de la rénovation à recevoir des demandes de devis qualifiées grâce à la publicité Facebook et Instagram.">
+<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. J'aide les artisans et les entreprises locales à recevoir des demandes de devis qualifiées grâce à la publicité Facebook et Instagram.">
 <meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Raconte son parcours d'ex-électricien, ses convictions, puis l'offre OZ Vizion de publicité Meta pour les artisans de la rénovation, avec formulaire et prise de rendez-vous. Autres noms : site vitrine, page perso, landing OZ Vizion.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:110px max(20px,4vw) 64px max(20px,calc((100vw - 1280px)/2 + 4vw))}
 .hero .label{display:flex;align-items:center;gap:12px;color:var(--mute)}
 .hero .label i{width:34px;height:2px;background:var(--y);display:block}
-.hero h1{margin:22px 0 0;font-weight:800;font-size:clamp(42px,5.3vw,84px);line-height:.96;letter-spacing:-.055em}
+.hero h1{margin:22px 0 0;font-weight:800;font-size:clamp(40px,4.5vw,72px);line-height:.98;letter-spacing:-.055em}
 .hero h1 em{font-style:normal;position:relative;white-space:nowrap}
 .hero h1 em::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.2em;background:var(--y);z-index:-1;transform:skewX(-18deg)}
 .hero p.lead{margin:30px 0 0;max-width:520px;font-size:clamp(17px,1.35vw,20px);color:#34373C}
@@ -67,7 +67,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hero-meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--y);margin-right:8px;vertical-align:1px}
 
 .hero-pic{position:relative;margin:86px 14px 14px 0;border-radius:var(--r);overflow:hidden;background:#d9b884}
-.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.hero-pic img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
 .hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
 .slash{position:absolute;z-index:2;top:-10%;bottom:-10%;width:26px;left:9%;background:var(--y);transform:skewX(-24deg);opacity:.95;mix-blend-mode:normal}
 .badge{position:absolute;z-index:3;top:24px;right:24px;width:132px;height:132px}
@@ -80,6 +80,25 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .proof div{display:flex;align-items:baseline;gap:12px;margin-top:6px}
 .proof strong{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;flex:none}
 .proof p{margin:0;font-size:14px;line-height:1.4;font-weight:600}
+
+
+/* trust */
+.trust{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.trust li{display:flex;align-items:center;gap:12px;background:var(--w);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.trust li.star{background:var(--ink);border-color:var(--ink);color:var(--w)}
+.trust i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--y);display:grid;place-items:center}
+.trust svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.trust span{display:block;font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
+.trust li.star span{color:#B9BBC0}
+.trust mark{background:none;color:var(--y)}
+.proof mark{background:var(--y);color:var(--ink);padding:0 .2em;border-radius:4px;font-weight:800}
+.pic-name{display:none}
+.num.big14{background:var(--ink);color:var(--w);border:2px solid var(--y)}
+.num.big14 strong{color:var(--y)}
+.num.big14 em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.num.big14 span{color:#C5C7CC}
+.hero-pic picture{position:absolute;top:0;left:0;right:0;bottom:0}
 
 /* marquee */
 .marquee{background:var(--ink);color:var(--w);overflow:hidden;padding:22px 0;border-block:1px solid #000}
@@ -177,7 +196,7 @@ details p{margin:0 0 26px;max-width:640px;color:#3A3D42}
 .cta li b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--y);font-size:14px;flex:none}
 .cta .note{margin-top:18px;font-size:14px;color:var(--mute);font-weight:600}
 .cta .side{position:relative;min-height:380px;background:var(--y)}
-.cta .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.cta .side img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
 .cta .side .tag{position:absolute;left:20px;bottom:20px;right:20px;background:var(--ink);color:var(--w);border-radius:18px;padding:16px 18px;font-weight:700;font-size:15px;line-height:1.4}
 .cta .side .tag b{color:var(--y)}
 
@@ -200,9 +219,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 @media (max-width:1020px){
   nav a:not(.btn){display:none}
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero-pic{order:-1;margin:84px 12px 0;aspect-ratio:4/5;max-height:78svh}
+  .hero-pic{order:-1;margin:84px 12px 0;height:118vw;max-height:640px;align-self:start}
+  .hero-pic img{object-position:50% 30%}
+  .hero .label{display:none}
+  .proof{display:none}
+  .pic-name{display:block;position:absolute;z-index:3;left:20px;right:20px;bottom:18px;color:var(--w)}
+  .pic-name b{display:block;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .pic-name span{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);background:var(--y);padding:5px 9px;border-radius:6px}
+  .hero-pic::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.7))}
+  .hero-txt{padding-top:28px}
+  .trust{max-width:none}
   .hero-txt{padding:40px max(20px,4vw) 64px}
-  .badge{top:16px;right:16px;width:104px;height:104px}.badge .core{inset:27px}.badge .core img{width:34px}
+  .badge{top:16px;left:16px;right:auto;width:92px;height:92px}.badge .core{inset:24px}.badge .core img{width:30px}
   .story .grid,.faq .grid,.oz .head,.cta .box{grid-template-columns:1fr}
   .story .stick{position:static}
   .steps,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -214,16 +242,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .logo b{font-size:12px;letter-spacing:.28em}
   nav .btn{padding:0 14px}
   nav .long{display:none}
-  .hero-pic{aspect-ratio:4/5}
-  .hero-pic img{object-position:72% 40%}
-  .proof{left:14px;right:14px;bottom:14px;max-width:none;padding:14px 16px}
-  .proof strong{font-size:36px}
+  .hero h1{font-size:40px;line-height:1}
+  .hero p.lead{margin-top:18px}
+  .trust{margin-top:22px;gap:8px}
+  .trust li{padding:10px 11px;gap:10px}
+  .trust i{width:34px;height:34px;border-radius:10px}
+  .trust b{font-size:15.5px}
+  .trust span{font-size:12px}
+  .cta-row{margin-top:24px}
   .slash{width:16px}
   .steps,.nums{grid-template-columns:1fr}
   .oz{margin:0 8px}
   .chap{grid-template-columns:1fr;gap:10px;padding:30px 0}
   .b h3{flex-direction:column;gap:6px}.b h3 small{padding:0}
-  .cta .side{min-height:300px}
+  .cta .side{min-height:340px}
+  .cta .side img{object-position:50% 22%}
   .btn{width:100%;justify-content:center}
   nav .btn{width:auto}
 }
@@ -250,17 +283,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <div class="hero">
     <div class="hero-txt">
       <span class="label"><i></i>Oubey Ourzikene · fondateur d'OZ Vizion</span>
-      <h1>J'ai quitté les chantiers pour <em>remplir ceux</em> des autres.</h1>
-      <p class="lead">Je m'appelle <b>Oubey</b>. Ex-électricien, aujourd'hui je fais une seule chose&nbsp;: aider les artisans de la rénovation à recevoir des <b>demandes de devis qualifiées</b> grâce à la pub Facebook et Instagram.</p>
+      <h1>J'ai quitté les chantiers pour remplir <em>l'agenda</em> des autres.</h1>
+      <p class="lead">Je m'appelle <b>Oubey</b>, ex-électricien. Aujourd'hui, j'aide les artisans et les entreprises locales à recevoir des <b>demandes de devis qualifiées</b> grâce à la pub Facebook et Instagram.</p>
+      <ul class="trust" aria-label="En bref">
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></i><div><b>+24</b><span>entreprises accompagnées</span></div></li>
+        <li class="star"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><div><b><mark>+14&nbsp;000&nbsp;€</mark></b><span>signés par un client en décembre</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Ex-électricien</b><span>je connais le terrain</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><div><b>3 ans</b><span>de publicité Meta</span></div></li>
+      </ul>
       <div class="cta-row">
         <a class="btn btn-ink" href="#contact">Travailler avec moi <span class="ar">→</span></a>
         <a class="btn btn-line" href="#histoire">Mon histoire</a>
       </div>
-      <div class="hero-meta"><span>Ex-électricien</span><span>3 ans de pub Meta</span><span>Partout en France, en visio</span></div>
     </div>
 
     <div class="hero-pic">
-      <img src="oubey-terrasse.webp" alt="Oubey en terrasse, concentré devant son ordinateur" width="1200" height="1600" fetchpriority="high">
+      <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt="Oubey en terrasse, concentré devant son ordinateur" width="1200" height="1600" fetchpriority="high"></picture>
+      <div class="pic-name"><b>Oubey Ourzikene</b><span>Fondateur d'OZ Vizion</span></div>
       <span class="slash" aria-hidden="true"></span>
       <div class="badge" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="100" fill="#FEC102"/><text font-family="Manrope" font-weight="800" font-size="17" letter-spacing="5.2" fill="#121212"><textPath href="#c">EX-ÉLECTRICIEN · FONDATEUR · OZ VIZION ·</textPath></text></svg>
@@ -268,7 +307,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       </div>
       <div class="proof">
         <small>Dernier résultat client</small>
-        <div><strong>50</strong><p>demandes de devis pour moins de 200&nbsp;€ de pub, et plus de 14&nbsp;000&nbsp;€ de chantiers signés (bornes de recharge, déc. 2026).</p></div>
+        <div><strong>50</strong><p>demandes de devis pour moins de 200&nbsp;€ de pub, et <mark>plus de 14&nbsp;000&nbsp;€</mark> de chantiers signés (bornes de recharge, déc. 2026).</p></div>
       </div>
     </div>
   </div>
@@ -276,8 +315,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="track">
-      <span>Électricité<i></i>Bornes de recharge<i></i>Climatisation<i></i>Pompe à chaleur<i></i>Panneaux solaires<i></i>Rénovation<i></i>Relamping LED<i></i></span>
-      <span>Électricité<i></i>Bornes de recharge<i></i>Climatisation<i></i>Pompe à chaleur<i></i>Panneaux solaires<i></i>Rénovation<i></i>Relamping LED<i></i></span>
+      <span>Artisans<i></i>Électricité<i></i>Bornes de recharge<i></i>Climatisation<i></i>Solaire<i></i>Rénovation<i></i>Entreprises locales<i></i>Indépendants<i></i></span>
+      <span>Artisans<i></i>Électricité<i></i>Bornes de recharge<i></i>Climatisation<i></i>Solaire<i></i>Rénovation<i></i>Entreprises locales<i></i>Indépendants<i></i></span>
     </div>
   </div>
 
@@ -287,14 +326,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <div class="stick rv">
         <div class="kicker label"><b>01</b>Mon histoire</div>
         <h2>Je viens du <span class="mark">terrain</span>.</h2>
-        <p>Je ne suis pas un marketeur qui a découvert les artisans sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Je connais ton métier de l'intérieur.</p>
+        <p>Je ne suis pas un marketeur qui a découvert les pros sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Je connais ton métier de l'intérieur.</p>
         <figure><img src="oubey-terrain.webp" alt="Oubey sur une échelle, en intervention dans un local technique" loading="lazy" width="1100" height="1467"><figcaption>Sur le terrain</figcaption></figure>
       </div>
       <div>
         <article class="chap rv"><span class="n">01</span><div><h3>Le chantier</h3><p>Bornes de recharge, dépannage, rénovation, industriel, tertiaire. J'ai appris l'électricité sur le terrain, avec les mains.</p></div></article>
         <article class="chap rv"><span class="n">02</span><div><h3>La boîte</h3><p>J'ai lancé ma propre entreprise d'électricité. Et j'ai vite compris que bien bosser ne suffit pas&nbsp;: encore faut-il que le téléphone sonne.</p></div></article>
         <article class="chap rv"><span class="n">03</span><div><h3>Les nuits</h3><p>Le soir, j'ai appris la publicité Meta pour trouver mes propres clients. Tester, rater, recommencer. Trois ans plus tard, c'est devenu mon métier.</p></div></article>
-        <article class="chap rv"><span class="n">04</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour les autres artisans ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
+        <article class="chap rv"><span class="n">04</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour d'autres entrepreneurs ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
       </div>
     </div>
   </section>
@@ -303,7 +342,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <section class="manif">
     <div class="wrap rv">
       <div class="kicker label" style="color:var(--ink)"><b>02</b>Le déclic</div>
-      <blockquote>Les artisans n'ont pas un problème de compétence.<br><span>Ils ont un problème de visibilité.</span></blockquote>
+      <blockquote>Les bons pros n'ont pas un problème de compétence.<br><span>Ils ont un problème de visibilité.</span></blockquote>
       <div class="sig"><i></i>Oubey</div>
     </div>
   </section>
@@ -316,8 +355,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <h2>Quatre règles que je ne <span class="mark">négocie pas.</span></h2>
       </div>
       <div class="blist">
-        <div class="b rv"><h3><small>01</small>Une demande partagée n'est pas une demande.</h3><p>Chaque contact généré est pour toi, et pour personne d'autre. Jamais revendu, jamais envoyé à trois artisans en même temps.</p></div>
-        <div class="b rv"><h3><small>02</small>Ce qui compte, c'est le chantier signé.</h3><p>Les likes et les vues ne paient pas les factures. On suit les demandes, les rappels, les devis et les chantiers. Le reste, c'est du bruit.</p></div>
+        <div class="b rv"><h3><small>01</small>Une demande partagée n'est pas une demande.</h3><p>Chaque contact généré est pour toi, et pour personne d'autre. Jamais revendu, jamais envoyé à trois concurrents en même temps.</p></div>
+        <div class="b rv"><h3><small>02</small>Ce qui compte, c'est le client signé.</h3><p>Les likes et les vues ne paient pas les factures. On suit les demandes, les rappels, les devis et les chantiers. Le reste, c'est du bruit.</p></div>
         <div class="b rv"><h3><small>03</small>Ton compte pub t'appartient.</h3><p>Tu paies Meta directement, tu vois chaque euro dépensé. Si un jour on arrête, tu gardes tout.</p></div>
         <div class="b rv"><h3><small>04</small>Je dis non quand ça ne colle pas.</h3><p>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis franchement. Je préfère moins de clients et de vrais résultats.</p></div>
       </div>
@@ -333,11 +372,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
           <div class="brand"><img src="oz-symbol-white.svg" alt="OZ"><b>VIZION</b></div>
           <h2>Mon agence. <span class="y">Ma méthode.</span></h2>
         </div>
-        <p>OZ Vizion, c'est tout ce que j'ai appris, mis au service de ton agenda. On trouve les particuliers qui ont un vrai projet dans ta zone, on les filtre, et toi tu rappelles et tu chiffres.</p>
+        <p>OZ Vizion, c'est tout ce que j'ai appris, mis au service de ton agenda. On trouve les clients qui ont un vrai projet dans ta zone, on les filtre, et toi tu rappelles et tu chiffres.</p>
       </div>
 
       <div class="steps">
-        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse ton activité</h3><p>Ta zone, ta capacité, ce qu'un chantier te rapporte.</p></div>
+        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse ton activité</h3><p>Ta zone, ta capacité, ce qu'un client te rapporte.</p></div>
         <div class="step rv"><em>ÉTAPE 2</em><h3>Je crée les campagnes</h3><p>Vidéos, messages, ciblage. Je prépare tout.</p></div>
         <div class="step rv"><em>ÉTAPE 3</em><h3>Le process de qualification</h3><p>Un formulaire qui filtre. Une assistante rappelle chaque prospect pour vérifier ses réponses. Puis je rappelle moi-même pour m'assurer que tout est bon. Tu ne reçois que les meilleures demandes.</p></div>
         <div class="step rv"><em>ÉTAPE 4</em><h3>Tu rappelles et tu signes</h3><p>C'est tout.</p></div>
@@ -345,10 +384,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
       <p class="res-title rv"><b>Dernier résultat client</b>Installateur de bornes de recharge (IRVE) · décembre 2026</p>
       <div class="nums">
+        <div class="num big14 rv"><em>Chantiers signés</em><strong>+14&nbsp;000&nbsp;€</strong><span>de chiffre d'affaires signé par le client</span></div>
         <div class="num hot rv"><strong>50</strong><span>demandes de devis reçues</span></div>
         <div class="num rv"><strong>199,74&nbsp;€</strong><span>de budget pub dépensé</span></div>
         <div class="num rv"><strong>3,99&nbsp;€</strong><span>par demande de devis</span></div>
-        <div class="num hot rv"><strong>+14&nbsp;000&nbsp;€</strong><span>de chantiers déjà signés</span></div>
       </div>
       <p class="fine">Chiffres au 19 décembre 2026. Le chiffre d'affaires signé est communiqué par le client, qui a recruté un commercial pour gérer les demandes. Chaque marché est différent, aucun résultat n'est garanti.</p>
 
@@ -365,7 +404,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       </div>
       <div class="rv">
         <details><summary>Combien ça coûte&nbsp;?<i></i></summary><p>Ça dépend de ton métier, de ta zone et de tes objectifs. On en parle pendant l'appel, avec un chiffre clair et sans surprise. Le budget pub est à part&nbsp;: tu le paies directement à Meta, sur ton propre compte.</p></details>
-        <details><summary>Je dois tourner des vidéos&nbsp;?<i></i></summary><p>Pas forcément. Quelques photos ou vidéos de tes chantiers aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></details>
+        <details><summary>Je dois tourner des vidéos&nbsp;?<i></i></summary><p>Pas forcément. Quelques photos ou vidéos de ton travail aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></details>
         <details><summary>En combien de temps j'ai des demandes&nbsp;?<i></i></summary><p>Les premières demandes arrivent en général dans les jours qui suivent le lancement. On commence par une phase de test d'une à deux semaines pour voir ce que coûte une demande dans ton métier et ta zone.</p></details>
         <details><summary>Je suis déjà débordé, ça vaut le coup&nbsp;?<i></i></summary><p>Pas maintenant. Si ton agenda est plein, on en reparle quand tu auras de la place. Je préfère te le dire franchement.</p></details>
       </div>
@@ -378,7 +417,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <div class="box rv">
         <div class="txt">
           <div class="kicker label"><b>06</b>Travailler ensemble</div>
-          <h2>Tu as de la place pour de <span class="mark">nouveaux chantiers&nbsp;?</span></h2>
+          <h2>Tu as de la place pour de <span class="mark">nouveaux clients&nbsp;?</span></h2>
           <p>Je ne travaille pas avec tout le monde. Raconte-moi ton activité, et on regarde ensemble si je peux t'aider.</p>
           <ol>
             <li><b>1</b>Tu remplis le formulaire (2 minutes)</li>
@@ -392,7 +431,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
           <div class="note">Gratuit, sans engagement. Je te recontacte rapidement.</div>
         </div>
         <div class="side">
-          <img src="oubey-terrasse.webp" alt="" loading="lazy">
+          <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt=""></picture>
           <div class="tag">« Tu fais du bon travail. <b>Mon job, c'est que les bonnes personnes le sachent.</b> »</div>
         </div>
       </div>
@@ -405,7 +444,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <div class="fgrid">
       <div>
         <a class="logo" href="#top"><img src="oz-symbol-white.svg" alt="" width="58" height="30"><b>VIZION</b></a>
-        <p>Oubey Ourzikene, ex-électricien. Publicité Facebook et Instagram pour les artisans de la rénovation.</p>
+        <p>Oubey Ourzikene, ex-électricien. Publicité Facebook et Instagram pour les artisans et les entreprises locales.</p>
       </div>
       <div>
         <h4>Contact</h4>

@@ -4,35 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oubey · OZ Vizion</title>
-<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. J'aide les artisans à recevoir des demandes de devis qualifiées grâce à la publicité Facebook et Instagram.">
-<meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Raconte son parcours d'ex-électricien, ses convictions, puis l'offre OZ Vizion de publicité Meta pour les artisans de la rénovation, avec formulaire et prise de rendez-vous. Autres noms : site vitrine, page perso, landing OZ Vizion.">
+<meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Parle aux artisans (électricité, bornes IRVE, climatisation, photovoltaïque, rénovation) : leur quotidien, son parcours d'ex-électricien, sa dernière campagne en slides, sa méthode, ses règles, ses trois critères et la candidature. Autres noms : site vitrine, page perso, landing OZ Vizion.">
+<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. Je remplis l'agenda des artisans avec des demandes de devis qualifiées, grâce à la publicité Facebook et Instagram.">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://ozvizion.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://ozvizion.fr/">
+<meta property="og:site_name" content="Oubey · OZ Vizion">
+<meta property="og:title" content="J'ai quitté les chantiers pour remplir l'agenda des autres.">
+<meta property="og:description" content="Oubey, ex-électricien. Des demandes de devis qualifiées pour les artisans, grâce à la pub Facebook et Instagram.">
+<meta property="og:image" content="https://ozvizion.fr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="oubey-mobile.webp" media="(max-width:1020px)">
+<link rel="preload" as="image" href="oubey-terrasse.webp" media="(min-width:1021px)">
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
 :root{
-  --y:#FEC102; --ink:#121212; --ink2:#1E1E1E; --paper:#F7F5F0; --w:#FFFFFF;
-  --mute:#64676D; --line:rgba(18,18,18,.12);
+  --y:#FEC102; --ink:#121212; --paper:#F7F5F0; --w:#FFFFFF;
+  --mute:#64676D; --txt:#3A3D42; --line:rgba(18,18,18,.12);
   --r:28px;
+  --edge:max(20px,4vw,calc((100vw - 1280px)/2 + 4vw));
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font-family:inherit}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:max(20px,4vw)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
 .label{font-size:12px;font-weight:800;letter-spacing:.32em;text-transform:uppercase}
 .y{color:var(--y)}
 .mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);padding:0 .08em}
-
-/* grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.inv{display:inline-block;background:var(--ink);color:var(--y);padding:.04em .16em .1em;border-radius:6px}
+section[id]{scroll-margin-top:64px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s,opacity .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn .ar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--y);color:var(--ink);font-size:15px;margin-right:-10px}
 .btn-ink{background:var(--ink);color:var(--w)}
@@ -51,39 +67,39 @@ nav a{text-decoration:none;position:relative}
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--ink);transition:right .25s}
 nav a:not(.btn):hover::after{right:0}
 nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.prog{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--y);transform:scaleX(0);transform-origin:0 50%;display:block}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:110px max(20px,4vw) 64px max(20px,calc((100vw - 1280px)/2 + 4vw))}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:110px max(20px,4vw) 64px var(--edge)}
 .hero .label{display:flex;align-items:center;gap:12px;color:var(--mute)}
 .hero .label i{width:34px;height:2px;background:var(--y);display:block}
 .hero h1{margin:22px 0 0;font-weight:800;font-size:clamp(40px,4.5vw,72px);line-height:.98;letter-spacing:-.055em}
 .hero h1 em{font-style:normal;position:relative;white-space:nowrap}
 .hero h1 em::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.2em;background:var(--y);z-index:-1;transform:skewX(-18deg)}
-.hero p.lead{margin:30px 0 0;max-width:520px;font-size:clamp(17px,1.35vw,20px);color:#34373C}
+.hero p.lead{margin:28px 0 0;max-width:540px;font-size:clamp(17px,1.35vw,20px);color:#34373C}
 .hero p.lead b{color:var(--ink)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;font-size:14px;font-weight:700;color:var(--mute)}
-.hero-meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--y);margin-right:8px;vertical-align:1px}
-
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-pic{position:relative;margin:86px 14px 14px 0;border-radius:var(--r);overflow:hidden;background:#d9b884}
+.hero-pic picture{position:absolute;top:0;left:0;right:0;bottom:0}
 .hero-pic img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
-.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
-.slash{position:absolute;z-index:2;top:-10%;bottom:-10%;width:26px;left:9%;background:var(--y);transform:skewX(-24deg);opacity:.95;mix-blend-mode:normal}
+.hero-pic::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.slash{position:absolute;z-index:2;top:-10%;bottom:-10%;width:26px;left:9%;background:var(--y);transform:skewX(-24deg);opacity:.95}
 .badge{position:absolute;z-index:3;top:24px;right:24px;width:132px;height:132px}
 .badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
-.badge .core{position:absolute;inset:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.badge .core{position:absolute;top:34px;left:34px;right:34px;bottom:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .badge .core img{width:44px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.proof{position:absolute;z-index:3;right:24px;bottom:24px;left:auto;max-width:330px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.proof{position:absolute;z-index:3;right:24px;bottom:24px;max-width:356px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px rgba(0,0,0,.18);text-decoration:none;display:block;transition:transform .25s}
+.proof:hover{transform:translateY(-3px)}
 .proof small{display:block;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.proof div{display:flex;align-items:baseline;gap:12px;margin-top:6px}
-.proof strong{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;flex:none}
-.proof p{margin:0;font-size:14px;line-height:1.4;font-weight:600}
-
+.proof img{position:static;margin-top:10px;width:100%;height:auto;border:1px solid #E3E1DA;border-radius:8px}
+.proof p{margin:10px 0 0;font-size:14px;line-height:1.4;font-weight:600}
+.proof p b{font-weight:800;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px}
+.pic-name{display:none}
 
 /* trust */
-.trust{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.trust{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
 .trust li{display:flex;align-items:center;gap:12px;background:var(--w);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .trust li.star{background:var(--ink);border-color:var(--ink);color:var(--w)}
 .trust i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--y);display:grid;place-items:center}
@@ -92,110 +108,232 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .trust span{display:block;font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
 .trust li.star span{color:#B9BBC0}
 .trust mark{background:none;color:var(--y)}
-.proof mark{background:var(--y);color:var(--ink);padding:0 .2em;border-radius:4px;font-weight:800}
-.pic-name{display:none}
-.num.big14{background:var(--ink);color:var(--w);border:2px solid var(--y)}
-.num.big14 strong{color:var(--y)}
-.num.big14 em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
-.num.big14 span{color:#C5C7CC}
-.hero-pic picture{position:absolute;top:0;left:0;right:0;bottom:0}
 
 /* marquee */
-.marquee{background:var(--ink);color:var(--w);overflow:hidden;padding:22px 0;border-block:1px solid #000}
-.track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee{background:var(--ink);color:var(--w);overflow:hidden;padding:22px 0}
+.track{display:flex;width:max-content;animation:slide 46s linear infinite}
 .track span{display:flex;align-items:center;gap:28px;padding-right:28px;font-weight:800;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;white-space:nowrap}
 .track span i{width:16px;height:16px;background:var(--y);transform:skewX(-20deg);display:block;flex:none}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.track,.badge svg{animation:none}html{scroll-behavior:auto}}
 
 /* sections */
-section{padding:clamp(80px,11vw,150px) 0}
+section{padding:clamp(72px,10vw,140px) 0}
 .kicker{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:26px}
 .kicker b{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--y);font-size:12px;letter-spacing:.06em}
-h2{margin:0;font-weight:800;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.05em}
+h2{margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;letter-spacing:-.05em}
+.sub{margin:22px 0 0;max-width:580px;color:var(--txt);font-size:18px}
 
-/* histoire */
+/* next teaser */
+.next{display:inline-flex;align-items:center;gap:14px;margin-top:48px;font-weight:800;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.02em;line-height:1.2;text-decoration:none}
+.next i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--y);transition:transform .25s}
+.next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.next:hover i{transform:translateY(5px)}
+
+/* 01 quotidien */
+.chips{display:flex;gap:8px;margin:28px calc(-1*max(20px,4vw)) 0 0;padding:2px max(20px,4vw) 6px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.pain{background:var(--w);border:1px solid var(--line);border-radius:22px;padding:24px 24px 28px;display:flex;flex-direction:column;gap:22px;min-height:200px}
+.pain small{font-weight:800;font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.pain p{margin:auto 0 0;font-weight:800;font-size:clamp(19px,1.75vw,25px);line-height:1.2;letter-spacing:-.03em}
+.pains.sw .pain{animation:pin .45s both}
+.pains.sw .pain:nth-child(2){animation-delay:.07s}
+.pains.sw .pain:nth-child(3){animation-delay:.14s}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.comfort{margin-top:14px;background:var(--ink);color:#D5D7DB;border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center}
+.comfort b{color:var(--y);font-size:clamp(24px,2.6vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.comfort p{margin:0}
+
+/* 02 déclic */
+.manif{background:var(--y);position:relative;overflow:hidden}
+.manif::before{content:"";position:absolute;right:-6%;top:-20%;bottom:-20%;width:22%;background:var(--ink);transform:skewX(-24deg);opacity:.06}
+.manif .wrap{position:relative}
+.manif .kicker{color:var(--ink)}
+.manif blockquote{margin:0;font-weight:800;font-size:clamp(36px,6.2vw,96px);line-height:1.04;letter-spacing:-.055em;max-width:14ch}
+.manif blockquote span{display:inline-block;margin-top:.18em;color:var(--y);background:var(--ink);padding:.06em .16em .1em;border-radius:6px}
+.msub{margin:36px 0 0;font-weight:800;font-size:clamp(21px,2.3vw,32px);letter-spacing:-.035em;line-height:1.15}
+.sig{display:flex;align-items:center;gap:14px;margin-top:26px;font-weight:800}
+.sig i{width:56px;height:3px;background:var(--ink);display:block}
+
+/* 03 histoire */
 .story .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .story .stick{position:sticky;top:110px}
-.story .stick p{margin:24px 0 0;max-width:420px;color:#3A3D42}
-.story figure{margin:36px 0 0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:1/1}
-.story figure img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.story .stick p{margin:24px 0 0;max-width:420px;color:var(--txt)}
+.story figure{margin:36px 0 0;border-radius:22px;overflow:hidden;position:relative;height:0;padding-top:100%}
+.story figure img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
 .story figcaption{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--w);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
-.chap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;padding:38px 0;border-top:1px solid var(--line)}
-.chap:last-child{border-bottom:1px solid var(--line)}
+.chap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;padding:34px 0;border-top:1px solid var(--line)}
+.chap:last-of-type{border-bottom:1px solid var(--line)}
 .chap .n{font-size:clamp(48px,5vw,76px);font-weight:800;letter-spacing:-.06em;line-height:.85;color:#DAD6CC;transition:color .3s}
 .chap:hover .n{color:var(--y)}
 .chap h3{margin:4px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
-.chap p{margin:0;color:#3A3D42}
+.chap p{margin:0;color:var(--txt)}
+.chap.key .n{color:var(--y)}
+.chap.key p{color:var(--ink);font-weight:800;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.03em;line-height:1.2}
 
-/* manifeste */
-.manif{background:var(--y);position:relative;overflow:hidden}
-.manif::before{content:"";position:absolute;right:-6%;top:-20%;bottom:-20%;width:22%;background:var(--ink);transform:skewX(-24deg);opacity:.06}
-.manif blockquote{margin:0;font-weight:800;font-size:clamp(36px,6.2vw,96px);line-height:1.04;letter-spacing:-.055em;max-width:14ch}
-.manif blockquote span{display:inline-block;margin-top:.18em;color:var(--y);background:var(--ink);padding:.06em .16em .1em;border-radius:6px}
-.sig{display:flex;align-items:center;gap:14px;margin-top:44px;font-weight:800}
-.sig i{width:56px;height:3px;background:var(--ink);display:block}
+/* 04 preuve */
+.slides{--sw:min(78vw,340px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:40px;padding:4px var(--edge) 10px;scroll-padding-left:var(--edge)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:none;width:var(--sw);height:calc(var(--sw)*1.25);scroll-snap-align:start;border-radius:26px;padding:24px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--w);color:var(--ink);border:1px solid var(--line);text-decoration:none}
+.slide.k{background:var(--ink);color:var(--w);border-color:var(--ink)}
+.slide.y{background:var(--y);border-color:var(--y)}
+.slide small{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.72;position:relative}
+.slide .pg{position:absolute;top:24px;right:24px;font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.55}
+.slide strong{margin-top:auto;font-weight:800;line-height:.9;letter-spacing:-.06em;white-space:nowrap;font-size:calc(var(--sw)*.172);position:relative}
+.slide strong.xl{font-size:calc(var(--sw)*.46)}
+.slide.k strong{color:var(--y)}
+.slide h3{margin:auto 0 0;font-size:calc(var(--sw)*.118);font-weight:800;letter-spacing:-.045em;line-height:1;position:relative}
+.slide p{margin:14px 0 0;font-weight:700;font-size:17px;line-height:1.3;position:relative}
+.slide.k p{color:#D5D7DB}
+.slide.cover::before{content:"";position:absolute;top:-8%;height:46%;right:36%;width:42px;background:var(--ink);transform:skewX(-24deg)}
+.slide.cover::after{content:"";position:absolute;top:-8%;height:46%;right:57%;width:12px;background:var(--ink);transform:skewX(-24deg);opacity:.25}
+.slide .go{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;position:relative}
+.slide .go i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--y);font-style:normal}
+.snav{display:flex;align-items:center;gap:14px;margin-top:16px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dots i{width:8px;height:8px;border-radius:99px;background:#CFCBC0;transition:width .25s,background .25s;display:block}
+.dots i.on{width:26px;background:var(--ink)}
+.snav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px;font-weight:800;transition:background .2s,color .2s}
+.snav button:hover{background:var(--ink);color:var(--y)}
+.cap{margin:44px 0 0;background:var(--w);border:1px solid var(--line);border-radius:22px;padding:22px}
+.cap figcaption{color:var(--mute);font-size:11px}
+.cap-imgs{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:flex-start}
+.cap-imgs img{border:1px solid #E3E1DA;border-radius:8px;height:auto}
+.cap .om{display:none}
+.cap p{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute);max-width:780px}
+.calc{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:var(--r);overflow:hidden;background:var(--w);border:1px solid var(--line)}
+.calc-l{padding:clamp(24px,3.4vw,48px)}
+.calc .label{color:var(--mute)}
+.calc h3{margin:12px 0 22px;font-size:clamp(27px,3.1vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:700;font-size:15.5px;line-height:1.35;margin-top:20px}
+.calc output{flex:none;font-weight:800;font-size:21px;letter-spacing:-.03em;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:38px;margin:2px 0 0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) var(--p,20%),#DAD6CC var(--p,20%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--y);border:3px solid var(--ink);margin-top:-11px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DAD6CC}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+.calc-r{background:var(--ink);color:var(--w);padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.calc-r .label{color:#9A9DA3}
+.calc-r strong{display:block;margin-top:14px;font-size:clamp(42px,5vw,70px);font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--y);white-space:nowrap}
+.calc-r .per{font-weight:700;color:#C5C7CC}
+.calc-r .yr{margin:18px 0 0;padding-top:18px;border-top:1px solid #2E2E31;font-weight:700;color:#C5C7CC}
+.calc-r .yr b{color:var(--w);font-size:22px;letter-spacing:-.03em;white-space:nowrap}
+.calc-r p.fine{margin:16px 0 0;font-size:14px;line-height:1.5;color:#9A9DA3}
 
-/* convictions */
-.beliefs h2{max-width:12ch}
-.blist{margin-top:56px;border-top:2px solid var(--ink)}
-.b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
-.b::before{content:"";position:absolute;inset:0 -2vw;background:var(--w);border-radius:18px;opacity:0;transition:opacity .25s;z-index:-1}
-.b:hover::before{opacity:1}
-.b h3{margin:0;font-size:clamp(24px,2.8vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;display:flex;gap:18px}
-.b h3 small{font-size:14px;letter-spacing:.1em;color:var(--mute);padding-top:.5em;flex:none}
-.b p{margin:0;color:#3A3D42}
-
-/* oz vizion */
+/* 05 méthode */
 .oz{background:var(--ink);color:var(--w);border-radius:var(--r);margin:0 14px;position:relative;overflow:hidden}
-.oz::after{content:"";position:absolute;left:58%;top:-10%;bottom:-10%;width:90px;background:var(--y);transform:skewX(-24deg);opacity:.08}
+.oz::after{content:"";position:absolute;left:58%;top:-10%;bottom:-10%;width:90px;background:var(--y);transform:skewX(-24deg);opacity:.07;pointer-events:none}
+.oz .wrap{position:relative;z-index:1}
 .oz .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
 .oz .kicker{color:#9A9DA3}
 .oz .kicker b{background:var(--y);color:var(--ink)}
 .oz .brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.oz .brand img{height:44px}
+.oz .brand img{height:44px;width:auto}
 .oz .brand b{font-weight:800;letter-spacing:.34em;font-size:18px}
 .oz .head p{margin:0;color:#C5C7CC;font-size:18px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:64px;position:relative;z-index:1}
-.step{background:#1C1C1E;border:1px solid #2A2A2D;border-radius:22px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px}
+.step{background:#1C1C1E;border:1px solid #2A2A2D;border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
 .step:hover{transform:translateY(-4px);border-color:var(--y)}
 .step em{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--y)}
 .step h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.step p{margin:0;color:#A9ACB2;font-size:15.5px}
-.res-title{margin:56px 0 14px;position:relative;z-index:1;color:#C5C7CC;font-weight:700;font-size:15px}.res-title b{color:var(--y);letter-spacing:.24em;font-size:12px;text-transform:uppercase;display:block;margin-bottom:6px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;z-index:1}
-.num{border-radius:22px;padding:28px 26px;background:var(--w);color:var(--ink)}
-.num.hot{background:var(--y)}
-.num strong{display:block;font-size:clamp(38px,3.8vw,58px);font-weight:800;letter-spacing:-.06em;line-height:1;white-space:nowrap}
-.num span{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.35}
-.oz .fine{margin:22px 0 0;font-size:13.5px;color:#8E9197;max-width:760px;position:relative;z-index:1}
-.promises{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;position:relative;z-index:1}
+.step p{margin:0 0 8px;color:#A9ACB2;font-size:15.5px}
+.step .you{margin-top:auto;align-self:flex-start;border:1px solid #3A3A3E;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#C5C7CC}
+.step .you b{color:var(--y)}
+.step.last{background:var(--y);border-color:var(--y);color:var(--ink)}
+.step.last em{color:var(--ink)}
+.step.last p{color:var(--ink);font-weight:800;font-size:19px}
+.step.last .you{border-color:var(--ink);color:var(--ink)}
+.step.last .you b{color:var(--ink)}
+.deliver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:80px}
+.deliver h3{margin:0;font-size:clamp(28px,3.4vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.03}
+.deliver .dtxt{margin:16px 0 0;color:#C5C7CC;max-width:470px}
+.filter{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:8px}
+.filter li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+.filter li::before{content:"";justify-self:center;width:var(--fw);height:46px;border-radius:10px;background:#2C2C2F}
+.filter li.on::before{background:var(--y)}
+.filter b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.filter span{display:block;font-size:14px;color:#A9ACB2;line-height:1.35}
+.fwrap{justify-self:center;width:100%;max-width:390px}
+.oz .chips{margin:0 0 14px;padding:0;overflow:visible;flex-wrap:wrap}
+.oz .chips button{min-height:38px;padding:0 13px;font-size:13px;border-color:#47474C;color:#D5D7DB}
+.oz .chips button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.fiche{background:var(--paper);color:var(--ink);border-radius:30px;padding:22px 18px 16px;border:6px solid #2A2A2D;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.fiche-top{display:flex;align-items:center;gap:10px;font-weight:800;padding:0 4px}
+.fiche-top .dot{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(254,193,2,.3);flex:none}
+.fiche-top em{margin-left:auto;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:var(--ink);color:var(--y);padding:5px 10px;border-radius:999px}
+.fiche dl{margin:16px 0 0;display:grid;gap:8px}
+.fiche dl div{background:var(--w);border-radius:14px;padding:11px 14px}
+.fiche dt{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.fiche dd{margin:2px 0 0;font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.3}
+.checks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.checks li{font-size:12.5px;font-weight:800;background:var(--ink);color:var(--w);border-radius:999px;padding:6px 11px}
+.checks li::before{content:"✓";color:var(--y);margin-right:6px}
+.fiche-note{margin:12px 4px 0;font-size:12px;line-height:1.4;color:var(--mute)}
+.promises{display:flex;flex-wrap:wrap;gap:10px;margin-top:64px}
 .promises span{border:1px solid #3A3A3E;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px}
 .promises span::before{content:"✓";color:var(--y);margin-right:8px;font-weight:800}
+.oz .next{color:var(--w)}
+.oz .next i{background:var(--y);color:var(--ink)}
 
-/* faq */
-.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px)}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;font-weight:800;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);position:relative;transition:background .2s,transform .3s}
-summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
-summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-details[open] summary i{background:var(--y);transform:rotate(45deg)}
-details p{margin:0 0 26px;max-width:640px;color:#3A3D42}
+/* 06 règles */
+.rules{margin-top:52px;border-top:2px solid var(--ink)}
+.rule{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px 56px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.rule h3{margin:0;font-size:clamp(24px,2.7vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.05;display:flex;gap:18px}
+.rule h3 small{font-size:14px;letter-spacing:.1em;color:var(--mute);padding-top:.5em;flex:none}
+.vs{display:grid;gap:10px}
+.vs p{margin:0;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;font-size:16px;line-height:1.45}
+.vs i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;margin-top:2px}
+.vs b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2px}
+.vs .no{color:#6B6E74;background:rgba(18,18,18,.045)}
+.vs .no i{background:#E0DDD4;color:#7A7D83}
+.vs .yes{background:var(--w);border:1px solid var(--line);font-weight:600}
+.vs .yes i{background:var(--y);color:var(--ink)}
 
-/* cta */
+/* 07 critères */
+.pick{background:var(--y);position:relative;overflow:hidden}
+.pick::before{content:"";position:absolute;left:-8%;top:-20%;bottom:-20%;width:18%;background:var(--ink);transform:skewX(-24deg);opacity:.05}
+.pick .wrap{position:relative}
+.pick .kicker{color:var(--ink)}
+.pick .sub{color:var(--ink);font-weight:600}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.crit button{-webkit-appearance:none;appearance:none;margin:0;text-align:left;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:18px;background:var(--w);border:3px solid var(--w);border-radius:24px;padding:22px 22px 26px;min-height:216px;transition:border-color .2s,transform .2s}
+.crit button:hover{transform:translateY(-3px)}
+.crit button i{width:38px;height:38px;border-radius:12px;border:3px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:transparent;transition:background .2s,color .2s}
+.crit button[aria-pressed=true]{border-color:var(--ink)}
+.crit button[aria-pressed=true] i{background:var(--ink);color:var(--y)}
+.crit b{display:block;font-size:clamp(20px,1.8vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.crit small{display:block;margin-top:8px;font-size:15px;font-weight:500;color:#3F4247;line-height:1.45}
+.crit-out{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:14px;padding:20px 20px 20px 26px;border-radius:24px;background:var(--ink);color:var(--w)}
+.crit-out p{margin:0;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:1 1 260px}
+.crit-out .btn{opacity:.4}
+.crit-out.ok .btn{opacity:1}
+.pick .after{margin:18px 0 0;font-weight:700;max-width:560px}
+
+/* 08 questions */
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faq .stick{position:sticky;top:110px}
+.dm{display:grid;gap:10px}
+.msg{display:flex;gap:10px;align-items:flex-end}
+.msg p{margin:0;padding:14px 18px;font-size:16.5px;line-height:1.5;max-width:86%}
+.msg.q p{background:var(--w);border:1px solid var(--line);border-radius:22px 22px 22px 6px;font-weight:800}
+.msg.a{flex-direction:row-reverse;margin-bottom:16px}
+.msg.a p{background:var(--ink);color:#EDEEF0;border-radius:22px 22px 6px 22px}
+.msg.a img{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover}
+
+/* 09 candidater */
 .cta{padding-top:0}
 .cta .box{position:relative;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:var(--w);box-shadow:0 1px 0 var(--line)}
-.cta .txt{padding:clamp(36px,5vw,72px)}
+.cta .txt{padding:clamp(32px,5vw,72px)}
 .cta h2{font-size:clamp(34px,4.4vw,64px)}
-.cta .txt p{margin:22px 0 0;max-width:500px;color:#3A3D42;font-size:18px}
-.cta ol{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px}
-.cta li{display:flex;gap:14px;align-items:center;font-weight:700}
+.cta .txt p{margin:22px 0 0;max-width:500px;color:var(--txt);font-size:18px}
+.cta ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
+.cta li{display:flex;gap:14px;align-items:center;font-weight:700;line-height:1.35}
 .cta li b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--y);font-size:14px;flex:none}
-.cta .note{margin-top:18px;font-size:14px;color:var(--mute);font-weight:600}
-.cta .side{position:relative;min-height:380px;background:var(--y)}
+.cta .note{margin-top:16px;font-size:14px;color:var(--mute);font-weight:600}
+.cta .side{position:relative;min-height:400px;background:var(--y)}
 .cta .side img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
 .cta .side .tag{position:absolute;left:20px;bottom:20px;right:20px;background:var(--ink);color:var(--w);border-radius:18px;padding:16px 18px;font-weight:700;font-size:15px;line-height:1.4}
 .cta .side .tag b{color:var(--y)}
@@ -204,16 +342,29 @@ details p{margin:0 0 26px;max-width:640px;color:#3A3D42}
 footer{background:var(--ink);color:#C9CBD0;padding:72px 0 34px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.8fr));gap:40px}
 footer .logo b{color:var(--w)}
-footer p{margin:18px 0 0;max-width:380px;font-size:15px}
+footer p{margin:18px 0 0;max-width:400px;font-size:15px}
 footer h4{margin:0 0 14px;color:var(--w);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
 footer a{text-decoration:none}footer a:hover{color:var(--y)}
 .big{margin-top:64px;font-weight:800;font-size:clamp(64px,15vw,230px);line-height:.8;letter-spacing:-.07em;color:#1D1D1F;white-space:nowrap;overflow:hidden;user-select:none}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid #2A2A2D;margin-top:26px;padding-top:22px;font-size:13px;color:#8E9197}
 
+/* dock (mobile) */
+.dock{display:none}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
+
+@media (min-width:1021px){
+  body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+}
 
 /* responsive */
 @media (max-width:1020px){
@@ -227,15 +378,28 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .pic-name b{display:block;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
   .pic-name span{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);background:var(--y);padding:5px 9px;border-radius:6px}
   .hero-pic::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.7))}
-  .hero-txt{padding-top:28px}
   .trust{max-width:none}
-  .hero-txt{padding:40px max(20px,4vw) 64px}
-  .badge{top:16px;left:16px;right:auto;width:92px;height:92px}.badge .core{inset:24px}.badge .core img{width:30px}
-  .story .grid,.faq .grid,.oz .head,.cta .box{grid-template-columns:1fr}
-  .story .stick{position:static}
-  .steps,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .b{grid-template-columns:1fr;gap:10px}
-  .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+  .hero-txt{padding:36px max(20px,4vw) 60px}
+  .badge{top:16px;left:16px;right:auto;width:92px;height:92px}
+  .badge .core{top:24px;left:24px;right:24px;bottom:24px}
+  .badge .core img{width:30px}
+  .story .grid,.faq .grid,.oz .head,.cta .box,.calc,.deliver,.rule{grid-template-columns:1fr}
+  .story .stick,.faq .stick{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pains,.crit{grid-template-columns:1fr}
+  .pain{min-height:0;gap:14px}
+  .crit button{min-height:0;flex-direction:row;align-items:flex-start;gap:16px}
+  .crit button i{flex:none}
+  .comfort{grid-template-columns:1fr}
+  .deliver{margin-top:60px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+  footer{padding-bottom:104px}
+  .dock{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--ink);color:var(--w);border-radius:999px;padding:7px 7px 7px 9px;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:translateY(180%);transition:transform .35s ease}
+  .dock.on{transform:none}
+  .dock img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+  .dock span{flex:1;font-size:12px;line-height:1.25;color:#B9BBC0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock span b{display:block;color:var(--w);font-size:14px}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -251,17 +415,35 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .trust span{font-size:12px}
   .cta-row{margin-top:24px}
   .slash{width:16px}
-  .steps,.nums{grid-template-columns:1fr}
+  .sub{font-size:17px}
+  .steps{grid-template-columns:1fr}
   .oz{margin:0 8px}
-  .chap{grid-template-columns:1fr;gap:10px;padding:30px 0}
-  .b h3{flex-direction:column;gap:6px}.b h3 small{padding:0}
+  .chap{grid-template-columns:1fr;gap:10px;padding:28px 0}
+  .rule h3{flex-direction:column;gap:6px}
+  .rule h3 small{padding:0}
+  .comfort{padding:22px 22px 24px}
+  .cap{padding:16px}
+  .cap .od{display:none}
+  .cap .om{display:block}
+  .step{padding:22px 20px 20px}
+  .calc-r strong{font-size:46px}
+  .msg p{max-width:92%;font-size:16px}
   .cta .side{min-height:340px}
   .cta .side img{object-position:50% 22%}
   .btn{width:100%;justify-content:center}
-  nav .btn{width:auto}
+  nav .btn,.dock .btn{width:auto}
+  .crit-out{padding:20px}
+  .dock .btn{min-height:42px;padding:0 18px;font-size:14px}
+  .next{margin-top:40px}
 }
-@media (min-width:601px){nav .short{display:none}}
+@media (min-width:601px){
+  nav .short{display:none}
+  .dock .btn{min-height:44px;padding:0 20px;font-size:15px}
+}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"OZ Vizion","url":"https://ozvizion.fr/","image":"https://ozvizion.fr/og.jpg","email":"direction@ozvizion.fr","description":"Publicité Facebook et Instagram pour les artisans : électricité, bornes IRVE, climatisation, photovoltaïque, rénovation.","areaServed":"FR","address":{"@type":"PostalAddress","postalCode":"78740","addressLocality":"Vaux-sur-Seine","addressCountry":"FR"},"founder":{"@type":"Person","name":"Oubey Ourzikene","jobTitle":"Fondateur"}}
+</script>
 </head>
 <body>
 
@@ -269,12 +451,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <div class="wrap top">
     <a class="logo" href="#top" aria-label="OZ Vizion, accueil"><img src="oz-symbol.svg" alt="" width="58" height="30"><b>VIZION</b></a>
     <nav aria-label="Navigation principale">
+      <a href="#resultats">Résultats</a>
+      <a href="#methode">Méthode</a>
       <a href="#histoire">Mon histoire</a>
-      <a href="#convictions">Ce que je crois</a>
-      <a href="#oz">OZ Vizion</a>
-      <a class="btn btn-ink" href="#contact"><span class="long">Travailler avec moi</span><span class="short">Me contacter</span></a>
+      <a class="btn btn-ink" href="#candidater"><span class="long">Travailler avec moi</span><span class="short">Candidater</span></a>
     </nav>
   </div>
+  <i class="prog" id="prog" aria-hidden="true"></i>
 </header>
 
 <main id="top">
@@ -284,16 +467,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <div class="hero-txt">
       <span class="label"><i></i>Oubey Ourzikene · fondateur d'OZ Vizion</span>
       <h1>J'ai quitté les chantiers pour remplir <em>l'agenda</em> des autres.</h1>
-      <p class="lead">Je m'appelle <b>Oubey</b>, ex-électricien. Aujourd'hui, j'aide les artisans à recevoir des <b>demandes de devis qualifiées</b> grâce à la pub Facebook et Instagram.</p>
+      <p class="lead">Je m'appelle <b>Oubey</b>. Avant, je tirais des câbles. Aujourd'hui, je remplis l'agenda des artisans avec des <b>demandes de devis qualifiées</b>, grâce à la pub Facebook et Instagram.</p>
       <ul class="trust" aria-label="En bref">
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></i><div><b>+24</b><span>entreprises accompagnées</span></div></li>
-        <li class="star"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><div><b><mark>+14&nbsp;000&nbsp;€</mark></b><span>signés par un client en décembre</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M4 13 6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></i><div><b>50 demandes</b><span>de devis pour 199,74&nbsp;€ de pub</span></div></li>
+        <li class="star"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><div><b><mark>+14&nbsp;000&nbsp;€</mark></b><span>signés derrière ma dernière campagne</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Ex-électricien</b><span>je connais le terrain</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><div><b>3 ans</b><span>d'expérience sur Meta</span></div></li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-ink" href="#contact">Travailler avec moi <span class="ar">→</span></a>
-        <a class="btn btn-line" href="#histoire">Mon histoire</a>
+        <a class="btn btn-ink" href="#candidater">Travailler avec moi <span class="ar">→</span></a>
+        <a class="btn btn-line" href="#resultats">Voir le dernier résultat</a>
       </div>
     </div>
 
@@ -305,10 +488,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="100" fill="#FEC102"/><text font-family="Manrope" font-weight="800" font-size="17" letter-spacing="5.2" fill="#121212"><textPath href="#c">EX-ÉLECTRICIEN · FONDATEUR · OZ VIZION ·</textPath></text></svg>
         <span class="core"><img src="oz-symbol-white.svg" alt=""></span>
       </div>
-      <div class="proof">
-        <small>Dernier résultat client</small>
-        <div><strong>50</strong><p>demandes de devis pour moins de 200&nbsp;€ de pub, et <mark>plus de 14&nbsp;000&nbsp;€</mark> de chantiers signés (bornes de recharge, déc. 2026).</p></div>
-      </div>
+      <a class="proof" href="#resultats">
+        <small>Capture Meta · décembre 2026</small>
+        <img src="cap-1.png" width="316" height="95" loading="lazy" alt="Capture Meta : 50 prospects par formulaire, 3,99 € par résultat">
+        <p>50 demandes de devis à 3,99&nbsp;€. <b>Voir le détail</b></p>
+      </a>
     </div>
   </div>
 
@@ -320,118 +504,279 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     </div>
   </div>
 
-  <!-- HISTOIRE -->
+  <!-- 01 TON QUOTIDIEN -->
+  <section id="toi">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker label"><b>01</b>Ton quotidien</div>
+        <h2>Le bouche-à-oreille, c'est bien. <span class="mark">Mais tu ne contrôles rien.</span></h2>
+        <p class="sub">Choisis ton métier, et dis-moi si je me trompe.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Ton métier">
+        <button type="button" data-t="elec" aria-pressed="true">Électricité</button>
+        <button type="button" data-t="irve" aria-pressed="false">Bornes IRVE</button>
+        <button type="button" data-t="clim" aria-pressed="false">Climatisation</button>
+        <button type="button" data-t="pv" aria-pressed="false">Photovoltaïque</button>
+        <button type="button" data-t="reno" aria-pressed="false">Rénovation</button>
+      </div>
+      <div class="pains" id="pains" aria-live="polite">
+        <div class="pain"><small>01</small><p>Tu sous-traites pour des gros. Tu fais le boulot, le client ne connaît même pas ton nom.</p></div>
+        <div class="pain"><small>02</small><p>Tes dimanches passent dans des devis. La moitié finit à la poubelle.</p></div>
+        <div class="pain"><small>03</small><p>«&nbsp;C'est juste un fil à tirer.&nbsp;» Ceux qui négocient chaque euro, tu n'en peux plus.</p></div>
+      </div>
+      <div class="comfort rv">
+        <b>Ce n'est pas ta faute.</b>
+        <p>Tu fais du bon travail. Aller chercher des clients, personne ne te l'a appris. Et ce n'est pas ton métier.</p>
+      </div>
+      <a class="next" href="#declic"><span>Alors c'est quoi, le vrai problème&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+    </div>
+  </section>
+
+  <!-- 02 LE DÉCLIC -->
+  <section class="manif" id="declic">
+    <div class="wrap rv">
+      <div class="kicker label"><b>02</b>Le déclic</div>
+      <blockquote>Les bons artisans n'ont pas un problème de compétence.<br><span>Ils ont un problème de visibilité.</span></blockquote>
+      <p class="msub">Trouver des clients, ce n'est pas ton métier.<br>C'est le mien.</p>
+      <div class="sig"><i></i>Oubey</div>
+      <a class="next" href="#histoire"><span>Je le sais, parce que j'y étais.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+    </div>
+  </section>
+
+  <!-- 03 MON HISTOIRE -->
   <section class="story" id="histoire">
     <div class="wrap grid">
       <div class="stick rv">
-        <div class="kicker label"><b>01</b>Mon histoire</div>
+        <div class="kicker label"><b>03</b>Mon histoire</div>
         <h2>Je viens du <span class="mark">terrain</span>.</h2>
-        <p>Je ne suis pas un marketeur qui a découvert les pros sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Je connais ton métier de l'intérieur.</p>
+        <p>Je ne suis pas un marketeur qui a découvert les artisans sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Ton métier, je le connais de l'intérieur.</p>
         <figure><img src="oubey-terrain.webp" alt="Oubey sur une échelle, en intervention dans un local technique" loading="lazy" width="1100" height="1467"><figcaption>Sur le terrain</figcaption></figure>
       </div>
       <div>
         <article class="chap rv"><span class="n">01</span><div><h3>Le chantier</h3><p>Bornes de recharge, dépannage, rénovation, industriel, tertiaire. J'ai appris l'électricité sur le terrain, avec les mains.</p></div></article>
-        <article class="chap rv"><span class="n">02</span><div><h3>La boîte</h3><p>J'ai lancé ma propre entreprise d'électricité. Et j'ai vite compris que bien bosser ne suffit pas&nbsp;: encore faut-il que le téléphone sonne.</p></div></article>
-        <article class="chap rv"><span class="n">03</span><div><h3>Les nuits</h3><p>Le soir, j'ai appris la publicité Meta pour trouver mes propres clients. Tester, rater, recommencer. Trois ans plus tard, c'est devenu mon métier.</p></div></article>
-        <article class="chap rv"><span class="n">04</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour d'autres entrepreneurs ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
+        <article class="chap rv"><span class="n">02</span><div><h3>La boîte</h3><p>J'ai lancé ma propre entreprise d'électricité. Et j'ai vite compris un truc&nbsp;: bien bosser ne suffit pas. Encore faut-il que le téléphone sonne.</p></div></article>
+        <article class="chap rv"><span class="n">03</span><div><h3>Les nuits</h3><p>Le soir, j'ai appris la pub Facebook et Instagram pour trouver mes propres chantiers. Tester, rater, recommencer. Trois ans plus tard, c'est mon métier.</p></div></article>
+        <article class="chap key rv"><span class="n">04</span><div><h3>Le choix</h3><p>On m'a proposé un CDI. J'ai dit non. Je voulais faire ça à 100&nbsp;%.</p></div></article>
+        <article class="chap rv"><span class="n">05</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour les autres artisans ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
+        <a class="next" href="#resultats"><span>Très bien. Mais est-ce que ça marche&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
       </div>
     </div>
   </section>
 
-  <!-- MANIFESTE -->
-  <section class="manif">
+  <!-- 04 LA PREUVE -->
+  <section class="res" id="resultats">
     <div class="wrap rv">
-      <div class="kicker label" style="color:var(--ink)"><b>02</b>Le déclic</div>
-      <blockquote>Les bons pros n'ont pas un problème de compétence.<br><span>Ils ont un problème de visibilité.</span></blockquote>
-      <div class="sig"><i></i>Oubey</div>
+      <div class="kicker label"><b>04</b>La preuve</div>
+      <h2>Des chiffres. <span class="mark">Pas des promesses.</span></h2>
+      <p class="sub">Ma dernière campagne&nbsp;: bornes IRVE, décembre 2026. Fais défiler.</p>
     </div>
-  </section>
-
-  <!-- CONVICTIONS -->
-  <section class="beliefs" id="convictions">
+    <div class="slides" id="slides" tabindex="0" aria-label="Étude de cas en 6 images">
+      <div class="slide y cover"><small>Étude de cas</small><span class="pg">1/6</span><h3>Bornes IRVE.<br>Décembre 2026.</h3><p>Ma dernière campagne, en cinq images.</p><span class="go">Fais défiler <i>→</i></span></div>
+      <div class="slide k"><small>Le budget pub</small><span class="pg">2/6</span><strong>199,74&nbsp;€</strong><p>dépensés sur Facebook et Instagram. C'est tout.</p></div>
+      <div class="slide"><small>Les demandes</small><span class="pg">3/6</span><strong class="xl">50</strong><p>demandes de devis reçues. Soit 3,99&nbsp;€ la demande.</p></div>
+      <div class="slide y"><small>Derrière</small><span class="pg">4/6</span><strong>+14&nbsp;000&nbsp;€</strong><p>de chiffre d'affaires signé au 19 décembre. Et ça continue de signer.</p></div>
+      <div class="slide k"><small>La suite</small><span class="pg">5/6</span><h3>Un commercial recruté.</h3><p>L'entreprise a dû embaucher pour gérer les demandes.</p></div>
+      <a class="slide" href="#calcul"><small>Et toi&nbsp;?</small><span class="pg">6/6</span><h3>Ta place libre, elle vaut combien&nbsp;?</h3><span class="go">Fais le calcul <i>↓</i></span></a>
+    </div>
     <div class="wrap">
-      <div class="rv">
-        <div class="kicker label"><b>03</b>Ce que je crois</div>
-        <h2>Quatre règles que je ne <span class="mark">négocie pas.</span></h2>
+      <div class="snav"><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="sPrev" aria-label="Image précédente">←</button><button type="button" id="sNext" aria-label="Image suivante">→</button></div>
+      <figure class="cap rv">
+        <figcaption class="label">Capture brute · gestionnaire de publicités Meta</figcaption>
+        <div class="cap-imgs">
+          <img src="cap-1.png" width="316" height="95" loading="lazy" alt="Capture Meta : 50 résultats, prospects par formulaire, coût par résultat 3,99 €">
+          <img class="od" src="cap-2.png" width="436" height="95" loading="lazy" alt="Capture Meta : montant dépensé 199,74 €, 8 135 impressions, couverture 3 810">
+          <img class="om" src="cap-3.png" width="146" height="95" loading="lazy" alt="Capture Meta : montant dépensé 199,74 €">
+        </div>
+        <p>Période affichée&nbsp;: du 19 novembre au 18 décembre 2026. Le chiffre d'affaires signé est celui communiqué par l'entreprise au 19 décembre. Chaque marché est différent&nbsp;: aucun résultat n'est garanti.</p>
+      </figure>
+      <div class="calc rv" id="calcul">
+        <div class="calc-l">
+          <div class="label">Fais le calcul pour toi</div>
+          <h3>Ta place libre, elle vaut combien&nbsp;?</h3>
+          <label for="rC"><span>Chantiers en plus que ton équipe peut prendre, par mois</span><output id="oC" for="rC">4</output></label>
+          <input type="range" id="rC" min="1" max="20" step="1" value="4">
+          <label for="rM"><span>Montant moyen d'un chantier</span><output id="oM" for="rM">3&nbsp;000&nbsp;€</output></label>
+          <input type="range" id="rM" min="500" max="20000" step="250" value="3000">
+        </div>
+        <div class="calc-r">
+          <div class="label">Ce que ça représente</div>
+          <strong id="oR">12&nbsp;000&nbsp;€</strong>
+          <span class="per">de chantiers en plus, par mois</span>
+          <p class="yr">Soit <b id="oY">144&nbsp;000&nbsp;€</b> par an.</p>
+          <p class="fine">Ce n'est pas une promesse. C'est ce que vaut ta capacité quand elle est remplie.</p>
+        </div>
       </div>
-      <div class="blist">
-        <div class="b rv"><h3><small>01</small>Une demande partagée n'est pas une demande.</h3><p>Chaque contact généré est pour toi, et pour personne d'autre. Jamais revendu, jamais envoyé à trois concurrents en même temps.</p></div>
-        <div class="b rv"><h3><small>02</small>Ce qui compte, c'est le client signé.</h3><p>Les likes et les vues ne paient pas les factures. On suit les demandes, les rappels, les devis et les chantiers. Le reste, c'est du bruit.</p></div>
-        <div class="b rv"><h3><small>03</small>Ton compte pub t'appartient.</h3><p>Tu paies Meta directement, tu vois chaque euro dépensé. Si un jour on arrête, tu gardes tout.</p></div>
-        <div class="b rv"><h3><small>04</small>Je dis non quand ça ne colle pas.</h3><p>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis franchement. Je préfère moins de clients et de vrais résultats.</p></div>
-      </div>
+      <a class="next" href="#methode"><span>Ok. Et comment on la remplit, cette place&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- OZ VIZION -->
-  <section class="oz" id="oz">
+  <!-- 05 LA MÉTHODE -->
+  <section class="oz" id="methode">
     <div class="wrap">
       <div class="head rv">
         <div>
-          <div class="kicker label"><b>04</b>Ce qui en découle</div>
-          <div class="brand"><img src="oz-symbol-white.svg" alt="OZ"><b>VIZION</b></div>
+          <div class="kicker label"><b>05</b>Ce qui en découle</div>
+          <div class="brand"><img src="oz-symbol-white.svg" alt="OZ" width="85" height="44"><b>VIZION</b></div>
           <h2>Mon agence. <span class="y">Ma méthode.</span></h2>
         </div>
-        <p>OZ Vizion, c'est tout ce que j'ai appris, mis au service de ton agenda. On trouve les clients qui ont un vrai projet dans ta zone, on les filtre, et toi tu rappelles et tu chiffres.</p>
+        <p>OZ Vizion, c'est tout ce que j'ai appris, mis au service de ton agenda. Tu n'as rien à apprendre et rien à gérer.</p>
       </div>
 
       <div class="steps">
-        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse ton activité</h3><p>Ta zone, ta capacité, ce qu'un client te rapporte.</p></div>
-        <div class="step rv"><em>ÉTAPE 2</em><h3>Je crée les campagnes</h3><p>Vidéos, messages, ciblage. Je prépare tout.</p></div>
-        <div class="step rv"><em>ÉTAPE 3</em><h3>Le process de qualification</h3><p>Un formulaire qui filtre. Une assistante rappelle chaque prospect pour vérifier ses réponses. Puis je rappelle moi-même pour m'assurer que tout est bon. Tu ne reçois que les meilleures demandes.</p></div>
-        <div class="step rv"><em>ÉTAPE 4</em><h3>Tu rappelles et tu signes</h3><p>C'est tout.</p></div>
+        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse ton activité</h3><p>Ta zone, ta capacité, ce qu'un chantier te rapporte. On sait où on va avant de dépenser un euro.</p><span class="you"><b>Toi&nbsp;:</b> un appel</span></div>
+        <div class="step rv"><em>ÉTAPE 2</em><h3>Je crée les campagnes</h3><p>Vidéos, messages, ciblage. Je prépare tout.</p><span class="you"><b>Toi&nbsp;:</b> quelques photos de chantier</span></div>
+        <div class="step rv"><em>ÉTAPE 3</em><h3>Le process de qualification</h3><p>Un formulaire qui filtre. Une assistante qui rappelle chaque prospect pour vérifier ses réponses. Puis je rappelle moi-même. Les curieux s'arrêtent là.</p><span class="you"><b>Toi&nbsp;:</b> rien</span></div>
+        <div class="step last rv"><em>ÉTAPE 4</em><h3>Tu rappelles et tu signes</h3><p>C'est tout.</p><span class="you"><b>Toi&nbsp;:</b> ton métier</span></div>
       </div>
 
-      <p class="res-title rv"><b>Dernier résultat client</b>Installateur de bornes de recharge (IRVE) · décembre 2026</p>
-      <div class="nums">
-        <div class="num big14 rv"><em>Chantiers signés</em><strong>+14&nbsp;000&nbsp;€</strong><span>de chiffre d'affaires signé par le client</span></div>
-        <div class="num hot rv"><strong>50</strong><span>demandes de devis reçues</span></div>
-        <div class="num rv"><strong>199,74&nbsp;€</strong><span>de budget pub dépensé</span></div>
-        <div class="num rv"><strong>3,99&nbsp;€</strong><span>par demande de devis</span></div>
+      <div class="deliver">
+        <div class="rv">
+          <h3>Voilà ce qui arrive sur ton téléphone.</h3>
+          <p class="dtxt">Pas un nom et un numéro jetés dans un tableau. Une demande passée par trois filtres avant d'arriver chez toi.</p>
+          <ol class="filter">
+            <li style="--fw:92px"><div><b>La pub</b><span>Vue par les gens de ta zone</span></div></li>
+            <li style="--fw:74px"><div><b>Le formulaire</b><span>Premier tri, selon le projet</span></div></li>
+            <li style="--fw:56px"><div><b>Mon assistante rappelle</b><span>Elle vérifie chaque réponse</span></div></li>
+            <li style="--fw:40px"><div><b>Je rappelle moi-même</b><span>Je m'assure que tout est bon</span></div></li>
+            <li class="on" style="--fw:40px"><div><b>Ton téléphone sonne</b><span>Tu rappelles, tu chiffres, tu signes</span></div></li>
+          </ol>
+        </div>
+        <div class="fwrap rv">
+          <div class="chips" role="group" aria-label="Exemple par métier">
+            <button type="button" data-t="elec" aria-pressed="true">Électricité</button>
+            <button type="button" data-t="irve" aria-pressed="false">Bornes IRVE</button>
+            <button type="button" data-t="clim" aria-pressed="false">Clim</button>
+            <button type="button" data-t="pv" aria-pressed="false">Photovoltaïque</button>
+            <button type="button" data-t="reno" aria-pressed="false">Rénovation</button>
+          </div>
+          <div class="fiche" aria-live="polite">
+            <div class="fiche-top"><span class="dot"></span><b>Nouvelle demande</b><em>Vérifiée</em></div>
+            <dl>
+              <div><dt>Projet</dt><dd id="fP">Rénovation électrique complète</dd></div>
+              <div><dt>Logement</dt><dd id="fL">Maison de 110 m², propriétaire</dd></div>
+              <div><dt>Délai</dt><dd id="fD">Travaux sous 2 mois</dd></div>
+              <div><dt>Contact</dt><dd>Mme L. · 06 •• •• •• ••</dd></div>
+            </dl>
+            <ul class="checks"><li>Formulaire</li><li>Assistante</li><li>Oubey</li></ul>
+            <p class="fiche-note">Exemple illustratif, données fictives. Le contenu exact dépend de ton métier.</p>
+          </div>
+        </div>
       </div>
-      <p class="fine">Chiffres au 19 décembre 2026. Le chiffre d'affaires signé est communiqué par le client, qui a recruté un commercial pour gérer les demandes. Chaque marché est différent, aucun résultat n'est garanti.</p>
 
-      <div class="promises"><span>Demandes jamais revendues</span><span>Compte pub à ton nom</span><span>Un point de 15 min chaque semaine</span><span>Un tableau clair&nbsp;: demandes, devis, chantiers</span></div>
+      <div class="promises rv"><span>Demandes jamais revendues</span><span>Compte pub à ton nom</span><span>Un point de 15 min chaque semaine</span><span>Un tableau clair&nbsp;: demandes, devis, chantiers</span></div>
+      <a class="next" href="#regles"><span>Et pourquoi pas une plateforme de devis&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
+  <!-- 06 MES RÈGLES -->
+  <section id="regles">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker label"><b>06</b>Ce que je crois</div>
+        <h2>Quatre règles que je ne <span class="mark">négocie pas.</span></h2>
+      </div>
+      <div class="rules">
+        <div class="rule rv">
+          <h3><small>01</small>Une demande partagée n'est pas une demande.</h3>
+          <div class="vs">
+            <p class="no"><i>✕</i><span><b>Ailleurs</b>La même demande part souvent chez plusieurs artisans. Le moins cher gagne.</span></p>
+            <p class="yes"><i>✓</i><span><b>Avec moi</b>Chaque demande est pour toi, et pour personne d'autre. Jamais revendue.</span></p>
+          </div>
+        </div>
+        <div class="rule rv">
+          <h3><small>02</small>Ce qui compte, c'est le chantier signé.</h3>
+          <div class="vs">
+            <p class="no"><i>✕</i><span><b>Ailleurs</b>On te montre des vues, des clics et des likes.</span></p>
+            <p class="yes"><i>✓</i><span><b>Avec moi</b>On compte les demandes, les rappels, les devis et les chantiers. Le reste, c'est du bruit.</span></p>
+          </div>
+        </div>
+        <div class="rule rv">
+          <h3><small>03</small>Ton compte pub t'appartient.</h3>
+          <div class="vs">
+            <p class="no"><i>✕</i><span><b>Ailleurs</b>La pub tourne souvent sur le compte de l'agence. Tu pars, tu perds tout.</span></p>
+            <p class="yes"><i>✓</i><span><b>Avec moi</b>Tu paies Meta directement et tu vois chaque euro dépensé. Si un jour on arrête, tu gardes tout.</span></p>
+          </div>
+        </div>
+        <div class="rule rv">
+          <h3><small>04</small>Je dis non quand ça ne colle pas.</h3>
+          <div class="vs">
+            <p class="no"><i>✕</i><span><b>Ailleurs</b>On signe tout le monde, et on voit après.</span></p>
+            <p class="yes"><i>✓</i><span><b>Avec moi</b>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis avant. Je préfère moins de clients et de vrais résultats.</span></p>
+          </div>
+        </div>
+      </div>
+      <a class="next" href="#criteres"><span>La règle 04 mérite une explication.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+    </div>
+  </section>
+
+  <!-- 07 POUR QUI -->
+  <section class="pick" id="criteres">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker label"><b>07</b>Pour qui</div>
+        <h2>Je ne travaille pas avec <span class="inv">tout le monde.</span></h2>
+        <p class="sub">Si je t'amène des demandes et que tu ne peux pas les traiter, on perd tous les deux notre temps. Alors je choisis. Trois critères&nbsp;: coche ceux qui sont vrais pour toi.</p>
+      </div>
+      <div class="crit" id="crit">
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>Je rappelle une demande le jour même.</b><small>Une demande rappelée vite se signe. Trois jours après, elle a signé ailleurs.</small></span></button>
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>Mon équipe peut prendre plus de chantiers.</b><small>Si ton agenda est plein, reviens quand tu as de la place.</small></span></button>
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>Je suis prêt à investir pour remplir mon agenda.</b><small>La pub se paie. L'accompagnement aussi.</small></span></button>
+      </div>
+      <div class="crit-out" id="critOut">
+        <p id="critMsg" aria-live="polite">Coche ceux qui sont vrais pour toi.</p>
+        <a class="btn btn-y" href="#candidater">Candidater <span class="ar">→</span></a>
+      </div>
+      <p class="after">Tu n'en coches pas trois&nbsp;? Ne candidate pas maintenant. Tu gagneras du temps, et moi aussi.</p>
+      <a class="next" href="#questions"><span>Une dernière question avant de candidater&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+    </div>
+  </section>
+
+  <!-- 08 QUESTIONS -->
+  <section class="faq" id="questions">
     <div class="wrap grid">
-      <div class="rv">
-        <div class="kicker label"><b>05</b>Questions</div>
-        <h2>Ce qu'on me demande <span class="mark">souvent.</span></h2>
+      <div class="stick rv">
+        <div class="kicker label"><b>08</b>Questions</div>
+        <h2>Ce qu'on me demande <span class="mark">en DM.</span></h2>
       </div>
-      <div class="rv">
-        <details><summary>Combien ça coûte&nbsp;?<i></i></summary><p>Ça dépend de ton métier, de ta zone et de tes objectifs. On en parle pendant l'appel, avec un chiffre clair et sans surprise. Le budget pub est à part&nbsp;: tu le paies directement à Meta, sur ton propre compte.</p></details>
-        <details><summary>Je dois tourner des vidéos&nbsp;?<i></i></summary><p>Pas forcément. Quelques photos ou vidéos de ton travail aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></details>
-        <details><summary>En combien de temps j'ai des demandes&nbsp;?<i></i></summary><p>Les premières demandes arrivent en général dans les jours qui suivent le lancement. On commence par une phase de test d'une à deux semaines pour voir ce que coûte une demande dans ton métier et ta zone.</p></details>
-        <details><summary>Je suis déjà débordé, ça vaut le coup&nbsp;?<i></i></summary><p>Pas maintenant. Si ton agenda est plein, on en reparle quand tu auras de la place. Je préfère te le dire franchement.</p></details>
+      <div class="dm">
+        <div class="msg q rv"><p>C'est combien&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="Oubey" width="34" height="34" loading="lazy"><p>Je ne sais pas encore si je peux t'aider. Ça dépend de ton équipe, de ta zone et de la façon dont tu traites tes demandes. Demander un prix avant ça, c'est entrer chez Mercedes et demander «&nbsp;c'est combien&nbsp;?&nbsp;» sans dire si tu veux une Classe A ou une Classe S. On en parle à l'appel, avec un chiffre clair. Le budget pub est à part&nbsp;: tu le paies directement à Meta, sur ton compte.</p></div>
+        <div class="msg q rv"><p>J'ai déjà payé une agence. J'ai rien eu.</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Je comprends la méfiance. Beaucoup vendent des vues et des clics. Moi, je regarde les demandes, les devis et les chantiers signés. Et la pub tourne sur ton compte&nbsp;: tu vois chaque euro, et tu gardes tout si on arrête.</p></div>
+        <div class="msg q rv"><p>Je dois faire des vidéos&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Pas forcément. Quelques photos ou vidéos de tes chantiers aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></div>
+        <div class="msg q rv"><p>J'ai des demandes au bout de combien de temps&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Les premières arrivent en général dans les jours qui suivent le lancement. On commence par un test d'une à deux semaines, pour voir ce que coûte une demande dans ton métier et dans ta zone.</p></div>
+        <div class="msg q rv"><p>Tu envoies la même demande à d'autres&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Jamais. Une demande, un artisan.</p></div>
+        <div class="msg q rv"><p>Je suis déjà débordé.</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Alors ce n'est pas le moment. Reviens quand tu as de la place. Je préfère te le dire franchement.</p></div>
+        <a class="next" href="#candidater"><span>Plus de questions&nbsp;? Alors il reste une chose à faire.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta" id="contact">
+  <!-- 09 CANDIDATER -->
+  <section class="cta" id="candidater">
     <div class="wrap">
       <div class="box rv">
         <div class="txt">
-          <div class="kicker label"><b>06</b>Travailler ensemble</div>
-          <h2>Tu as de la place pour de <span class="mark">nouveaux clients&nbsp;?</span></h2>
-          <p>Je ne travaille pas avec tout le monde. Raconte-moi ton activité, et on regarde ensemble si je peux t'aider.</p>
+          <div class="kicker label"><b>09</b>Candidater</div>
+          <h2>Ton agenda <span id="mois">du mois prochain</span> se joue <span class="mark">maintenant.</span></h2>
+          <p>Je ne travaille pas avec tout le monde. Raconte-moi ton activité en 2 minutes. Si ton profil colle, mon équipe t'appelle.</p>
           <ol>
-            <li><b>1</b>Tu remplis le formulaire (2 minutes)</li>
-            <li><b>2</b>On s'appelle 10 minutes</li>
-            <li><b>3</b>Si ça colle, tu repars avec un plan clair</li>
+            <li><b>1</b>Tu candidates (2 minutes)</li>
+            <li><b>2</b>Appel de sélection (10 minutes)</li>
+            <li><b>3</b>Si ça colle, je te présente un plan pour ton entreprise</li>
           </ol>
           <div class="cta-row">
-            <a class="btn btn-y" href="https://tally.so/r/M1OLE8?source=site" target="_blank" rel="noopener">Remplir le formulaire <span class="ar">→</span></a>
+            <a class="btn btn-y" href="https://tally.so/r/M1OLE8?source=site" target="_blank" rel="noopener">Je candidate <span class="ar">→</span></a>
           </div>
-          <div class="note">Gratuit, sans engagement. Je te recontacte rapidement.</div>
+          <div class="note">Tes informations ne sont jamais revendues.</div>
         </div>
         <div class="side">
-          <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt=""></picture>
-          <div class="tag">« Tu fais du bon travail. <b>Mon job, c'est que les bonnes personnes le sachent.</b> »</div>
+          <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt="" loading="lazy" width="1200" height="1600"></picture>
+          <div class="tag">«&nbsp;Tu fais du bon travail. <b>Mon job, c'est que les bonnes personnes le sachent.</b>&nbsp;»</div>
         </div>
       </div>
     </div>
@@ -443,15 +788,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <div class="fgrid">
       <div>
         <a class="logo" href="#top"><img src="oz-symbol-white.svg" alt="" width="58" height="30"><b>VIZION</b></a>
-        <p>Oubey Ourzikene, ex-électricien. Publicité Facebook et Instagram pour les artisans.</p>
+        <p>Oubey Ourzikene, ex-électricien. Je remplis l'agenda des artisans grâce à la pub Facebook et Instagram.</p>
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a></li></ul>
+        <ul><li><a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a></li><li><a href="#candidater">Candidater</a></li></ul>
       </div>
       <div>
         <h4>Le site</h4>
-        <ul><li><a href="#histoire">Mon histoire</a></li><li><a href="#convictions">Ce que je crois</a></li><li><a href="#oz">OZ Vizion</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
+        <ul><li><a href="#resultats">Résultats</a></li><li><a href="#methode">Méthode</a></li><li><a href="#histoire">Mon histoire</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
       </div>
     </div>
     <div class="big" aria-hidden="true">OZ VIZION</div>
@@ -459,15 +804,110 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   </div>
 </footer>
 
+<div class="dock" id="dock">
+  <img src="oubey-avatar.webp" alt="" width="40" height="40">
+  <span><b>Oubey</b>Ex-électricien</span>
+  <a class="btn btn-y" href="#candidater">Candidater</a>
+</div>
+
 <script>
-document.documentElement.classList.add('js');
-const hd=document.getElementById('hd');
-const onS=()=>hd.classList.toggle('solid',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
-const els=document.querySelectorAll('.rv');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(el=>io.observe(el));
-}else els.forEach(el=>el.classList.add('in'));
+(function(){
+  var d=document,w=window;
+  function $(s,c){return (c||d).querySelector(s)}
+  function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
+  d.documentElement.classList.add('js');
+
+  /* en-tête, barre de lecture, barre mobile */
+  var hd=$('#hd'),pg=$('#prog'),dock=$('#dock'),hide=0,tick=false;
+  function onS(){
+    var y=w.pageYOffset||0,h=d.documentElement.scrollHeight-w.innerHeight;
+    hd.classList.toggle('solid',y>30);
+    if(pg)pg.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(dock)dock.classList.toggle('on',y>640&&hide===0);
+    tick=false;
+  }
+  w.addEventListener('scroll',function(){if(!tick){tick=true;(w.requestAnimationFrame||setTimeout)(onS)}},{passive:true});
+  onS();
+
+  /* apparition au défilement */
+  var els=$$('.rv');
+  if('IntersectionObserver' in w){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+    var vis={};
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.tagName+e.target.id]=e.isIntersecting});hide=0;for(var k in vis){if(vis[k])hide++}onS()},{threshold:0});
+    var c=$('#candidater'),f=$('footer');if(c)io2.observe(c);if(f)io2.observe(f);
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  /* métier */
+  var T={
+    elec:{p:['Tu sous-traites pour des gros. Tu fais le boulot, le client ne connaît même pas ton nom.','Tes dimanches passent dans des devis. La moitié finit à la poubelle.','«\u00a0C\'est juste un fil à tirer.\u00a0» Ceux qui négocient chaque euro, tu n\'en peux plus.'],f:['Rénovation électrique complète','Maison de 110 m², propriétaire','Travaux sous 2 mois']},
+    irve:{p:['Tu as ta qualification IRVE. Les gens de ta zone ne le savent pas.','Ils achètent leur voiture électrique, puis prennent le premier installateur qu\'on leur met sous le nez.','Les plateformes envoient la même demande à plusieurs installateurs. Le moins cher gagne.'],f:['Borne de recharge 7,4 kW','Maison individuelle, propriétaire','Voiture livrée dans 3 semaines']},
+    clim:{p:['En juin, ton téléphone explose. En novembre, plus rien.','Les grandes enseignes paient de la pub toute l\'année. Toi, tu attends qu\'on te recommande.','Tu te déplaces pour des devis «\u00a0juste pour voir\u00a0».'],f:['Climatisation réversible, 3 pièces','Maison, propriétaire','Pose avant l\'été']},
+    pv:{p:['Les arnaqueurs ont sali le métier. Et c\'est toi qui dois prouver que tu es sérieux.','Les contacts achetés ont déjà reçu cinq appels avant le tien.','Un beau chantier se gagne sur la confiance. Encore faut-il qu\'on te trouve.'],f:['Panneaux photovoltaïques, 6 kWc','Maison, toiture plein sud, propriétaire','Projet sous 3 mois']},
+    reno:{p:['Un mois plein, un mois creux. Et une équipe à payer dans les deux cas.','Tu repasses derrière des bricoleurs pendant que les beaux chantiers partent ailleurs.','Tu ne choisis pas tes chantiers. Tu prends ce qui tombe.'],f:['Rénovation complète d\'une salle de bain','Appartement, propriétaire','Travaux sous 2 mois']}
+  };
+  function setT(k,anim){
+    var t=T[k];if(!t)return;
+    $$('.chips button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===k?'true':'false')});
+    $$('#pains .pain p').forEach(function(p,i){p.textContent=t.p[i]});
+    var box=$('#pains');
+    if(box&&anim){box.classList.remove('sw');void box.offsetWidth;box.classList.add('sw')}
+    var a=$('#fP'),b=$('#fL'),c2=$('#fD');
+    if(a)a.textContent=t.f[0];if(b)b.textContent=t.f[1];if(c2)c2.textContent=t.f[2];
+  }
+  $$('.chips button').forEach(function(b){b.addEventListener('click',function(){setT(b.getAttribute('data-t'),true)})});
+
+  /* slides */
+  var sl=$('#slides'),dots=$('#dots');
+  if(sl&&dots){
+    var items=$$('.slide',sl);
+    items.forEach(function(){dots.appendChild(d.createElement('i'))});
+    var ds=$$('i',dots);
+    function step(){return items.length>1?(items[1].offsetLeft-items[0].offsetLeft):sl.clientWidth}
+    function upd(){
+      var i=Math.round(sl.scrollLeft/step());
+      if(sl.scrollLeft>4&&sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-6)i=items.length-1;
+      i=Math.max(0,Math.min(items.length-1,i));
+      ds.forEach(function(x,n){x.classList.toggle('on',n===i)});
+    }
+    var st=false;
+    sl.addEventListener('scroll',function(){if(!st){st=true;(w.requestAnimationFrame||setTimeout)(function(){upd();st=false})}},{passive:true});
+    function go(dir){
+      var i=Math.max(0,Math.min(items.length-1,Math.round(sl.scrollLeft/step())+dir)),x=i*step();
+      try{sl.scrollTo({left:x,behavior:'smooth'})}catch(e){sl.scrollLeft=x}
+    }
+    sl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    var p=$('#sPrev'),n=$('#sNext');
+    if(p)p.addEventListener('click',function(){go(-1)});
+    if(n)n.addEventListener('click',function(){go(1)});
+    upd();
+  }
+
+  /* calcul */
+  var rC=$('#rC'),rM=$('#rM');
+  function eur(n){var s;try{s=n.toLocaleString('fr-FR')}catch(e){s=String(n)}return s.replace(/[\u202f\u00a0 ]/g,'\u00a0')+'\u00a0€'}
+  function calc(){
+    var c=+rC.value,m=+rM.value;
+    $('#oC').textContent=c;$('#oM').textContent=eur(m);
+    $('#oR').textContent=eur(c*m);$('#oY').textContent=eur(c*m*12);
+    [rC,rM].forEach(function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+  }
+  if(rC&&rM){rC.addEventListener('input',calc);rM.addEventListener('input',calc);calc()}
+
+  /* critères */
+  var cb=$$('#crit button'),co=$('#critOut'),cm=$('#critMsg');
+  function crit(){
+    var n=cb.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;
+    co.classList.toggle('ok',n===3);
+    cm.textContent=n===3?'Tu coches les trois. On devrait se parler.':(n===0?'Coche ceux qui sont vrais pour toi.':(n===2?'Encore un.':'Encore deux.'));
+  }
+  cb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');crit()})});
+
+  /* mois prochain */
+  var mo=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][(new Date().getMonth()+1)%12];
+  var me=$('#mois');if(me)me.textContent=(/^[aeiou]/.test(mo)?'d\u2019':'de\u00a0')+mo;
+})();
 </script>
 </body>
 </html>

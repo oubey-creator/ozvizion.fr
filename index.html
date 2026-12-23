@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oubey · OZ Vizion</title>
-<meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Parle aux artisans (électricité, bornes IRVE, climatisation, photovoltaïque, rénovation) : leur quotidien, son parcours d'ex-électricien, sa dernière campagne en slides, sa méthode, ses règles, ses trois critères et la candidature. Autres noms : site vitrine, page perso, landing OZ Vizion.">
+<meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Parle aux artisans (électricité, bornes IRVE, climatisation, photovoltaïque, rénovation) : leur quotidien, son parcours d'ex-électricien, sa méthode, ses règles, ses trois critères et la candidature. Autres noms : site vitrine, page perso, landing OZ Vizion.">
 <meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. Je remplis l'agenda des artisans avec des demandes de devis qualifiées, grâce à la publicité Facebook et Instagram.">
 <meta name="theme-color" content="#F7F5F0">
 <meta name="format-detection" content="telephone=no">
@@ -90,24 +90,15 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .badge .core{position:absolute;top:34px;left:34px;right:34px;bottom:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .badge .core img{width:44px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.proof{position:absolute;z-index:3;right:24px;bottom:24px;max-width:356px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px rgba(0,0,0,.18);text-decoration:none;display:block;transition:transform .25s}
-.proof:hover{transform:translateY(-3px)}
-.proof small{display:block;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.proof img{position:static;margin-top:10px;width:100%;height:auto;border:1px solid #E3E1DA;border-radius:8px}
-.proof p{margin:10px 0 0;font-size:14px;line-height:1.4;font-weight:600}
-.proof p b{font-weight:800;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px}
 .pic-name{display:none}
 
 /* trust */
 .trust{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
 .trust li{display:flex;align-items:center;gap:12px;background:var(--w);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.trust li.star{background:var(--ink);border-color:var(--ink);color:var(--w)}
 .trust i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--y);display:grid;place-items:center}
 .trust svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .trust b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .trust span{display:block;font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
-.trust li.star span{color:#B9BBC0}
-.trust mark{background:none;color:var(--y)}
 
 /* marquee */
 .marquee{background:var(--ink);color:var(--w);overflow:hidden;padding:22px 0}
@@ -173,55 +164,6 @@ h2{margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;le
 .chap.key .n{color:var(--y)}
 .chap.key p{color:var(--ink);font-weight:800;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.03em;line-height:1.2}
 
-/* 04 preuve */
-.slides{--sw:min(78vw,340px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:40px;padding:4px var(--edge) 10px;scroll-padding-left:var(--edge)}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:none;width:var(--sw);height:calc(var(--sw)*1.25);scroll-snap-align:start;border-radius:26px;padding:24px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--w);color:var(--ink);border:1px solid var(--line);text-decoration:none}
-.slide.k{background:var(--ink);color:var(--w);border-color:var(--ink)}
-.slide.y{background:var(--y);border-color:var(--y)}
-.slide small{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.72;position:relative}
-.slide .pg{position:absolute;top:24px;right:24px;font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.55}
-.slide strong{margin-top:auto;font-weight:800;line-height:.9;letter-spacing:-.06em;white-space:nowrap;font-size:calc(var(--sw)*.172);position:relative}
-.slide strong.xl{font-size:calc(var(--sw)*.46)}
-.slide.k strong{color:var(--y)}
-.slide h3{margin:auto 0 0;font-size:calc(var(--sw)*.118);font-weight:800;letter-spacing:-.045em;line-height:1;position:relative}
-.slide p{margin:14px 0 0;font-weight:700;font-size:17px;line-height:1.3;position:relative}
-.slide.k p{color:#D5D7DB}
-.slide.cover::before{content:"";position:absolute;top:-8%;height:46%;right:36%;width:42px;background:var(--ink);transform:skewX(-24deg)}
-.slide.cover::after{content:"";position:absolute;top:-8%;height:46%;right:57%;width:12px;background:var(--ink);transform:skewX(-24deg);opacity:.25}
-.slide .go{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;position:relative}
-.slide .go i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--y);font-style:normal}
-.snav{display:flex;align-items:center;gap:14px;margin-top:16px}
-.dots{display:flex;gap:6px;margin-right:auto}
-.dots i{width:8px;height:8px;border-radius:99px;background:#CFCBC0;transition:width .25s,background .25s;display:block}
-.dots i.on{width:26px;background:var(--ink)}
-.snav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px;font-weight:800;transition:background .2s,color .2s}
-.snav button:hover{background:var(--ink);color:var(--y)}
-.cap{margin:44px 0 0;background:var(--w);border:1px solid var(--line);border-radius:22px;padding:22px}
-.cap figcaption{color:var(--mute);font-size:11px}
-.cap-imgs{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:flex-start}
-.cap-imgs img{border:1px solid #E3E1DA;border-radius:8px;height:auto}
-.cap .om{display:none}
-.cap p{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute);max-width:780px}
-.calc{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:var(--r);overflow:hidden;background:var(--w);border:1px solid var(--line)}
-.calc-l{padding:clamp(24px,3.4vw,48px)}
-.calc .label{color:var(--mute)}
-.calc h3{margin:12px 0 22px;font-size:clamp(27px,3.1vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
-.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:700;font-size:15.5px;line-height:1.35;margin-top:20px}
-.calc output{flex:none;font-weight:800;font-size:21px;letter-spacing:-.03em;white-space:nowrap}
-input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:38px;margin:2px 0 0;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) var(--p,20%),#DAD6CC var(--p,20%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--y);border:3px solid var(--ink);margin-top:-11px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DAD6CC}
-input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--ink)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
-.calc-r{background:var(--ink);color:var(--w);padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center}
-.calc-r .label{color:#9A9DA3}
-.calc-r strong{display:block;margin-top:14px;font-size:clamp(42px,5vw,70px);font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--y);white-space:nowrap}
-.calc-r .per{font-weight:700;color:#C5C7CC}
-.calc-r .yr{margin:18px 0 0;padding-top:18px;border-top:1px solid #2E2E31;font-weight:700;color:#C5C7CC}
-.calc-r .yr b{color:var(--w);font-size:22px;letter-spacing:-.03em;white-space:nowrap}
-.calc-r p.fine{margin:16px 0 0;font-size:14px;line-height:1.5;color:#9A9DA3}
 
 /* 05 méthode */
 .oz{background:var(--ink);color:var(--w);border-radius:var(--r);margin:0 14px;position:relative;overflow:hidden}
@@ -373,7 +315,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .hero-pic{order:-1;margin:84px 12px 0;height:118vw;max-height:640px;align-self:start}
   .hero-pic img{object-position:50% 30%}
   .hero .label{display:none}
-  .proof{display:none}
   .pic-name{display:block;position:absolute;z-index:3;left:20px;right:20px;bottom:18px;color:var(--w)}
   .pic-name b{display:block;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
   .pic-name span{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);background:var(--y);padding:5px 9px;border-radius:6px}
@@ -383,7 +324,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .badge{top:16px;left:16px;right:auto;width:92px;height:92px}
   .badge .core{top:24px;left:24px;right:24px;bottom:24px}
   .badge .core img{width:30px}
-  .story .grid,.faq .grid,.oz .head,.cta .box,.calc,.deliver,.rule{grid-template-columns:1fr}
+  .story .grid,.faq .grid,.oz .head,.cta .box,.deliver,.rule{grid-template-columns:1fr}
   .story .stick,.faq .stick{position:static}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pains,.crit{grid-template-columns:1fr}
@@ -422,11 +363,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .rule h3{flex-direction:column;gap:6px}
   .rule h3 small{padding:0}
   .comfort{padding:22px 22px 24px}
-  .cap{padding:16px}
-  .cap .od{display:none}
-  .cap .om{display:block}
   .step{padding:22px 20px 20px}
-  .calc-r strong{font-size:46px}
   .msg p{max-width:92%;font-size:16px}
   .cta .side{min-height:340px}
   .cta .side img{object-position:50% 22%}
@@ -451,9 +388,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <div class="wrap top">
     <a class="logo" href="#top" aria-label="OZ Vizion, accueil"><img src="oz-symbol.svg" alt="" width="58" height="30"><b>VIZION</b></a>
     <nav aria-label="Navigation principale">
-      <a href="#resultats">Résultats</a>
-      <a href="#methode">Méthode</a>
       <a href="#histoire">Mon histoire</a>
+      <a href="#methode">Méthode</a>
       <a class="btn btn-ink" href="#candidater"><span class="long">Travailler avec moi</span><span class="short">Candidater</span></a>
     </nav>
   </div>
@@ -469,14 +405,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <h1>J'ai quitté les chantiers pour remplir <em>l'agenda</em> des autres.</h1>
       <p class="lead">Je m'appelle <b>Oubey</b>. Avant, je tirais des câbles. Aujourd'hui, je remplis l'agenda des artisans avec des <b>demandes de devis qualifiées</b>, grâce à la pub Facebook et Instagram.</p>
       <ul class="trust" aria-label="En bref">
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M4 13 6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></i><div><b>50 demandes</b><span>de devis pour 199,74&nbsp;€ de pub</span></div></li>
-        <li class="star"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><div><b><mark>+14&nbsp;000&nbsp;€</mark></b><span>signés derrière ma dernière campagne</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Ex-électricien</b><span>je connais le terrain</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><div><b>3 ans</b><span>d'expérience sur Meta</span></div></li>
       </ul>
       <div class="cta-row">
         <a class="btn btn-ink" href="#candidater">Travailler avec moi <span class="ar">→</span></a>
-        <a class="btn btn-line" href="#resultats">Voir le dernier résultat</a>
+        <a class="btn btn-line" href="#histoire">Lire mon histoire</a>
       </div>
     </div>
 
@@ -488,11 +422,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="100" fill="#FEC102"/><text font-family="Manrope" font-weight="800" font-size="17" letter-spacing="5.2" fill="#121212"><textPath href="#c">EX-ÉLECTRICIEN · FONDATEUR · OZ VIZION ·</textPath></text></svg>
         <span class="core"><img src="oz-symbol-white.svg" alt=""></span>
       </div>
-      <a class="proof" href="#resultats">
-        <small>Capture Meta · décembre 2026</small>
-        <img src="cap-1.png" width="316" height="95" loading="lazy" alt="Capture Meta : 50 prospects par formulaire, 3,99 € par résultat">
-        <p>50 demandes de devis à 3,99&nbsp;€. <b>Voir le détail</b></p>
-      </a>
     </div>
   </div>
 
@@ -558,64 +487,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <article class="chap rv"><span class="n">03</span><div><h3>Les nuits</h3><p>Le soir, j'ai appris la pub Facebook et Instagram pour trouver mes propres chantiers. Tester, rater, recommencer. Trois ans plus tard, c'est mon métier.</p></div></article>
         <article class="chap key rv"><span class="n">04</span><div><h3>Le choix</h3><p>On m'a proposé un CDI. J'ai dit non. Je voulais faire ça à 100&nbsp;%.</p></div></article>
         <article class="chap rv"><span class="n">05</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour les autres artisans ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
-        <a class="next" href="#resultats"><span>Très bien. Mais est-ce que ça marche&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+        <a class="next" href="#methode"><span>Ok. Et concrètement, ça se passe comment&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
       </div>
     </div>
   </section>
 
-  <!-- 04 LA PREUVE -->
-  <section class="res" id="resultats">
-    <div class="wrap rv">
-      <div class="kicker label"><b>04</b>La preuve</div>
-      <h2>Des chiffres. <span class="mark">Pas des promesses.</span></h2>
-      <p class="sub">Ma dernière campagne&nbsp;: bornes IRVE, décembre 2026. Fais défiler.</p>
-    </div>
-    <div class="slides" id="slides" tabindex="0" aria-label="Étude de cas en 6 images">
-      <div class="slide y cover"><small>Étude de cas</small><span class="pg">1/6</span><h3>Bornes IRVE.<br>Décembre 2026.</h3><p>Ma dernière campagne, en cinq images.</p><span class="go">Fais défiler <i>→</i></span></div>
-      <div class="slide k"><small>Le budget pub</small><span class="pg">2/6</span><strong>199,74&nbsp;€</strong><p>dépensés sur Facebook et Instagram. C'est tout.</p></div>
-      <div class="slide"><small>Les demandes</small><span class="pg">3/6</span><strong class="xl">50</strong><p>demandes de devis reçues. Soit 3,99&nbsp;€ la demande.</p></div>
-      <div class="slide y"><small>Derrière</small><span class="pg">4/6</span><strong>+14&nbsp;000&nbsp;€</strong><p>de chiffre d'affaires signé au 19 décembre. Et ça continue de signer.</p></div>
-      <div class="slide k"><small>La suite</small><span class="pg">5/6</span><h3>Un commercial recruté.</h3><p>L'entreprise a dû embaucher pour gérer les demandes.</p></div>
-      <a class="slide" href="#calcul"><small>Et toi&nbsp;?</small><span class="pg">6/6</span><h3>Ta place libre, elle vaut combien&nbsp;?</h3><span class="go">Fais le calcul <i>↓</i></span></a>
-    </div>
-    <div class="wrap">
-      <div class="snav"><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="sPrev" aria-label="Image précédente">←</button><button type="button" id="sNext" aria-label="Image suivante">→</button></div>
-      <figure class="cap rv">
-        <figcaption class="label">Capture brute · gestionnaire de publicités Meta</figcaption>
-        <div class="cap-imgs">
-          <img src="cap-1.png" width="316" height="95" loading="lazy" alt="Capture Meta : 50 résultats, prospects par formulaire, coût par résultat 3,99 €">
-          <img class="od" src="cap-2.png" width="436" height="95" loading="lazy" alt="Capture Meta : montant dépensé 199,74 €, 8 135 impressions, couverture 3 810">
-          <img class="om" src="cap-3.png" width="146" height="95" loading="lazy" alt="Capture Meta : montant dépensé 199,74 €">
-        </div>
-        <p>Période affichée&nbsp;: du 19 novembre au 18 décembre 2026. Le chiffre d'affaires signé est celui communiqué par l'entreprise au 19 décembre. Chaque marché est différent&nbsp;: aucun résultat n'est garanti.</p>
-      </figure>
-      <div class="calc rv" id="calcul">
-        <div class="calc-l">
-          <div class="label">Fais le calcul pour toi</div>
-          <h3>Ta place libre, elle vaut combien&nbsp;?</h3>
-          <label for="rC"><span>Chantiers en plus que ton équipe peut prendre, par mois</span><output id="oC" for="rC">4</output></label>
-          <input type="range" id="rC" min="1" max="20" step="1" value="4">
-          <label for="rM"><span>Montant moyen d'un chantier</span><output id="oM" for="rM">3&nbsp;000&nbsp;€</output></label>
-          <input type="range" id="rM" min="500" max="20000" step="250" value="3000">
-        </div>
-        <div class="calc-r">
-          <div class="label">Ce que ça représente</div>
-          <strong id="oR">12&nbsp;000&nbsp;€</strong>
-          <span class="per">de chantiers en plus, par mois</span>
-          <p class="yr">Soit <b id="oY">144&nbsp;000&nbsp;€</b> par an.</p>
-          <p class="fine">Ce n'est pas une promesse. C'est ce que vaut ta capacité quand elle est remplie.</p>
-        </div>
-      </div>
-      <a class="next" href="#methode"><span>Ok. Et comment on la remplit, cette place&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
-    </div>
-  </section>
-
-  <!-- 05 LA MÉTHODE -->
+  <!-- 04 LA MÉTHODE -->
   <section class="oz" id="methode">
     <div class="wrap">
       <div class="head rv">
         <div>
-          <div class="kicker label"><b>05</b>Ce qui en découle</div>
+          <div class="kicker label"><b>04</b>Ce qui en découle</div>
           <div class="brand"><img src="oz-symbol-white.svg" alt="OZ" width="85" height="44"><b>VIZION</b></div>
           <h2>Mon agence. <span class="y">Ma méthode.</span></h2>
         </div>
@@ -668,11 +550,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     </div>
   </section>
 
-  <!-- 06 MES RÈGLES -->
+  <!-- 05 MES RÈGLES -->
   <section id="regles">
     <div class="wrap">
       <div class="rv">
-        <div class="kicker label"><b>06</b>Ce que je crois</div>
+        <div class="kicker label"><b>05</b>Ce que je crois</div>
         <h2>Quatre règles que je ne <span class="mark">négocie pas.</span></h2>
       </div>
       <div class="rules">
@@ -701,7 +583,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
           <h3><small>04</small>Je dis non quand ça ne colle pas.</h3>
           <div class="vs">
             <p class="no"><i>✕</i><span><b>Ailleurs</b>On signe tout le monde, et on voit après.</span></p>
-            <p class="yes"><i>✓</i><span><b>Avec moi</b>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis avant. Je préfère moins de clients et de vrais résultats.</span></p>
+            <p class="yes"><i>✓</i><span><b>Avec moi</b>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis avant. Je préfère moins de clients, et du travail bien fait.</span></p>
           </div>
         </div>
       </div>
@@ -709,11 +591,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     </div>
   </section>
 
-  <!-- 07 POUR QUI -->
+  <!-- 06 POUR QUI -->
   <section class="pick" id="criteres">
     <div class="wrap">
       <div class="rv">
-        <div class="kicker label"><b>07</b>Pour qui</div>
+        <div class="kicker label"><b>06</b>Pour qui</div>
         <h2>Je ne travaille pas avec <span class="inv">tout le monde.</span></h2>
         <p class="sub">Si je t'amène des demandes et que tu ne peux pas les traiter, on perd tous les deux notre temps. Alors je choisis. Trois critères&nbsp;: coche ceux qui sont vrais pour toi.</p>
       </div>
@@ -731,11 +613,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     </div>
   </section>
 
-  <!-- 08 QUESTIONS -->
+  <!-- 07 QUESTIONS -->
   <section class="faq" id="questions">
     <div class="wrap grid">
       <div class="stick rv">
-        <div class="kicker label"><b>08</b>Questions</div>
+        <div class="kicker label"><b>07</b>Questions</div>
         <h2>Ce qu'on me demande <span class="mark">en DM.</span></h2>
       </div>
       <div class="dm">
@@ -746,7 +628,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <div class="msg q rv"><p>Je dois faire des vidéos&nbsp;?</p></div>
         <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Pas forcément. Quelques photos ou vidéos de tes chantiers aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></div>
         <div class="msg q rv"><p>J'ai des demandes au bout de combien de temps&nbsp;?</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Les premières arrivent en général dans les jours qui suivent le lancement. On commence par un test d'une à deux semaines, pour voir ce que coûte une demande dans ton métier et dans ta zone.</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>On commence par un test d'une à deux semaines, pour voir ce que coûte une demande dans ton métier et dans ta zone. Avant ça, personne ne peut te donner un chiffre sérieux.</p></div>
         <div class="msg q rv"><p>Tu envoies la même demande à d'autres&nbsp;?</p></div>
         <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Jamais. Une demande, un artisan.</p></div>
         <div class="msg q rv"><p>Je suis déjà débordé.</p></div>
@@ -756,12 +638,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     </div>
   </section>
 
-  <!-- 09 CANDIDATER -->
+  <!-- 08 CANDIDATER -->
   <section class="cta" id="candidater">
     <div class="wrap">
       <div class="box rv">
         <div class="txt">
-          <div class="kicker label"><b>09</b>Candidater</div>
+          <div class="kicker label"><b>08</b>Candidater</div>
           <h2>Ton agenda <span id="mois">du mois prochain</span> se joue <span class="mark">maintenant.</span></h2>
           <p>Je ne travaille pas avec tout le monde. Raconte-moi ton activité en 2 minutes. Si ton profil colle, mon équipe t'appelle.</p>
           <ol>
@@ -796,7 +678,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       </div>
       <div>
         <h4>Le site</h4>
-        <ul><li><a href="#resultats">Résultats</a></li><li><a href="#methode">Méthode</a></li><li><a href="#histoire">Mon histoire</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
+        <ul><li><a href="#histoire">Mon histoire</a></li><li><a href="#methode">Méthode</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
       </div>
     </div>
     <div class="big" aria-hidden="true">OZ VIZION</div>
@@ -857,43 +739,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     if(a)a.textContent=t.f[0];if(b)b.textContent=t.f[1];if(c2)c2.textContent=t.f[2];
   }
   $$('.chips button').forEach(function(b){b.addEventListener('click',function(){setT(b.getAttribute('data-t'),true)})});
-
-  /* slides */
-  var sl=$('#slides'),dots=$('#dots');
-  if(sl&&dots){
-    var items=$$('.slide',sl);
-    items.forEach(function(){dots.appendChild(d.createElement('i'))});
-    var ds=$$('i',dots);
-    function step(){return items.length>1?(items[1].offsetLeft-items[0].offsetLeft):sl.clientWidth}
-    function upd(){
-      var i=Math.round(sl.scrollLeft/step());
-      if(sl.scrollLeft>4&&sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-6)i=items.length-1;
-      i=Math.max(0,Math.min(items.length-1,i));
-      ds.forEach(function(x,n){x.classList.toggle('on',n===i)});
-    }
-    var st=false;
-    sl.addEventListener('scroll',function(){if(!st){st=true;(w.requestAnimationFrame||setTimeout)(function(){upd();st=false})}},{passive:true});
-    function go(dir){
-      var i=Math.max(0,Math.min(items.length-1,Math.round(sl.scrollLeft/step())+dir)),x=i*step();
-      try{sl.scrollTo({left:x,behavior:'smooth'})}catch(e){sl.scrollLeft=x}
-    }
-    sl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
-    var p=$('#sPrev'),n=$('#sNext');
-    if(p)p.addEventListener('click',function(){go(-1)});
-    if(n)n.addEventListener('click',function(){go(1)});
-    upd();
-  }
-
-  /* calcul */
-  var rC=$('#rC'),rM=$('#rM');
-  function eur(n){var s;try{s=n.toLocaleString('fr-FR')}catch(e){s=String(n)}return s.replace(/[\u202f\u00a0 ]/g,'\u00a0')+'\u00a0€'}
-  function calc(){
-    var c=+rC.value,m=+rM.value;
-    $('#oC').textContent=c;$('#oM').textContent=eur(m);
-    $('#oR').textContent=eur(c*m);$('#oY').textContent=eur(c*m*12);
-    [rC,rM].forEach(function(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
-  }
-  if(rC&&rM){rC.addEventListener('input',calc);rM.addEventListener('input',calc);calc()}
 
   /* critères */
   var cb=$$('#crit button'),co=$('#critOut'),cm=$('#critMsg');

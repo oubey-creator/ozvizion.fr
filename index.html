@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oubey · OZ Vizion</title>
-<meta name="claude:search" content="Site personnel d'Oubey Ourzikene, fondateur d'OZ Vizion : grande photo d'Oubey en terrasse devant son ordinateur, gros titres noirs sur fond clair, touches jaunes. Parle aux artisans (électricité, bornes IRVE, climatisation, photovoltaïque, rénovation) : leur quotidien, son parcours d'ex-électricien, sa méthode, ses règles, ses trois critères et la candidature. Autres noms : site vitrine, page perso, landing OZ Vizion.">
-<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. Je remplis l'agenda des artisans avec des demandes de devis qualifiées, grâce à la publicité Facebook et Instagram.">
+<meta name="claude:search" content="Site d'Oubey Ourzikene, fondateur d'OZ Vizion, pour les entreprises d'installation qui ont des commerciaux et des équipes de pose (pompe à chaleur, photovoltaïque, bornes IRVE, climatisation). Fond clair, cartes arrondies, grande photo de lui, touches jaunes et noires. On y lit son histoire d'ex-électricien, sa méthode, une chaîne interactive de l'entreprise, un exemple de demandes, un comparatif et trois critères. Autres noms : site vitrine, landing OZ Vizion.">
+<meta name="description" content="Oubey Ourzikene, ex-électricien et fondateur d'OZ Vizion. J'amène des demandes de devis qualifiées aux entreprises d'installation : pompe à chaleur, photovoltaïque, bornes IRVE, climatisation.">
 <meta name="theme-color" content="#F7F5F0">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://ozvizion.fr/">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://ozvizion.fr/">
 <meta property="og:site_name" content="Oubey · OZ Vizion">
-<meta property="og:title" content="J'ai quitté les chantiers pour remplir l'agenda des autres.">
-<meta property="og:description" content="Oubey, ex-électricien. Des demandes de devis qualifiées pour les artisans, grâce à la pub Facebook et Instagram.">
+<meta property="og:title" content="Vos commerciaux savent signer. Je leur amène la demande.">
+<meta property="og:description" content="Oubey, ex-électricien. Des demandes de devis qualifiées pour les entreprises d'installation : pompe à chaleur, photovoltaïque, bornes IRVE, climatisation.">
 <meta property="og:image" content="https://ozvizion.fr/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,6 +46,11 @@ button{font-family:inherit}
 .mark{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);padding:0 .08em}
 .inv{display:inline-block;background:var(--ink);color:var(--y);padding:.04em .16em .1em;border-radius:6px}
 section[id]{scroll-margin-top:64px}
+
+/* le nom, toujours en noir et jaune */
+.bz{display:inline-block;background:var(--ink);color:var(--y)!important;font-weight:800;letter-spacing:-.01em;line-height:1.15;padding:.14em .5em .18em;border-radius:8px;white-space:nowrap}
+.oz .bz,footer .bz{background:var(--y);color:var(--ink)!important}
+.who{margin:0;font-weight:700;font-size:16px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s,opacity .2s}
@@ -105,13 +110,14 @@ nav .btn{min-height:44px;padding:0 18px;font-size:14px}
 .track{display:flex;width:max-content;animation:slide 46s linear infinite}
 .track span{display:flex;align-items:center;gap:28px;padding-right:28px;font-weight:800;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;white-space:nowrap}
 .track span i{width:16px;height:16px;background:var(--y);transform:skewX(-20deg);display:block;flex:none}
+.track span b{font-weight:800;color:var(--y)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* sections */
 section{padding:clamp(72px,10vw,140px) 0}
 .kicker{display:flex;align-items:center;gap:14px;color:var(--mute);margin-bottom:26px}
 .kicker b{display:inline-grid;place-items:center;min-width:38px;height:26px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--y);font-size:12px;letter-spacing:.06em}
-h2{margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;letter-spacing:-.05em}
+h2{text-wrap:balance;margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;letter-spacing:-.05em}
 .sub{margin:22px 0 0;max-width:580px;color:var(--txt);font-size:18px}
 
 /* next teaser */
@@ -137,12 +143,24 @@ h2{margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;le
 .comfort b{color:var(--y);font-size:clamp(24px,2.6vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .comfort p{margin:0}
 
-/* 02 déclic */
+/* la chaîne */
+.chain{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chain .pain{min-height:220px;transition:background .35s,color .35s,border-color .35s}
+.chain h3{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.chain .pain p{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--txt)}
+.chain .pain:first-child{background:transparent;border:2px dashed #A8A598}
+.chain.on .pain{background:var(--ink);border-color:var(--ink)}
+.chain.on .pain h3{color:var(--y)}.chain.on .pain p{color:#E2E3E6}
+.chain.on .pain:first-child{background:var(--y);border:2px solid var(--y)}
+.chain.on .pain:first-child h3,.chain.on .pain:first-child p{color:var(--ink)}
+.chain.on .pain:nth-child(2){transition-delay:.1s}.chain.on .pain:nth-child(3){transition-delay:.2s}.chain.on .pain:nth-child(4){transition-delay:.3s}
+
+/* 02 constat */
 .manif{background:var(--y);position:relative;overflow:hidden}
 .manif::before{content:"";position:absolute;right:-6%;top:-20%;bottom:-20%;width:22%;background:var(--ink);transform:skewX(-24deg);opacity:.06}
 .manif .wrap{position:relative}
 .manif .kicker{color:var(--ink)}
-.manif blockquote{margin:0;font-weight:800;font-size:clamp(36px,6.2vw,96px);line-height:1.04;letter-spacing:-.055em;max-width:14ch}
+.manif blockquote{margin:0;font-weight:800;font-size:clamp(36px,5.4vw,78px);line-height:1.04;letter-spacing:-.055em;max-width:none}
 .manif blockquote span{display:inline-block;margin-top:.18em;color:var(--y);background:var(--ink);padding:.06em .16em .1em;border-radius:6px}
 .msub{margin:36px 0 0;font-weight:800;font-size:clamp(21px,2.3vw,32px);letter-spacing:-.035em;line-height:1.15}
 .sig{display:flex;align-items:center;gap:14px;margin-top:26px;font-weight:800}
@@ -233,6 +251,16 @@ h2{margin:0;font-weight:800;font-size:clamp(34px,4.8vw,68px);line-height:1.01;le
 .vs .no i{background:#E0DDD4;color:#7A7D83}
 .vs .yes{background:var(--w);border:1px solid var(--line);font-weight:600}
 .vs .yes i{background:var(--y);color:var(--ink)}
+
+/* 06 rythme */
+.flat{padding-top:0}
+.up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:48px}
+.up>div{border-radius:24px;padding:26px 26px 30px;background:var(--w);border:1px solid var(--line);min-height:210px}
+.up>div:nth-child(2){min-height:290px;background:var(--y);border-color:var(--y)}
+.up>div:nth-child(3){min-height:370px;background:var(--ink);border-color:var(--ink);color:#D5D7DB}
+.up h3{margin:0 0 12px;font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.up>div:nth-child(3) h3{color:var(--y)}
+.up p{margin:0}
 
 /* 07 critères */
 .pick{background:var(--y);position:relative;overflow:hidden}
@@ -327,8 +355,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .story .grid,.faq .grid,.oz .head,.cta .box,.deliver,.rule{grid-template-columns:1fr}
   .story .stick,.faq .stick{position:static}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pains,.crit{grid-template-columns:1fr}
-  .pain{min-height:0;gap:14px}
+  .pains,.crit,.up{grid-template-columns:1fr}
+  .pain,.chain .pain{min-height:0;gap:8px;padding:20px 22px 22px}
+  .up>div,.up>div:nth-child(2),.up>div:nth-child(3){min-height:0}
+  .up>div:nth-child(1){margin-right:20%}.up>div:nth-child(2){margin-right:10%}
+  .hero .who{display:none}
+  .dk nav{visibility:hidden}
   .crit button{min-height:0;flex-direction:row;align-items:flex-start;gap:16px}
   .crit button i{flex:none}
   .comfort{grid-template-columns:1fr}
@@ -346,7 +378,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   body{font-size:16px}
   .logo b{font-size:12px;letter-spacing:.28em}
   nav .btn{padding:0 14px}
-  nav .long{display:none}
   .hero h1{font-size:40px;line-height:1}
   .hero p.lead{margin-top:18px}
   .trust{margin-top:22px;gap:8px}
@@ -374,12 +405,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .next{margin-top:40px}
 }
 @media (min-width:601px){
-  nav .short{display:none}
   .dock .btn{min-height:44px;padding:0 20px;font-size:15px}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"OZ Vizion","url":"https://ozvizion.fr/","image":"https://ozvizion.fr/og.jpg","email":"direction@ozvizion.fr","description":"Publicité Facebook et Instagram pour les artisans : électricité, bornes IRVE, climatisation, photovoltaïque, rénovation.","areaServed":"FR","address":{"@type":"PostalAddress","postalCode":"78740","addressLocality":"Vaux-sur-Seine","addressCountry":"FR"},"founder":{"@type":"Person","name":"Oubey Ourzikene","jobTitle":"Fondateur"}}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"OZ Vizion","url":"https://ozvizion.fr/","image":"https://ozvizion.fr/og.jpg","email":"direction@ozvizion.fr","description":"Demandes de devis qualifiées pour les entreprises d'installation : pompe à chaleur, photovoltaïque, bornes IRVE, climatisation.","areaServed":"FR","address":{"@type":"PostalAddress","postalCode":"78740","addressLocality":"Vaux-sur-Seine","addressCountry":"FR"},"founder":{"@type":"Person","name":"Oubey Ourzikene","jobTitle":"Fondateur"}}
 </script>
 </head>
 <body>
@@ -389,8 +419,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <a class="logo" href="#top" aria-label="OZ Vizion, accueil"><img src="oz-symbol.svg" alt="" width="58" height="30"><b>VIZION</b></a>
     <nav aria-label="Navigation principale">
       <a href="#histoire">Mon histoire</a>
-      <a href="#methode">Méthode</a>
-      <a class="btn btn-ink" href="#candidater"><span class="long">Travailler avec moi</span><span class="short">Candidater</span></a>
+      <a href="#methode">Ma méthode</a>
+      <a class="btn btn-ink" href="#travailler">Travailler avec moi</a>
     </nav>
   </div>
   <i class="prog" id="prog" aria-hidden="true"></i>
@@ -401,72 +431,60 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <!-- HERO -->
   <div class="hero">
     <div class="hero-txt">
-      <span class="label"><i></i>Oubey Ourzikene · fondateur d'OZ Vizion</span>
-      <h1>J'ai quitté les chantiers pour remplir <em>l'agenda</em> des autres.</h1>
-      <p class="lead">Je m'appelle <b>Oubey</b>. Avant, je tirais des câbles. Aujourd'hui, je remplis l'agenda des artisans avec des <b>demandes de devis qualifiées</b>, grâce à la pub Facebook et Instagram.</p>
+      <p class="who">Oubey Ourzikene, fondateur d'<b class="bz">OZ Vizion</b></p>
+      <h1>Vos commerciaux savent&nbsp;signer.<br>Je leur amène <em>la&nbsp;demande.</em></h1>
+      <p class="lead">J'ai quitté les chantiers pour remplir l'agenda des autres. Aujourd'hui, j'amène des <b>demandes de devis qualifiées</b> aux entreprises qui ont des commerciaux, des équipes de pose et un planning à tenir.</p>
       <ul class="trust" aria-label="En bref">
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Ex-électricien</b><span>je connais le terrain</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><div><b>3 ans</b><span>d'expérience sur Meta</span></div></li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-ink" href="#candidater">Travailler avec moi <span class="ar">→</span></a>
+        <a class="btn btn-ink" href="#travailler">Travailler avec moi <span class="ar">→</span></a>
         <a class="btn btn-line" href="#histoire">Lire mon histoire</a>
       </div>
     </div>
-
     <div class="hero-pic">
       <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt="Oubey en terrasse, concentré devant son ordinateur" width="1200" height="1600" fetchpriority="high"></picture>
       <div class="pic-name"><b>Oubey Ourzikene</b><span>Fondateur d'OZ Vizion</span></div>
       <span class="slash" aria-hidden="true"></span>
       <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="100" fill="#FEC102"/><text font-family="Manrope" font-weight="800" font-size="17" letter-spacing="5.2" fill="#121212"><textPath href="#c">EX-ÉLECTRICIEN · FONDATEUR · OZ VIZION ·</textPath></text></svg>
+        <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="100" fill="#FEC102"/><text font-family="Manrope" font-weight="800" font-size="16" fill="#121212"><textPath href="#c" textLength="482" lengthAdjust="spacing">EX-ÉLECTRICIEN · FONDATEUR · OZ VIZION ·</textPath></text></svg>
         <span class="core"><img src="oz-symbol-white.svg" alt=""></span>
       </div>
     </div>
   </div>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>Artisans<i></i>Électricité<i></i>Bornes IRVE<i></i>Climatisation<i></i>Photovoltaïque<i></i>Rénovation<i></i>Artisans<i></i>Électricité<i></i>Bornes IRVE<i></i>Climatisation<i></i>Photovoltaïque<i></i>Rénovation<i></i></span>
-      <span>Artisans<i></i>Électricité<i></i>Bornes IRVE<i></i>Climatisation<i></i>Photovoltaïque<i></i>Rénovation<i></i>Artisans<i></i>Électricité<i></i>Bornes IRVE<i></i>Climatisation<i></i>Photovoltaïque<i></i>Rénovation<i></i></span>
-    </div>
-  </div>
+  <!-- BANDEAU -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"><span><b>Pompe à chaleur</b><i></i>Photovoltaïque<i></i>Bornes IRVE<i></i>Climatisation<i></i></span></div></div>
 
-  <!-- 01 TON QUOTIDIEN -->
-  <section id="toi">
+  <!-- 01 VOTRE STRUCTURE -->
+  <section id="structure">
     <div class="wrap">
       <div class="rv">
-        <div class="kicker label"><b>01</b>Ton quotidien</div>
-        <h2>Le bouche-à-oreille, c'est bien. <span class="mark">Mais tu ne contrôles rien.</span></h2>
-        <p class="sub">Choisis ton métier, et dis-moi si je me trompe.</p>
+        <div class="kicker label"><b>01</b>Votre structure</div>
+        <h2>Chez vous, tout est en place. <span class="mark">Sauf le premier maillon.</span></h2>
+        <p class="sub">Vous avez recruté, formé, équipé. Et toute la chaîne attend la même chose&nbsp;: une demande sérieuse.</p>
       </div>
-      <div class="chips" role="group" aria-label="Ton métier">
-        <button type="button" data-t="elec" aria-pressed="true">Électricité</button>
-        <button type="button" data-t="irve" aria-pressed="false">Bornes IRVE</button>
-        <button type="button" data-t="clim" aria-pressed="false">Climatisation</button>
-        <button type="button" data-t="pv" aria-pressed="false">Photovoltaïque</button>
-        <button type="button" data-t="reno" aria-pressed="false">Rénovation</button>
+      <div class="chips" id="sw" role="group" aria-label="État de la chaîne">
+        <button type="button" aria-pressed="true">Quand elle manque</button>
+        <button type="button" aria-pressed="false">Quand elle arrive</button>
       </div>
-      <div class="pains" id="pains" aria-live="polite">
-        <div class="pain"><small>01</small><p>Tu sous-traites pour des gros. Tu fais le boulot, le client ne connaît même pas ton nom.</p></div>
-        <div class="pain"><small>02</small><p>Tes dimanches passent dans des devis. La moitié finit à la poubelle.</p></div>
-        <div class="pain"><small>03</small><p>«&nbsp;C'est juste un fil à tirer.&nbsp;» Ceux qui négocient chaque euro, tu n'en peux plus.</p></div>
+      <div class="pains chain" id="chain" aria-live="polite">
+        <div class="pain"><h3>La demande</h3><p>Elle manque. Ou elle a déjà été vendue à d'autres.</p></div>
+        <div class="pain"><h3>Vos commerciaux</h3><p>Ils relancent des contacts froids au lieu d'être en visite.</p></div>
+        <div class="pain"><h3>Votre bureau</h3><p>Il refait le planning toutes les semaines.</p></div>
+        <div class="pain"><h3>Vos équipes de pose</h3><p>Elles attendent. Et elles sont payées quand même.</p></div>
       </div>
-      <div class="comfort rv">
-        <b>Ce n'est pas ta faute.</b>
-        <p>Tu fais du bon travail. Aller chercher des clients, personne ne te l'a appris. Et ce n'est pas ton métier.</p>
-      </div>
-      <a class="next" href="#declic"><span>Alors c'est quoi, le vrai problème&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+      <a class="next" href="#constat"><span>Et ça, tous les mois.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- 02 LE DÉCLIC -->
-  <section class="manif" id="declic">
+  <!-- 02 LE CONSTAT -->
+  <section class="manif" id="constat">
     <div class="wrap rv">
-      <div class="kicker label"><b>02</b>Le déclic</div>
-      <blockquote>Les bons artisans n'ont pas un problème de compétence.<br><span>Ils ont un problème de visibilité.</span></blockquote>
-      <p class="msub">Trouver des clients, ce n'est pas ton métier.<br>C'est le mien.</p>
+      <div class="kicker label"><b>02</b>Le constat</div>
+      <blockquote>Les salaires tombent à date fixe.<br><span>Les chantiers, non.</span></blockquote>
+      <p class="msub">Vos commerciaux sont là pour signer.<br>La demande, je m'en occupe.</p>
       <div class="sig"><i></i>Oubey</div>
       <a class="next" href="#histoire"><span>Je le sais, parce que j'y étais.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
@@ -478,7 +496,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <div class="stick rv">
         <div class="kicker label"><b>03</b>Mon histoire</div>
         <h2>Je viens du <span class="mark">terrain</span>.</h2>
-        <p>Je ne suis pas un marketeur qui a découvert les artisans sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Ton métier, je le connais de l'intérieur.</p>
+        <p>Je ne suis pas un marketeur qui a découvert votre métier sur un tableau Excel. J'ai tiré des câbles, posé des bornes, cherché des clients. Je sais ce qui se passe après la signature.</p>
         <figure><img src="oubey-terrain.webp" alt="Oubey sur une échelle, en intervention dans un local technique" loading="lazy" width="1100" height="1467"><figcaption>Sur le terrain</figcaption></figure>
       </div>
       <div>
@@ -486,7 +504,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
         <article class="chap rv"><span class="n">02</span><div><h3>La boîte</h3><p>J'ai lancé ma propre entreprise d'électricité. Et j'ai vite compris un truc&nbsp;: bien bosser ne suffit pas. Encore faut-il que le téléphone sonne.</p></div></article>
         <article class="chap rv"><span class="n">03</span><div><h3>Les nuits</h3><p>Le soir, j'ai appris la pub Facebook et Instagram pour trouver mes propres chantiers. Tester, rater, recommencer. Trois ans plus tard, c'est mon métier.</p></div></article>
         <article class="chap key rv"><span class="n">04</span><div><h3>Le choix</h3><p>On m'a proposé un CDI. J'ai dit non. Je voulais faire ça à 100&nbsp;%.</p></div></article>
-        <article class="chap rv"><span class="n">05</span><div><h3>Aujourd'hui</h3><p>J'ai créé OZ Vizion pour faire pour les autres artisans ce que j'aurais voulu qu'on fasse pour moi&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
+        <article class="chap rv"><span class="n">05</span><div><h3>Aujourd'hui</h3><p>J'ai créé <b class="bz">OZ Vizion</b> pour amener aux entreprises d'installation ce que j'aurais voulu recevoir&nbsp;: des demandes sérieuses, dans leur zone, sans les partager avec la concurrence.</p></div></article>
         <a class="next" href="#methode"><span>Ok. Et concrètement, ça se passe comment&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
       </div>
     </div>
@@ -501,164 +519,158 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
           <div class="brand"><img src="oz-symbol-white.svg" alt="OZ" width="85" height="44"><b>VIZION</b></div>
           <h2>Mon agence. <span class="y">Ma méthode.</span></h2>
         </div>
-        <p>OZ Vizion, c'est tout ce que j'ai appris, mis au service de ton agenda. Tu n'as rien à apprendre et rien à gérer.</p>
+        <p>Chez <b class="bz">OZ Vizion</b> vous commandez un pack de demandes de devis qualifiées sur votre zone. Vos équipes n'ont rien à apprendre et rien à gérer en plus.</p>
       </div>
 
       <div class="steps">
-        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse ton activité</h3><p>Ta zone, ta capacité, ce qu'un chantier te rapporte. On sait où on va avant de dépenser un euro.</p><span class="you"><b>Toi&nbsp;:</b> un appel</span></div>
-        <div class="step rv"><em>ÉTAPE 2</em><h3>Je crée les campagnes</h3><p>Vidéos, messages, ciblage. Je prépare tout.</p><span class="you"><b>Toi&nbsp;:</b> quelques photos de chantier</span></div>
-        <div class="step rv"><em>ÉTAPE 3</em><h3>Le process de qualification</h3><p>Un formulaire qui filtre. Une assistante qui rappelle chaque prospect pour vérifier ses réponses. Puis je rappelle moi-même. Les curieux s'arrêtent là.</p><span class="you"><b>Toi&nbsp;:</b> rien</span></div>
-        <div class="step last rv"><em>ÉTAPE 4</em><h3>Tu rappelles et tu signes</h3><p>C'est tout.</p><span class="you"><b>Toi&nbsp;:</b> ton métier</span></div>
+        <div class="step rv"><em>ÉTAPE 1</em><h3>J'analyse votre structure</h3><p>Vos métiers, vos départements, vos commerciaux, ce que vos équipes peuvent poser. On cale le volume là-dessus.</p><span class="you"><b>Vous&nbsp;:</b> un appel</span></div>
+        <div class="step rv"><em>ÉTAPE 2</em><h3>Je crée les campagnes</h3><p>Vidéos, messages, ciblage. Tout tourne de mon côté&nbsp;: rien à filmer, rien à payer à Meta, rien à surveiller.</p><span class="you"><b>Vous&nbsp;:</b> rien</span></div>
+        <div class="step rv"><em>ÉTAPE 3</em><h3>Le process de qualification</h3><p>Un formulaire qui filtre. Puis mon assistante rappelle chaque personne pour vérifier ses réponses. Les curieux s'arrêtent là.</p><span class="you"><b>Vous&nbsp;:</b> rien</span></div>
+        <div class="step last rv"><em>ÉTAPE 4</em><h3>Vos commerciaux rappellent et signent</h3><p>C'est tout.</p><span class="you"><b>Vous&nbsp;:</b> votre métier</span></div>
       </div>
 
       <div class="deliver">
         <div class="rv">
-          <h3>Voilà ce qui arrive sur ton téléphone.</h3>
-          <p class="dtxt">Pas un nom et un numéro jetés dans un tableau. Une demande passée par trois filtres avant d'arriver chez toi.</p>
+          <h3>Ce que vos commerciaux ont devant eux.</h3>
+          <p class="dtxt">Pas une liste de noms à trier. Un projet, un logement, un délai, une personne qui a déjà eu quelqu'un au téléphone.</p>
           <ol class="filter">
-            <li style="--fw:92px"><div><b>La pub</b><span>Vue par les gens de ta zone</span></div></li>
+            <li style="--fw:92px"><div><b>La pub</b><span>Vue par les gens de votre zone</span></div></li>
             <li style="--fw:74px"><div><b>Le formulaire</b><span>Premier tri, selon le projet</span></div></li>
             <li style="--fw:56px"><div><b>Mon assistante rappelle</b><span>Elle vérifie chaque réponse</span></div></li>
-            <li style="--fw:40px"><div><b>Je rappelle moi-même</b><span>Je m'assure que tout est bon</span></div></li>
-            <li class="on" style="--fw:40px"><div><b>Ton téléphone sonne</b><span>Tu rappelles, tu chiffres, tu signes</span></div></li>
+            <li class="on" style="--fw:40px"><div><b>La demande arrive chez vous</b><span>Vos commerciaux prennent la suite</span></div></li>
           </ol>
         </div>
         <div class="fwrap rv">
-          <div class="chips" role="group" aria-label="Exemple par métier">
-            <button type="button" data-t="elec" aria-pressed="true">Électricité</button>
-            <button type="button" data-t="irve" aria-pressed="false">Bornes IRVE</button>
-            <button type="button" data-t="clim" aria-pressed="false">Clim</button>
-            <button type="button" data-t="pv" aria-pressed="false">Photovoltaïque</button>
-            <button type="button" data-t="reno" aria-pressed="false">Rénovation</button>
+          <div class="chips" id="list" role="group" aria-label="Exemple par métier">
+            <button type="button" aria-pressed="true">Pompe à chaleur</button>
+            <button type="button" aria-pressed="false">Photovoltaïque</button>
+            <button type="button" aria-pressed="false">Clim</button>
+            <button type="button" aria-pressed="false">Bornes IRVE</button>
           </div>
           <div class="fiche" aria-live="polite">
             <div class="fiche-top"><span class="dot"></span><b>Nouvelle demande</b><em>Vérifiée</em></div>
             <dl>
-              <div><dt>Projet</dt><dd id="fP">Rénovation électrique complète</dd></div>
-              <div><dt>Logement</dt><dd id="fL">Maison de 110 m², propriétaire</dd></div>
-              <div><dt>Délai</dt><dd id="fD">Travaux sous 2 mois</dd></div>
-              <div><dt>Contact</dt><dd>Mme L. · 06 •• •• •• ••</dd></div>
+              <div><dt>Projet</dt><dd id="d0">Remplacer une chaudière fioul par une pompe à chaleur</dd></div>
+              <div><dt>Logement</dt><dd id="d1">Maison individuelle, propriétaire</dd></div>
+              <div><dt>Délai</dt><dd id="d2">Projet sous 3 mois</dd></div>
+              <div><dt>Contact</dt><dd id="d3">Mme L. · 06 •• •• •• ••</dd></div>
             </dl>
-            <ul class="checks"><li>Formulaire</li><li>Assistante</li><li>Oubey</li></ul>
-            <p class="fiche-note">Exemple illustratif, données fictives. Le contenu exact dépend de ton métier.</p>
+            <ul class="checks"><li>Formulaire</li><li>Assistante</li><li>Votre zone</li></ul>
+            <p class="fiche-note">Exemple illustratif, données fictives. Le contenu exact dépend du métier.</p>
           </div>
         </div>
       </div>
 
-      <div class="promises rv"><span>Demandes jamais revendues</span><span>Compte pub à ton nom</span><span>Un point de 15 min chaque semaine</span><span>Un tableau clair&nbsp;: demandes, devis, chantiers</span></div>
-      <a class="next" href="#regles"><span>Et pourquoi pas une plateforme de devis&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+      <div class="promises rv"><span>Une demande, une seule entreprise</span><span>Jamais revendue</span><span>Vérifiée par téléphone</span><span>Dans votre zone</span></div>
+      <a class="next" href="#difference"><span>Vous achetez déjà des contacts&nbsp;? Comparez.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- 05 MES RÈGLES -->
-  <section id="regles">
+  <!-- 05 LA DIFFÉRENCE -->
+  <section id="difference">
     <div class="wrap">
       <div class="rv">
-        <div class="kicker label"><b>05</b>Ce que je crois</div>
-        <h2>Quatre règles que je ne <span class="mark">négocie pas.</span></h2>
+        <div class="kicker label"><b>05</b>La différence</div>
+        <h2>Un contact acheté n'est pas <span class="mark">une demande.</span></h2>
       </div>
       <div class="rules">
-        <div class="rule rv">
-          <h3><small>01</small>Une demande partagée n'est pas une demande.</h3>
-          <div class="vs">
-            <p class="no"><i>✕</i><span><b>Ailleurs</b>La même demande part souvent chez plusieurs artisans. Le moins cher gagne.</span></p>
-            <p class="yes"><i>✓</i><span><b>Avec moi</b>Chaque demande est pour toi, et pour personne d'autre. Jamais revendue.</span></p>
-          </div>
-        </div>
-        <div class="rule rv">
-          <h3><small>02</small>Ce qui compte, c'est le chantier signé.</h3>
-          <div class="vs">
-            <p class="no"><i>✕</i><span><b>Ailleurs</b>On te montre des vues, des clics et des likes.</span></p>
-            <p class="yes"><i>✓</i><span><b>Avec moi</b>On compte les demandes, les rappels, les devis et les chantiers. Le reste, c'est du bruit.</span></p>
-          </div>
-        </div>
-        <div class="rule rv">
-          <h3><small>03</small>Ton compte pub t'appartient.</h3>
-          <div class="vs">
-            <p class="no"><i>✕</i><span><b>Ailleurs</b>La pub tourne souvent sur le compte de l'agence. Tu pars, tu perds tout.</span></p>
-            <p class="yes"><i>✓</i><span><b>Avec moi</b>Tu paies Meta directement et tu vois chaque euro dépensé. Si un jour on arrête, tu gardes tout.</span></p>
-          </div>
-        </div>
-        <div class="rule rv">
-          <h3><small>04</small>Je dis non quand ça ne colle pas.</h3>
-          <div class="vs">
-            <p class="no"><i>✕</i><span><b>Ailleurs</b>On signe tout le monde, et on voit après.</span></p>
-            <p class="yes"><i>✓</i><span><b>Avec moi</b>Si tu es déjà débordé ou si ta zone ne s'y prête pas, je te le dis avant. Je préfère moins de clients, et du travail bien fait.</span></p>
-          </div>
-        </div>
+        <div class="rule rv"><h3><small>01</small>Qui la reçoit</h3><div class="vs">
+          <p class="no"><i>✕</i><span><b>Ailleurs</b>Souvent plusieurs entreprises. La moins chère gagne.</span></p>
+          <p class="yes"><i>✓</i><span><b>Avec moi</b>Vous. Et personne d'autre.</span></p></div></div>
+        <div class="rule rv"><h3><small>02</small>La vérification</h3><div class="vs">
+          <p class="no"><i>✕</i><span><b>Ailleurs</b>Souvent aucune. Faux numéros et curieux compris.</span></p>
+          <p class="yes"><i>✓</i><span><b>Avec moi</b>Filtrée par formulaire, puis rappelée par mon assistante.</span></p></div></div>
+        <div class="rule rv"><h3><small>03</small>Vos commerciaux</h3><div class="vs">
+          <p class="no"><i>✕</i><span><b>Ailleurs</b>Ils relancent des gens qui ne répondent plus.</span></p>
+          <p class="yes"><i>✓</i><span><b>Avec moi</b>Ils appellent une personne qui a un projet, dans vos départements.</span></p></div></div>
+        <div class="rule rv"><h3><small>04</small>L'engagement</h3><div class="vs">
+          <p class="no"><i>✕</i><span><b>Ailleurs</b>Souvent plusieurs mois, avant d'avoir vu une seule demande.</span></p>
+          <p class="yes"><i>✓</i><span><b>Avec moi</b>Un pack test. Ensuite, c'est vous qui décidez.</span></p></div></div>
       </div>
-      <a class="next" href="#criteres"><span>La règle 04 mérite une explication.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- 06 POUR QUI -->
+  <!-- 06 LE RYTHME -->
+  <section id="paliers" class="flat">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker label"><b>06</b>Le rythme</div>
+        <h2>On commence petit. On monte <span class="mark">au rythme de vos équipes.</span></h2>
+      </div>
+      <div class="up">
+        <div class="rv"><h3>Le pack test</h3><p>Un métier, une zone. Vos commerciaux jugent par eux-mêmes.</p></div>
+        <div class="rv"><h3>Le volume</h3><p>Si c'est bon, vous recommandez plus gros. Les demandes arrivent au fur et à mesure, pour que vos équipes suivent.</p></div>
+        <div class="rv"><h3>Les zones</h3><p>Un département de plus, un métier de plus. Quand votre structure est prête, pas avant.</p></div>
+      </div>
+      <a class="next" href="#criteres"><span>Reste à savoir si on est faits pour travailler ensemble.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+    </div>
+  </section>
+
+  <!-- 07 POUR QUI -->
   <section class="pick" id="criteres">
     <div class="wrap">
       <div class="rv">
-        <div class="kicker label"><b>06</b>Pour qui</div>
+        <div class="kicker label"><b>07</b>Pour qui</div>
         <h2>Je ne travaille pas avec <span class="inv">tout le monde.</span></h2>
-        <p class="sub">Si je t'amène des demandes et que tu ne peux pas les traiter, on perd tous les deux notre temps. Alors je choisis. Trois critères&nbsp;: coche ceux qui sont vrais pour toi.</p>
+        <p class="sub">Je travaille avec des entreprises structurées. Une demande que personne ne rappelle, c'est du temps perdu pour vous et pour moi. Cochez ce qui est vrai chez vous.</p>
       </div>
       <div class="crit" id="crit">
-        <button type="button" aria-pressed="false"><i>✓</i><span><b>Je rappelle une demande le jour même.</b><small>Une demande rappelée vite se signe. Trois jours après, elle a signé ailleurs.</small></span></button>
-        <button type="button" aria-pressed="false"><i>✓</i><span><b>Mon équipe peut prendre plus de chantiers.</b><small>Si ton agenda est plein, reviens quand tu as de la place.</small></span></button>
-        <button type="button" aria-pressed="false"><i>✓</i><span><b>Je suis prêt à investir pour remplir mon agenda.</b><small>La pub se paie. L'accompagnement aussi.</small></span></button>
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>J'ai des commerciaux.</b><small>Une demande se rappelle le jour même. Trois jours après, elle a signé ailleurs.</small></span></button>
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>J'ai des équipes de pose.</b><small>Et elles peuvent prendre plus de chantiers qu'aujourd'hui.</small></span></button>
+        <button type="button" aria-pressed="false"><i>✓</i><span><b>J'ai un budget pour grandir.</b><small>Une demande qualifiée a un prix. Vous le connaissez avant de commander.</small></span></button>
       </div>
       <div class="crit-out" id="critOut">
-        <p id="critMsg" aria-live="polite">Coche ceux qui sont vrais pour toi.</p>
-        <a class="btn btn-y" href="#candidater">Candidater <span class="ar">→</span></a>
+        <p id="critMsg" aria-live="polite">Trois cases, et on peut se parler.</p>
+        <a class="btn btn-y" href="#travailler">Travailler avec moi <span class="ar">→</span></a>
       </div>
-      <p class="after">Tu n'en coches pas trois&nbsp;? Ne candidate pas maintenant. Tu gagneras du temps, et moi aussi.</p>
-      <a class="next" href="#questions"><span>Une dernière question avant de candidater&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+      <a class="next" href="#questions"><span>Une dernière question avant de se parler&nbsp;?</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
-  <!-- 07 QUESTIONS -->
+  <!-- 08 QUESTIONS -->
   <section class="faq" id="questions">
     <div class="wrap grid">
       <div class="stick rv">
-        <div class="kicker label"><b>07</b>Questions</div>
-        <h2>Ce qu'on me demande <span class="mark">en DM.</span></h2>
+        <div class="kicker label"><b>08</b>Questions</div>
+        <h2>Avant de <span class="mark">me parler.</span></h2>
       </div>
       <div class="dm">
         <div class="msg q rv"><p>C'est combien&nbsp;?</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="Oubey" width="34" height="34" loading="lazy"><p>Je ne sais pas encore si je peux t'aider. Ça dépend de ton équipe, de ta zone et de la façon dont tu traites tes demandes. Demander un prix avant ça, c'est entrer chez Mercedes et demander «&nbsp;c'est combien&nbsp;?&nbsp;» sans dire si tu veux une Classe A ou une Classe S. On en parle à l'appel, avec un chiffre clair. Le budget pub est à part&nbsp;: tu le paies directement à Meta, sur ton compte.</p></div>
-        <div class="msg q rv"><p>J'ai déjà payé une agence. J'ai rien eu.</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Je comprends la méfiance. Beaucoup vendent des vues et des clics. Moi, je regarde les demandes, les devis et les chantiers signés. Et la pub tourne sur ton compte&nbsp;: tu vois chaque euro, et tu gardes tout si on arrête.</p></div>
-        <div class="msg q rv"><p>Je dois faire des vidéos&nbsp;?</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Pas forcément. Quelques photos ou vidéos de tes chantiers aident beaucoup, et je te dis exactement quoi filmer avec ton téléphone. Le reste, je m'en occupe.</p></div>
-        <div class="msg q rv"><p>J'ai des demandes au bout de combien de temps&nbsp;?</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>On commence par un test d'une à deux semaines, pour voir ce que coûte une demande dans ton métier et dans ta zone. Avant ça, personne ne peut te donner un chiffre sérieux.</p></div>
-        <div class="msg q rv"><p>Tu envoies la même demande à d'autres&nbsp;?</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Jamais. Une demande, un artisan.</p></div>
-        <div class="msg q rv"><p>Je suis déjà débordé.</p></div>
-        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Alors ce n'est pas le moment. Reviens quand tu as de la place. Je préfère te le dire franchement.</p></div>
-        <a class="next" href="#candidater"><span>Plus de questions&nbsp;? Alors il reste une chose à faire.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Ça dépend de votre métier, de votre zone et du nombre de demandes que vous voulez. On en parle, et je vous donne votre prix. Il comprend tout&nbsp;: la pub, le tri, les rappels de mon assistante.</p></div>
+        <div class="msg q rv"><p>On a déjà payé une agence. On n'a rien eu.</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Je comprends la méfiance. Beaucoup vendent des vues et des clics. Moi, je ne vous vends pas de la pub. Vous commandez des demandes de devis qualifiées, et c'est ça que vous recevez.</p></div>
+        <div class="msg q rv"><p>Vous envoyez la même demande à un concurrent&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Jamais. Une demande, une entreprise.</p></div>
+        <div class="msg q rv"><p>On travaille sur plusieurs départements. C'est possible&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Oui. Vous me donnez vos départements, je cale les campagnes dessus. Et on peut commencer par un seul.</p></div>
+        <div class="msg q rv"><p>Mes équipes doivent faire quelque chose&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Rien à filmer, rien à publier, rien à surveiller. Vos commerciaux rappellent, et vite. C'est tout ce que je leur demande.</p></div>
+        <div class="msg q rv"><p>On reçoit les demandes au bout de combien de temps&nbsp;?</p></div>
+        <div class="msg a rv"><img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy"><p>Elles arrivent au fur et à mesure, une fois votre commande lancée. Le délai dépend de votre zone&nbsp;: je vous le donne quand on se parle.</p></div>
+        <a class="next" href="#travailler"><span>Plus de questions&nbsp;? Alors il reste une chose à faire.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
       </div>
     </div>
   </section>
 
-  <!-- 08 CANDIDATER -->
-  <section class="cta" id="candidater">
+  <!-- 09 TR<img src="oubey-avatar.webp" alt="" width="34" height="34" loading="lazy">ILLER AVEC MOI -->
+  <section class="cta" id="travailler">
     <div class="wrap">
       <div class="box rv">
         <div class="txt">
-          <div class="kicker label"><b>08</b>Candidater</div>
-          <h2>Ton agenda <span id="mois">du mois prochain</span> se joue <span class="mark">maintenant.</span></h2>
-          <p>Je ne travaille pas avec tout le monde. Raconte-moi ton activité en 2 minutes. Si ton profil colle, mon équipe t'appelle.</p>
+          <div class="kicker label"><b>09</b>Travailler avec moi</div>
+          <h2>Votre planning <span id="mois">du mois prochain</span> se joue <span class="mark">maintenant.</span></h2>
+          <p>Présentez-moi votre entreprise en 2 minutes. Si on peut travailler ensemble, mon équipe vous appelle.</p>
           <ol>
-            <li><b>1</b>Tu candidates (2 minutes)</li>
-            <li><b>2</b>Appel de sélection (10 minutes)</li>
-            <li><b>3</b>Si ça colle, je te présente un plan pour ton entreprise</li>
+            <li><b>1</b>Vous présentez votre entreprise</li>
+            <li><b>2</b><span>On s'appelle&nbsp;: vos métiers, votre zone, votre volume</span></li>
+            <li><b>3</b>Si ça colle, vous commandez votre pack test</li>
           </ol>
-          <div class="cta-row">
-            <a class="btn btn-y" href="https://tally.so/r/M1OLE8?source=site" target="_blank" rel="noopener">Je candidate <span class="ar">→</span></a>
-          </div>
-          <div class="note">Tes informations ne sont jamais revendues.</div>
+          <div class="cta-row"><a class="btn btn-y" href="https://tally.so/r/M1OLE8?source=site" target="_blank" rel="noopener">Travailler avec moi <span class="ar">→</span></a></div>
+          <div class="note">Vos informations ne sont jamais revendues.</div>
         </div>
         <div class="side">
           <picture><source media="(max-width:1020px)" srcset="oubey-mobile.webp"><img src="oubey-terrasse.webp" alt="" loading="lazy" width="1200" height="1600"></picture>
-          <div class="tag">«&nbsp;Tu fais du bon travail. <b>Mon job, c'est que les bonnes personnes le sachent.</b>&nbsp;»</div>
+          <div class="tag">«&nbsp;Vous faites du bon travail. <b>Mon job, c'est que les bonnes personnes le sachent.</b>&nbsp;»</div>
         </div>
       </div>
     </div>
@@ -670,27 +682,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <div class="fgrid">
       <div>
         <a class="logo" href="#top"><img src="oz-symbol-white.svg" alt="" width="58" height="30"><b>VIZION</b></a>
-        <p>Oubey Ourzikene, ex-électricien. Je remplis l'agenda des artisans grâce à la pub Facebook et Instagram.</p>
+        <p>Oubey Ourzikene, ex-électricien. J'amène des demandes de devis qualifiées aux entreprises d'installation&nbsp;: pompe à chaleur, photovoltaïque, bornes IRVE, climatisation.</p>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <ul><li><a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a></li><li><a href="#candidater">Candidater</a></li></ul>
-      </div>
-      <div>
-        <h4>Le site</h4>
-        <ul><li><a href="#histoire">Mon histoire</a></li><li><a href="#methode">Méthode</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
-      </div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a></li><li><a href="#travailler">Travailler avec moi</a></li></ul></div>
+      <div><h4>Le site</h4><ul><li><a href="#histoire">Mon histoire</a></li><li><a href="#methode">Ma méthode</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
     </div>
     <div class="big" aria-hidden="true">OZ VIZION</div>
-    <div class="legal"><span>© 2026 OZ Vizion · Oubey Ourzikene EI · SIRET 131 864 506 00012 · 78740 Vaux-sur-Seine</span><span>TVA non applicable, art. 293 B du CGI</span></div>
+    <div class="legal"><span>© 2026 <b class="bz">OZ Vizion</b> · Oubey Ourzikene EI · SIRET 131 864 506 00012 · 78740 Vaux-sur-Seine</span><span>TVA non applicable, art. 293 B du CGI</span></div>
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <img src="oubey-avatar.webp" alt="" width="40" height="40">
-  <span><b>Oubey</b>Ex-électricien</span>
-  <a class="btn btn-y" href="#candidater">Candidater</a>
-</div>
+<div class="dock" id="dock"><img src="oubey-avatar.webp" alt="" width="40" height="40"><span><b>Oubey</b>Ex-électricien</span><a class="btn btn-y" href="#travailler">Travailler avec moi</a></div>
 
 <script>
 (function(){
@@ -705,7 +707,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     var y=w.pageYOffset||0,h=d.documentElement.scrollHeight-w.innerHeight;
     hd.classList.toggle('solid',y>30);
     if(pg)pg.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
-    if(dock)dock.classList.toggle('on',y>640&&hide===0);
+    if(dock){var on=y>640&&hide===0;dock.classList.toggle('on',on);hd.classList.toggle('dk',on)}
     tick=false;
   }
   w.addEventListener('scroll',function(){if(!tick){tick=true;(w.requestAnimationFrame||setTimeout)(onS)}},{passive:true});
@@ -718,34 +720,33 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     els.forEach(function(el){io.observe(el)});
     var vis={};
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.tagName+e.target.id]=e.isIntersecting});hide=0;for(var k in vis){if(vis[k])hide++}onS()},{threshold:0});
-    var c=$('#candidater'),f=$('footer');if(c)io2.observe(c);if(f)io2.observe(f);
+    var c=$('#travailler'),f=$('footer');if(c)io2.observe(c);if(f)io2.observe(f);
   }else{els.forEach(function(el){el.classList.add('in')})}
 
-  /* métier */
-  var T={
-    elec:{p:['Tu sous-traites pour des gros. Tu fais le boulot, le client ne connaît même pas ton nom.','Tes dimanches passent dans des devis. La moitié finit à la poubelle.','«\u00a0C\'est juste un fil à tirer.\u00a0» Ceux qui négocient chaque euro, tu n\'en peux plus.'],f:['Rénovation électrique complète','Maison de 110 m², propriétaire','Travaux sous 2 mois']},
-    irve:{p:['Tu as ta qualification IRVE. Les gens de ta zone ne le savent pas.','Ils achètent leur voiture électrique, puis prennent le premier installateur qu\'on leur met sous le nez.','Les plateformes envoient la même demande à plusieurs installateurs. Le moins cher gagne.'],f:['Borne de recharge 7,4 kW','Maison individuelle, propriétaire','Voiture livrée dans 3 semaines']},
-    clim:{p:['En juin, ton téléphone explose. En novembre, plus rien.','Les grandes enseignes paient de la pub toute l\'année. Toi, tu attends qu\'on te recommande.','Tu te déplaces pour des devis «\u00a0juste pour voir\u00a0».'],f:['Climatisation réversible, 3 pièces','Maison, propriétaire','Pose avant l\'été']},
-    pv:{p:['Les arnaqueurs ont sali le métier. Et c\'est toi qui dois prouver que tu es sérieux.','Les contacts achetés ont déjà reçu cinq appels avant le tien.','Un beau chantier se gagne sur la confiance. Encore faut-il qu\'on te trouve.'],f:['Panneaux photovoltaïques, 6 kWc','Maison, toiture plein sud, propriétaire','Projet sous 3 mois']},
-    reno:{p:['Un mois plein, un mois creux. Et une équipe à payer dans les deux cas.','Tu repasses derrière des bricoleurs pendant que les beaux chantiers partent ailleurs.','Tu ne choisis pas tes chantiers. Tu prends ce qui tombe.'],f:['Rénovation complète d\'une salle de bain','Appartement, propriétaire','Travaux sous 2 mois']}
-  };
-  function setT(k,anim){
-    var t=T[k];if(!t)return;
-    $$('.chips button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===k?'true':'false')});
-    $$('#pains .pain p').forEach(function(p,i){p.textContent=t.p[i]});
-    var box=$('#pains');
-    if(box&&anim){box.classList.remove('sw');void box.offsetWidth;box.classList.add('sw')}
-    var a=$('#fP'),b=$('#fL'),c2=$('#fD');
-    if(a)a.textContent=t.f[0];if(b)b.textContent=t.f[1];if(c2)c2.textContent=t.f[2];
-  }
-  $$('.chips button').forEach(function(b){b.addEventListener('click',function(){setT(b.getAttribute('data-t'),true)})});
+  /* bandeau : la liste est répétée pour une boucle sans trou */
+  var tr=$('#track'),one=tr.firstElementChild.innerHTML,g='<span>'+one+one+one+'</span>';tr.innerHTML=g+g;
+  function press(bs,b){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+
+  /* la chaîne */
+  var C=[["Elle manque. Ou elle a déjà été vendue à d'autres.","Ils relancent des contacts froids au lieu d'être en visite.","Il refait le planning toutes les semaines.","Elles attendent. Et elles sont payées quand même."],
+         ["Filtrée, vérifiée, dans votre zone. Pour vous seul.","Ils rappellent, ils visitent, ils chiffrent.","Il planifie, il commande, il suit.","Elles font ce qu'elles savent faire : poser."]];
+  var ch=$('#chain'),ps=$$('#chain p'),sw=$$('#sw button');
+  sw.forEach(function(b,i){b.addEventListener('click',function(){press(sw,b);ch.classList.toggle('on',i===1);ps.forEach(function(p,k){p.textContent=C[i][k]})})});
+
+  /* exemples de demandes */
+  var D=[['Remplacer une chaudière fioul par une pompe à chaleur','Maison individuelle, propriétaire','Projet sous 3 mois','Mme L. · 06 •• •• •• ••'],
+         ['Installation photovoltaïque, 6 kWc','Maison, toiture plein sud, propriétaire','Projet sous 3 mois','M. B. · 07 •• •• •• ••'],
+         ['Climatisation réversible, 3 pièces','Maison, propriétaire','Pose avant l\'été','Mme D. · 06 •• •• •• ••'],
+         ['Borne de recharge 7,4 kW','Maison individuelle, propriétaire','Voiture livrée dans 3 semaines','M. K. · 06 •• •• •• ••']];
+  var lb=$$('#list button');
+  lb.forEach(function(b,i){b.addEventListener('click',function(){press(lb,b);D[i].forEach(function(v,k){$('#d'+k).textContent=v})})});
 
   /* critères */
   var cb=$$('#crit button'),co=$('#critOut'),cm=$('#critMsg');
   function crit(){
     var n=cb.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;
     co.classList.toggle('ok',n===3);
-    cm.textContent=n===3?'Tu coches les trois. On devrait se parler.':(n===0?'Coche ceux qui sont vrais pour toi.':(n===2?'Encore un.':'Encore deux.'));
+    cm.textContent=n===3?'Vous cochez les trois. On devrait se parler.':(n===0?'Trois cases, et on peut se parler.':(n===2?'Encore une.':'Encore deux.'));
   }
   cb.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');crit()})});
 

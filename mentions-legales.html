@@ -16,6 +16,8 @@
 <style>
 @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
 :root{--y:#FEC102;--ink:#121212;--paper:#F7F5F0;--w:#FFFFFF;--mute:#64676D;--txt:#34373C;--line:rgba(18,18,18,.12)}
+.bz{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;line-height:1.15;padding:.14em .5em .18em;border-radius:8px;white-space:nowrap}
+footer .bz{background:var(--y);color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -74,7 +76,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   <div class="intro">
     <span class="label">Informations légales</span>
     <h1>Mentions légales et <span>confidentialité</span></h1>
-    <p class="date">Dernière mise à jour : 23 décembre 2026</p>
+    <p class="date">Dernière mise à jour : 24 décembre 2026</p>
     <ul class="toc">
       <li><a href="#editeur">Éditeur</a></li>
       <li><a href="#hebergement">Hébergement</a></li>
@@ -86,7 +88,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
   <section id="editeur">
     <h2><i>1</i>Éditeur du site</h2>
-    <p>Le site ozvizion.fr est édité par <b>Oubey Ourzikene</b>, entrepreneur individuel (EI), sous le nom commercial <b>OZ Vizion</b>.</p>
+    <p>Le site ozvizion.fr est édité par <b>Oubey Ourzikene</b>, entrepreneur individuel (EI), sous le nom commercial <b class="bz">OZ Vizion</b>.</p>
     <dl class="box">
       <div><dt>Adresse</dt><dd>78740 Vaux-sur-Seine, France</dd></div>
       <div><dt>SIREN · SIRET</dt><dd>131 864 506 · 131 864 506 00012</dd></div>
@@ -108,13 +110,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
   <section id="propriete">
     <h2><i>3</i>Propriété intellectuelle</h2>
-    <p>Les textes, les photos, le logo et la mise en page du site appartiennent à Oubey Ourzikene (OZ Vizion). Toute reproduction, même partielle, est interdite sans accord écrit préalable.</p>
-    <p>Facebook, Instagram et Meta sont des marques de Meta Platforms, Inc. OZ Vizion est une entreprise indépendante : elle n'est ni affiliée à Meta, ni approuvée par Meta.</p>
+    <p>Les textes, les photos, le logo et la mise en page du site appartiennent à Oubey Ourzikene (<b class="bz">OZ Vizion</b>). Toute reproduction, même partielle, est interdite sans accord écrit préalable.</p>
+    <p>Facebook, Instagram et Meta sont des marques de Meta Platforms, Inc. <b class="bz">OZ Vizion</b> est une entreprise indépendante : elle n'est ni affiliée à Meta, ni approuvée par Meta.</p>
   </section>
 
   <section id="responsabilite">
     <h2><i>4</i>Responsabilité</h2>
-    <p>OZ Vizion s'efforce de publier des informations exactes et à jour, sans pouvoir garantir l'absence d'erreur. Le site renvoie vers des services tiers, comme le formulaire de candidature : leur contenu et leur fonctionnement relèvent de leurs éditeurs.</p>
+    <p><b class="bz">OZ Vizion</b> s'efforce de publier des informations exactes et à jour, sans pouvoir garantir l'absence d'erreur. Le site renvoie vers des services tiers, comme le formulaire de candidature : leur contenu et leur fonctionnement relèvent de leurs éditeurs.</p>
     <p>L'exemple de demande présenté sur la page d'accueil est une illustration, avec des données fictives.</p>
   </section>
 
@@ -122,7 +124,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
   <section>
     <h2><i>5</i>Qui traite vos données</h2>
-    <p>Le responsable du traitement est Oubey Ourzikene (OZ Vizion). Pour toute question : <a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a>.</p>
+    <p>Le responsable du traitement est Oubey Ourzikene (<b class="bz">OZ Vizion</b>). Pour toute question : <a href="mailto:direction@ozvizion.fr">direction@ozvizion.fr</a>.</p>
   </section>
 
   <section>
@@ -136,7 +138,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
   <section>
     <h2><i>7</i>Qui y a accès</h2>
-    <p>Vos données sont destinées à OZ Vizion et aux personnes qui travaillent avec OZ Vizion pour vous recontacter. Elles ne sont ni vendues, ni louées, ni cédées.</p>
+    <p>Vos données sont destinées à <b class="bz">OZ Vizion</b> et aux personnes qui travaillent avec <b class="bz">OZ Vizion</b> pour vous recontacter. Elles ne sont ni vendues, ni louées, ni cédées.</p>
     <p>Elles passent par des prestataires techniques, uniquement pour faire fonctionner le service :</p>
     <ul class="plain">
       <li>Tally, pour le formulaire de candidature ;</li>
@@ -174,7 +176,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 OZ Vizion · Oubey Ourzikene EI · SIRET 131 864 506 00012</span>
+    <span>© 2026 <b class="bz">OZ Vizion</b> · Oubey Ourzikene EI · SIRET 131 864 506 00012</span>
     <a href="./">Retour au site</a>
   </div>
 </footer>

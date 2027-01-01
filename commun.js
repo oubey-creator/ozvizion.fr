@@ -37,7 +37,8 @@ const session = {
   ouvrir(k, c) { garde.ecrire("ml-cle", k); if (c) garde.ecrire("ml-compte", JSON.stringify({ ...this.compte, ...c })); marque(); },
   fermer() { garde.ecrire("ml-cle", ""); garde.ecrire("ml-compte", ""); marque(); }
 };
-function marque() { document.documentElement.classList.toggle("connecte", !!session.cle); }
+function marque() { document.documentElement.classList.toggle("connecte", !!session.cle); if (window.mlMoi) mlMoi(); }
+const profil = (r, email) => ({ email, prenom: r.prenom || "", nom: r.nom || "", entreprise: r.entreprise || "", tel: r.tel || "", civ: r.civ === "Mme" ? "Mme" : "M." });
 /* Le mot de passe ne quitte jamais le navigateur : seule cette empreinte est envoyée. */
 async function empreinte(email, mdp) {
   const e = new TextEncoder(), cle = await crypto.subtle.importKey("raw", e.encode(mdp), "PBKDF2", false, ["deriveBits"]);
@@ -48,16 +49,17 @@ const mailOk = v => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(v);
 const telOk = v => { const d = String(v).replace(/[^\d+]/g, "").replace(/^(\+33|0033)0?/, "0"); return /^0[1-9]\d{8}$/.test(d) ? d : ""; };
 
 /* ---- serveur ---- */
-const ERREURS = { existe: "Un compte existe déjà avec cet e-mail.", refus: "E-mail ou mot de passe incorrect.", bloque: "Trop d'essais. Réessayez dans 15 minutes, ou recevez un lien de connexion par e-mail." };
+const ERREURS = { existe: "Un compte existe déjà avec cet e-mail.", refus: "E-mail ou mot de passe incorrect.", bloque: "Trop d'essais. Réessayez dans 15 minutes, ou recevez un lien de connexion par e-mail.",
+  attente: "Un compte non confirmé existe déjà avec cet e-mail.", averifier: "Confirmez d'abord votre e-mail.", code: "Ce code n'est pas le bon.", expire: "Ce code a expiré.", trop: "Trop d'essais. Demandez un nouveau code." };
 const b64 = s => { try { return new TextDecoder().decode(Uint8Array.from(atob(s || ""), c => c.charCodeAt(0))); } catch { return ""; } };
 async function serveur(action, d = {}) {
   let r;
   if (DEMO || d.k === "exemple") r = await Demo[action](d);
   else try { r = await (await fetch(API, { method: "POST", body: new URLSearchParams({ action, ...d }) })).json(); }
   catch { throw Error("L'envoi n'a pas abouti. Vérifiez vos informations et réessayez."); }
-  if (r.erreur) throw Object.assign(Error(ERREURS[r.erreur] || "Une erreur est survenue."), { code: r.erreur });
+  if (r.erreur) throw Object.assign(Error(ERREURS[r.erreur] || "Une erreur est survenue."), { code: r.erreur, r });
   if (DEMO || d.k === "exemple") return r;
-  return action === "espace" ? ranger(r) : action === "connexion" ? { ...r, prenom: b64(r.prenom), nom: b64(r.nom), entreprise: b64(r.entreprise) } : r;
+  return action === "espace" ? ranger(r) : action === "connexion" || action === "verifier" ? { ...r, prenom: b64(r.prenom), nom: b64(r.nom), entreprise: b64(r.entreprise) } : r;
 }
 /* Les lignes des tableaux, rangées par commande. */
 function ranger(r) {
@@ -86,9 +88,11 @@ const Demo = (() => {
   const note = () => { try { sessionStorage.setItem("demo-comptes", JSON.stringify(comptes)); sessionStorage.setItem("demo-base", JSON.stringify(base)); } catch {} };
   const attend = v => new Promise(f => setTimeout(() => f(v), 350));
   return {
-    async compte(d) { const e = d.email.toLowerCase(); if (comptes[e]) return attend({ erreur: "existe" }); comptes[e] = { ...d, k: cleDe(e) }; note(); return attend({ k: comptes[e].k }); },
-    async connexion(d) { const c = comptes[d.email.toLowerCase()]; return attend(c && c.p === d.p ? { k: c.k, prenom: c.prenom, nom: c.nom, entreprise: c.entreprise, tel: c.tel } : { erreur: "refus" }); },
-    async motdepasse(d) { const c = Object.values(comptes).find(c => c.k === d.k && c.email.toLowerCase() === d.email.toLowerCase()); if (!c) return attend({ erreur: "refus" }); c.p = d.p; note(); return attend({ ok: true }); },
+    async compte(d) { const e = d.email.toLowerCase(), c = comptes[e]; if (c) return attend(c.ok ? { erreur: "existe" } : { erreur: "attente", meme: c.p === d.p ? 1 : 0 }); comptes[e] = { ...d, k: cleDe(e), ok: 0, essais: 0 }; note(); return attend({ k: "", averifier: "1" }); },
+    async verifier(d) { const c = comptes[d.email.toLowerCase()]; if (!c || c.p !== d.p) return attend({ erreur: "code" }); if (c.essais >= 5) return attend({ erreur: "trop" }); if (d.code !== "123456") { c.essais++; note(); return attend({ erreur: "code" }); } c.ok = 1; c.essais = 0; note(); return attend({ k: c.k, prenom: c.prenom, nom: c.nom, entreprise: c.entreprise, tel: c.tel, civ: c.civ }); },
+    async renvoyer(d) { const c = comptes[d.email.toLowerCase()]; if (c && !c.ok && c.p === d.p) { c.essais = 0; note(); } return attend({ ok: true }); },
+    async connexion(d) { const c = comptes[d.email.toLowerCase()]; return attend(!c || c.p !== d.p ? { erreur: "refus" } : !c.ok ? { erreur: "averifier" } : { k: c.k, prenom: c.prenom, nom: c.nom, entreprise: c.entreprise, tel: c.tel, civ: c.civ }); },
+    async motdepasse(d) { const c = Object.values(comptes).find(c => c.k === d.k && c.email.toLowerCase() === d.email.toLowerCase()); if (!c) return attend({ erreur: "refus" }); c.p = d.p; c.ok = 1; note(); return attend({ ok: true }); },
     async commander(d) {
       const D = lireDeps(d.deps).bons, prix = prixLead(d.zone, +d.nb, d.type), k = d.k || cleDe("invite");
       (base[k] ||= []).unshift({ numero: "ML-" + ++n, etat: "À payer", entreprise: d.entreprise, prenom: d.prenom, email: d.email, zone: ZONES[d.zone], deps: D.join(", "), type: TYPES[d.type], nb: +d.nb, prix, total: prix * d.nb, rythme: d.rythme === "hebdo" ? "Hebdomadaire" : "Une fois", depart: d.date, lien: "demo", leads: [] }); note();
@@ -104,6 +108,55 @@ const Demo = (() => {
     async lien() { return attend({ ok: true }); }
   };
 })();
+
+/* ---- confirmer l'e-mail : un code à 6 chiffres, envoyé par Make ---- */
+function demanderCode(hote, email, p) {
+  return new Promise((ok, non) => {
+    hote.hidden = false;
+    hote.innerHTML = `<div class="code"><h2 tabindex="-1">Confirmez votre e-mail</h2>
+      <p>Un code à 6 chiffres vient de partir à <b>${esc(email)}</b>. Il est valable 30 minutes.</p>
+      <label class="ch">Votre code<input class="chiffres" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
+      <small class="err" role="alert"></small>
+      <button type="button" class="btn j" data-valider>Valider</button>
+      <p class="aidec">${insec("Rien reçu ? Regardez dans vos courriers indésirables.")}</p>
+      <p class="code-l"><button type="button" class="lien" data-renvoi>Renvoyer le code</button><button type="button" class="lien" data-autre>Changer d'adresse</button></p>
+      ${DEMO ? '<p class="aidec">Démonstration : aucun e-mail ne part. Le code est 123456.</p>' : ""}</div>`;
+    const q = s => hote.querySelector(s), champ = q(".chiffres"), err = q(".err"), b = q("[data-valider]"), renvoi = q("[data-renvoi]");
+    let occupe = false, pause = 0;
+    const attendre = () => { let s = 60; renvoi.disabled = true; clearInterval(pause); pause = setInterval(() => { renvoi.textContent = --s > 0 ? `Renvoyer le code (${s} s)` : "Renvoyer le code"; if (s <= 0) { clearInterval(pause); renvoi.disabled = false; } }, 1000); renvoi.textContent = "Renvoyer le code (60 s)"; };
+    const renvoyer = async msg => { try { await serveur("renvoyer", { email, p }); champ.value = ""; err.textContent = msg; if (!msg) info("Un nouveau code vient de partir."); attendre(); champ.focus(); } catch (x) { err.textContent = x.message; } };
+    const valider = async () => {
+      const code = champ.value.replace(/\D/g, ""); if (occupe) return; if (code.length !== 6) return void (err.textContent = "Le code a 6 chiffres.");
+      occupe = true; b.disabled = true; b.textContent = "Un instant"; err.textContent = "";
+      try { const r = await serveur("verifier", { email, code, p }); clearInterval(pause); session.ouvrir(r.k, profil(r, email)); ok(r); }
+      catch (x) { occupe = false; b.disabled = false; b.textContent = "Valider"; if (x.code === "expire") return renvoyer("Ce code a expiré. Un nouveau code vient de partir."); err.textContent = x.message; champ.select(); }
+    };
+    champ.addEventListener("input", () => { champ.value = champ.value.replace(/\D/g, "").slice(0, 6); err.textContent = ""; if (champ.value.length === 6) valider(); });
+    champ.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); valider(); } });
+    b.onclick = valider; renvoi.onclick = () => renvoyer(""); q("[data-autre]").onclick = () => { clearInterval(pause); hote.hidden = true; hote.innerHTML = ""; non({ retour: 1 }); };
+    attendre(); hote.scrollIntoView({ block: "center" }); champ.focus({ preventScroll: true });
+  });
+}
+/* Crée le compte, puis fait confirmer l'e-mail. Rend la clé de session. */
+async function inscrire(hote, qui, mdp, { panier = "", avant = () => {} } = {}) {
+  const p = await empreinte(qui.email, mdp);
+  try { const r = await serveur("compte", { ...qui, p, panier }); if (r.k) { session.ouvrir(r.k, qui); return r.k; } }
+  catch (x) {
+    if (x.code === "existe") { // un compte confirmé existe : on essaie ce mot de passe
+      try { const r = await serveur("connexion", { email: qui.email, p }); session.ouvrir(r.k, profil(r, qui.email)); return r.k; }
+      catch (y) { if (y.code !== "averifier") throw Object.assign(Error(ERREURS.existe), { connexion: 1 }); await serveur("renvoyer", { email: qui.email, p }); }
+    } else if (x.code !== "attente") throw x;
+    else if (+x.r.meme) await serveur("renvoyer", { email: qui.email, p }); // même mot de passe : on reprend là où il s'était arrêté
+    else { await serveur("lien", { email: qui.email }); throw Error("Un compte non confirmé existe déjà avec cet e-mail. Un lien de connexion vient de partir : ouvrez-le pour entrer et choisir votre mot de passe."); }
+  }
+  avant(); return (await demanderCode(hote, qui.email, p)).k;
+}
+/* Connexion. Si l'e-mail n'a jamais été confirmé, on passe par le code. */
+async function connecter(hote, email, mdp, avant = () => {}) {
+  const p = await empreinte(email, mdp);
+  try { const r = await serveur("connexion", { email, p }); session.ouvrir(r.k, profil(r, email)); return r.k; }
+  catch (x) { if (x.code !== "averifier") throw x; await serveur("renvoyer", { email, p }); avant(); return (await demanderCode(hote, email, p)).k; }
+}
 
 /* ---- habillage commun ---- */
 marque();

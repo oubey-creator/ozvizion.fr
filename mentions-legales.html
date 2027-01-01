@@ -21,21 +21,22 @@
 <link rel="icon" href="icone-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/bricolage.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=a223d3ad">
-<script>document.documentElement.className="js"+(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())<="2027-01-10"?" promo":"")</script>
+<link rel="stylesheet" href="style.css?v=db4eeb93">
+<script>(function(){var c="js";if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())<="2027-01-10")c+=" promo";try{if(/^[a-f0-9]{32}$/.test(localStorage.getItem("ml-cle")||""))c+=" connecte"}catch(e){}document.documentElement.className=c})();function mlNom(c){var n=String(c&&c.nom||"").trim();if(!n)return"";if(n===n.toUpperCase()||n===n.toLowerCase())n=n.toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g,function(a,b,l){return b+l.toUpperCase()});return(c.civ==="Mme"?"Mme ":"M. ")+n}function mlMoi(){var c={};try{c=JSON.parse(localStorage.getItem("ml-compte")||"{}")||{}}catch(e){}var n=mlNom(c)||"Mon espace",l=document.querySelectorAll("[data-moi]");for(var i=0;i<l.length;i++)l[i].textContent=n}</script>
 </head>
 <body class="p-legal">
 <a class="bandeau promo-seul" href="commander/" aria-label="Promo 2027, jusqu'au 10 janvier : voir les prix"><span class="defile" aria-hidden="true"><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span></span></a>
 <header class="haut"><div class="w">
   <a href="./" class="logo" aria-label="Monsieur Lead, accueil"><img src="logo.svg" width="1482" height="266" alt="Monsieur Lead"></a>
-  <nav aria-label="Menu principal"><a class="g" href="./#etapes">Comment ça marche</a><a class="g" href="questions/">Questions</a><a class="g invite" href="compte/">Créer un compte</a><a class="esp-l" href="espace/"><i>Mon&nbsp;</i>espace</a><a class="btn" href="commander/">Commander</a>
-  <details class="menu"><summary aria-label="Ouvrir le menu"><span></span></summary><div><a href="./#etapes">Comment ça marche</a><a href="questions/">Questions</a><a class="invite" href="compte/">Créer un compte</a><a href="espace/">Mon espace</a><a href="commander/">Commander</a></div></details></nav>
+  <nav aria-label="Menu principal"><a class="g" href="./#etapes">Comment ça marche</a><a class="g" href="questions/">Questions</a><a class="g invite" href="compte/">Créer un compte</a><a class="esp-l invite" href="espace/"><i>Mon&nbsp;</i>espace</a><a class="moi membre" href="espace/" title="Mon espace"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13.2" r="5.4"/><path d="M6.4 30.5c.9-6.5 5-10.2 10.6-10.2s9.7 3.7 10.6 10.2z"/></svg><span data-moi>Mon espace</span></a><a class="btn" href="commander/">Commander</a>
+  <details class="menu"><summary aria-label="Ouvrir le menu"><span></span></summary><div><a class="membre moi-l" href="espace/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13.2" r="5.4"/><path d="M6.4 30.5c.9-6.5 5-10.2 10.6-10.2s9.7 3.7 10.6 10.2z"/></svg><span data-moi>Mon espace</span></a><a href="./#etapes">Comment ça marche</a><a href="questions/">Questions</a><a class="invite" href="compte/">Créer un compte</a><a class="invite" href="espace/">Mon espace</a><a href="commander/">Commander</a></div></details></nav>
 </div></header>
+<script>mlMoi()</script>
 <main class="legal"><div class="w etroit">
   <div class="intro">
     <span class="label">Informations légales</span>
     <h1>Mentions légales et <span class="cercle">confidentialité</span></h1>
-    <p class="date">Dernière mise à jour : 31 décembre 2026</p>
+    <p class="date">Dernière mise à jour : 1er janvier 2027</p>
     <ul class="toc">
       <li><a href="#editeur">Éditeur</a></li>
       <li><a href="#hebergement">Hébergement</a></li>
@@ -88,7 +89,7 @@
   <section>
     <h2><i>6</i>Quelles données, et pourquoi</h2>
     <p><b>Votre commande.</b> Le site recueille votre nom, votre numéro de téléphone, votre e-mail, le nom et le SIRET de votre entreprise, votre lead, votre zone, votre volume, votre formule et votre date de départ. Ces informations servent à traiter votre commande, à vous contacter et à établir votre facture.</p>
-    <p><b>Votre compte.</b> Il s'ouvre avec votre e-mail et votre mot de passe, ou avec un lien personnel reçu par e-mail. Votre mot de passe ne quitte jamais votre navigateur&nbsp;: seule une empreinte, impossible à relire, est enregistrée. Votre espace affiche vos commandes et les leads qui vous sont transmis. Vos notes sur un lead restent dans votre navigateur&nbsp;; un signalement nous est envoyé.</p>
+    <p><b>Votre compte.</b> Vous confirmez votre adresse e-mail avec un code reçu par e-mail. Votre compte s'ouvre ensuite avec votre e-mail et votre mot de passe, ou avec un lien personnel reçu par e-mail. Votre mot de passe ne quitte jamais votre navigateur&nbsp;: seule une empreinte, impossible à relire, est enregistrée. Votre espace affiche vos commandes et les leads qui vous sont transmis. Vos notes sur un lead restent dans votre navigateur&nbsp;; un signalement nous est envoyé.</p>
     <p><b>Les formulaires des réseaux sociaux.</b> Si vous remplissez un formulaire proposé sur TikTok, Instagram ou Facebook, la plateforme nous transmet les informations que vous y avez saisies. Elles servent au même usage.</p>
     <p><b>Nos échanges.</b> Messages et appels sont conservés pour assurer le suivi de votre demande.</p>
     <p><b>Base légale.</b> Ces traitements reposent sur les mesures prises à votre demande avant la conclusion d'un contrat, puis sur l'exécution du contrat si nous travaillons ensemble.</p>
@@ -136,7 +137,7 @@
   <p>Monsieur Lead est une marque d'OZ Vizion.</p>
   <p class="liens"><a href="questions/">Questions</a><a href="conditions/">Conditions de commande</a><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
 </div></footer>
-<script src="commun.js?v=f9d4d914"></script>
-<script src="aide.js?v=e97b4c3b"></script>
+<script src="commun.js?v=2265afbd"></script>
+<script src="aide.js?v=c12fac7d"></script>
 </body>
 </html>

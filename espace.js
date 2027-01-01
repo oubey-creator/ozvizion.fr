@@ -32,6 +32,7 @@ function entree(msg = "") {
     <p class="mini-l"><button type="button" class="lien" id="oubli">Mot de passe oublié ?</button></p></form>
   <form class="bloc" id="f-lien" hidden novalidate><h2 style="font-size:24px">Mot de passe oublié</h2><p class="aidec">Recevez un lien de connexion par e-mail. Vous choisirez ensuite un nouveau mot de passe.</p>
     <label class="ch">E-mail<input id="l-mail" type="email" autocomplete="email"></label><small class="err" role="alert" id="l-e"></small><button class="btn">Recevoir mon lien</button></form>
+  <div class="bloc" id="co-code" hidden></div>
   <p class="autre">Pas encore de compte ? <a href="../compte/${retour ? "?retour=commander" : ""}">Créer un compte</a>. Envie de voir ? <a href="#exemple">Ouvrir l'exemple</a>.</p></div>`;
   cercles(E);
   $("oubli").onclick = () => { $("f-lien").hidden = false; $("l-mail").value = $("co-mail").value; $("l-mail").focus(); };
@@ -39,8 +40,8 @@ function entree(msg = "") {
     e.preventDefault(); const m = $("co-mail").value.trim().toLowerCase(), b = e.target.querySelector(".btn");
     if (!mailOk(m) || !$("co-mdp").value) return $("co-e").textContent = "Entrez votre e-mail et votre mot de passe.";
     b.disabled = true; b.textContent = "Un instant";
-    try { const r = await serveur("connexion", { email: m, p: await empreinte(m, $("co-mdp").value) }); session.ouvrir(r.k, { email: m, prenom: r.prenom, nom: r.nom, entreprise: r.entreprise, tel: r.tel }); if (retour) location.href = "../commander/"; else ouvre(); }
-    catch (x) { $("co-e").textContent = x.message; b.disabled = false; b.textContent = "Me connecter"; }
+    try { await connecter($("co-code"), m, $("co-mdp").value, () => { $("f-co").hidden = true; $("f-lien").hidden = true; }); if (retour) location.href = "../commander/"; else ouvre(); }
+    catch (x) { $("f-co").hidden = false; b.disabled = false; b.textContent = "Me connecter"; $("co-e").textContent = x.retour ? "" : x.message; }
   };
   $("f-lien").onsubmit = async e => { e.preventDefault(); const m = $("l-mail").value.trim().toLowerCase(); if (!mailOk(m)) return $("l-e").textContent = "Vérifiez votre e-mail."; try { await serveur("lien", { email: m }); e.target.innerHTML = "<b>Si un compte existe avec cette adresse, votre lien vient de partir.</b>"; } catch (x) { $("l-e").textContent = x.message; } };
 }
@@ -50,7 +51,7 @@ function dessine() {
   const ex = exemple(), moi = session.compte, c = vue.commandes.find(x => x.numero === choisie) || vue.commandes[0];
   const bandeau = ex || DEMO ? `<div class="exemple"><span>${ex ? "Exemple avec des personnes inventées." : "Aperçu : aucun vrai paiement, les personnes sont inventées."}</span><a href="../commander/">Commander mes leads</a></div>` : "";
   const sortie = ex ? "" : '<button type="button" class="btn l" data-sortir>Me déconnecter</button>';
-  if (!c) { E.innerHTML = `<div class="w">${bandeau}<div class="tete"><div><h1>Bonjour ${esc(moi.prenom || "")}</h1><p>Votre compte est prêt.</p></div><div class="a">${sortie}</div></div><div class="bloc payer"><div><h2>Aucune commande pour l'instant</h2><p>Choisissez votre lead, votre zone et votre volume. Vos leads s'afficheront ici.</p></div><a class="btn j" href="../commander/">Commander mes leads</a></div>${reglages()}</div>`; return; }
+  if (!c) { E.innerHTML = `<div class="w">${bandeau}<div class="tete"><div><h1>Bonjour ${esc(moi.prenom || "")}</h1><p>Votre compte est prêt.</p></div><div class="a">${sortie}</div></div><div class="bloc payer"><div><h2>Aucune commande pour l'instant</h2><p>Choisissez votre lead, votre zone et votre volume. Vos leads s'afficheront ici.</p></div><a class="btn j" href="../commander/">Commander mes leads</a></div><div class="bloc">${reglages()}</div></div>`; return; }
   choisie = c.numero; const n = c.recus, prenom = c.prenom || moi.prenom;
   const phrase = { "À payer": "Votre commande est enregistrée. La campagne part dès le paiement.", "Payée": `Paiement reçu. Je prépare votre campagne${c.depart ? ", départ le " + jour(c.depart) : ""}.`, "Lancée": "Votre campagne tourne. Vos leads s'affichent ici dès leur arrivée.", "Terminée": "Votre commande est complète.", "Annulée": "Cette commande est annulée." }[c.etat] || "";
   E.innerHTML = `<div class="w">${bandeau}
@@ -59,10 +60,13 @@ function dessine() {
   ${c.etat === "À payer" ? `<div class="bloc payer"><div><h2>${euro(c.total)} à régler</h2><p>${c.lien ? "Paiement par carte sur la page sécurisée de SumUp." : "Je prépare votre lien de paiement par carte. Vous le recevez par e-mail, et il s'affichera ici."}</p></div>${c.lien ? '<button type="button" class="btn j" data-payer>Payer par carte</button>' : ""}</div>` : ""}
   <div class="bloc">${route(c)}<div class="cpt"><div class="n">${n}<small> sur ${c.nb} leads</small></div><p>${insec(phrase)}</p></div><div class="jauge" role="img" aria-label="${n} leads reçus sur ${c.nb}"><i style="width:${Math.min(100, n / c.nb * 100)}%"></i></div></div>
   <div class="bloc"><div class="tl"><h2>Vos leads</h2>${c.etat === "Lancée" ? '<span class="vif">En direct</span>' : ""}${ex || DEMO ? "" : '<button type="button" class="btn l s" data-frais>Actualiser</button>'}</div>${c.leads.length ? c.leads.map(ligne).join("") : `<p class="vide">Vos leads s'afficheront ici dès qu'ils arrivent. Vous recevrez aussi un e-mail.</p>`}</div>
-  <div class="bloc"><dl class="det">${[["Lead", c.type], ["Zone", [c.zone, c.deps].filter(Boolean).join(" : ")], ["Volume", c.nb + " leads"], ["Prix du lead", euro(c.prix)], ["Total", euro(c.total)], ["Formule", c.rythme], ["Départ", jour(c.depart) || "Lancé"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${ex ? "" : reglages(c.email)}</div></div>`;
+  <div class="bloc"><dl class="det">${[["Lead", c.type], ["Zone", [c.zone, c.deps].filter(Boolean).join(" : ")], ["Volume", c.nb + " leads"], ["Prix du lead", euro(c.prix)], ["Total", euro(c.total)], ["Formule", c.rythme], ["Départ", jour(c.depart) || "Lancé"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>${ex ? "" : `<div class="bloc">${reglages(c.email)}</div>`}</div>`;
 }
-const reglages = (mail = "") => `<details class="reglages"><summary>Changer mon mot de passe</summary><form id="f-mdp" novalidate><label class="ch">Votre e-mail<input id="m-mail" type="email" autocomplete="username" value="${esc(session.compte.email || mail)}"></label>
-  <label class="ch">Nouveau mot de passe<span class="mdp"><input id="m-mdp" type="password" autocomplete="new-password"><button type="button" data-voir aria-label="Afficher le mot de passe">Voir</button></span><small class="aidec">8 caractères au moins.</small></label><small class="err" role="alert" id="m-e"></small><button class="btn s">Enregistrer</button></form></details>`;
+const reglages = (mail = "") => { const m = session.compte, qui = [mlNom(m) && [m.civ === "Mme" ? "Mme" : "M.", m.prenom, mlNom(m).replace(/^\S+ /, "")].filter(Boolean).join(" "), m.entreprise].filter(Boolean).join(", ");
+  return `<div class="compte" id="compte"><h2>Mon compte</h2>${qui ? `<p><b>${esc(qui)}</b></p>` : ""}<p>${esc(m.email || mail)}${m.tel ? ", " + esc(m.tel.replace(/(\d\d)(?=\d)/g, "$1 ")) : ""}</p>
+  <details class="reglages"><summary>Changer mon mot de passe</summary><form id="f-mdp" novalidate><label class="ch">Votre e-mail<input id="m-mail" type="email" autocomplete="username" value="${esc(m.email || mail)}"></label>
+  <label class="ch">Nouveau mot de passe<span class="mdp"><input id="m-mdp" type="password" autocomplete="new-password"><button type="button" data-voir aria-label="Afficher le mot de passe">Voir</button></span><small class="aidec">8 caractères au moins.</small></label><small class="err" role="alert" id="m-e"></small><button class="btn s">Enregistrer</button></form></details>
+  <p class="aidec">${insec("Mot de passe oublié ? Déconnectez-vous, puis touchez « Mot de passe oublié » : un lien arrive par e-mail. Pour changer d'adresse e-mail, répondez à l'un de mes e-mails.")}</p></div>`; };
 async function lire(premier) {
   const k = cle, no = ++lecture; lueA = Date.now();
   try {

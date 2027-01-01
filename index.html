@@ -21,16 +21,17 @@
 <link rel="icon" href="icone-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/bricolage.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=a223d3ad">
-<script>document.documentElement.className="js"+(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())<="2027-01-10"?" promo":"")</script>
+<link rel="stylesheet" href="style.css?v=db4eeb93">
+<script>(function(){var c="js";if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())<="2027-01-10")c+=" promo";try{if(/^[a-f0-9]{32}$/.test(localStorage.getItem("ml-cle")||""))c+=" connecte"}catch(e){}document.documentElement.className=c})();function mlNom(c){var n=String(c&&c.nom||"").trim();if(!n)return"";if(n===n.toUpperCase()||n===n.toLowerCase())n=n.toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g,function(a,b,l){return b+l.toUpperCase()});return(c.civ==="Mme"?"Mme ":"M. ")+n}function mlMoi(){var c={};try{c=JSON.parse(localStorage.getItem("ml-compte")||"{}")||{}}catch(e){}var n=mlNom(c)||"Mon espace",l=document.querySelectorAll("[data-moi]");for(var i=0;i<l.length;i++)l[i].textContent=n}</script>
 </head>
 <body class="p-accueil">
 <a class="bandeau promo-seul" href="commander/" aria-label="Promo 2027, jusqu'au 10 janvier : voir les prix"><span class="defile" aria-hidden="true"><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span><span><b>Promo 2027</b><i></i><span data-prix="france,1,carre"></span> le lead PAC<i></i><span data-prix="france,100,carre"></span> dès 100 leads<i></i>jusqu'au 10 janvier<i></i></span></span></a>
 <header class="haut"><div class="w">
   <a href="./" class="logo" aria-label="Monsieur Lead, accueil"><img src="logo.svg" width="1482" height="266" alt="Monsieur Lead"></a>
-  <nav aria-label="Menu principal"><a class="g" href="./#etapes">Comment ça marche</a><a class="g" href="questions/">Questions</a><a class="g invite" href="compte/">Créer un compte</a><a class="esp-l" href="espace/"><i>Mon&nbsp;</i>espace</a><a class="btn" href="commander/">Commander</a>
-  <details class="menu"><summary aria-label="Ouvrir le menu"><span></span></summary><div><a href="./#etapes">Comment ça marche</a><a href="questions/">Questions</a><a class="invite" href="compte/">Créer un compte</a><a href="espace/">Mon espace</a><a href="commander/">Commander</a></div></details></nav>
+  <nav aria-label="Menu principal"><a class="g" href="./#etapes">Comment ça marche</a><a class="g" href="questions/">Questions</a><a class="g invite" href="compte/">Créer un compte</a><a class="esp-l invite" href="espace/"><i>Mon&nbsp;</i>espace</a><a class="moi membre" href="espace/" title="Mon espace"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13.2" r="5.4"/><path d="M6.4 30.5c.9-6.5 5-10.2 10.6-10.2s9.7 3.7 10.6 10.2z"/></svg><span data-moi>Mon espace</span></a><a class="btn" href="commander/">Commander</a>
+  <details class="menu"><summary aria-label="Ouvrir le menu"><span></span></summary><div><a class="membre moi-l" href="espace/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13.2" r="5.4"/><path d="M6.4 30.5c.9-6.5 5-10.2 10.6-10.2s9.7 3.7 10.6 10.2z"/></svg><span data-moi>Mon espace</span></a><a href="./#etapes">Comment ça marche</a><a href="questions/">Questions</a><a class="invite" href="compte/">Créer un compte</a><a class="invite" href="espace/">Mon espace</a><a href="commander/">Commander</a></div></details></nav>
 </div></header>
+<script>mlMoi()</script>
 <main>
 <section class="une"><div class="volants" aria-hidden="true"><i style="--px:2%;--py:10%;--t:22px;--d:9s;--r:-0s"></i><i style="--px:47%;--py:3%;--t:34px;--d:12s;--r:-3s" data-c="€" class="promo-seul"></i><i style="--px:96%;--py:14%;--t:18px;--d:8s;--r:-2s"></i><i style="--px:43%;--py:90%;--t:30px;--d:11s;--r:-5s" data-c="%" class="promo-seul"></i><i style="--px:1%;--py:80%;--t:16px;--d:10s;--r:-1s"></i><i style="--px:97%;--py:88%;--t:26px;--d:13s;--r:-6s" data-c="€" class="promo-seul"></i></div><div class="w une-g">
   <div>
@@ -76,19 +77,25 @@
 </div></section>
 <section class="types" id="leads"><div class="w">
   <h2>Deux leads. <span class="cercle">À vous de choisir.</span></h2>
-  <div class="duo">
-    <div data-vu style="--i:0"><article class="type" data-penche>
-      <p class="n">5<small>critères</small></p><h3>Lead CARRÉ</h3><p class="acc">Qualifié et exclusif.</p>
-      <p class="px"><b data-prix="france,1,carre"></b> le lead <s data-normal="france,1,carre"></s></p>
-      <ul class="crit"><li>Propriétaire</li><li>Maison individuelle</li><li>Chauffage au gaz ou au fioul</li><li>Projet de PAC</li><li>Code postal dans votre zone</li></ul>
+  <div class="plans">
+    <div data-vu style="--i:0"><article class="plan">
+      <h3>Lead CARRÉ</h3><p class="acc">Qualifié et exclusif.</p>
+      <p class="prix"><b data-prix="france,1,carre"></b><s data-normal="france,1,carre"></s><span>le lead</span></p>
+      <p class="cond">En France entière. <span data-prix="france,100,carre"></span> dès 100 leads.</p>
       <a class="btn" href="commander/?lead=carre">Commander des leads CARRÉ</a>
+      <p class="inclus">5 critères sur chaque lead&nbsp;:</p>
+      <ul class="coche"><li>Propriétaire de son logement</li><li>Maison individuelle</li><li>Chauffage au gaz ou au fioul</li><li>Projet de pompe à chaleur</li><li>Code postal dans votre zone</li></ul>
+      <p class="inclus">Et toujours&nbsp;:</p>
+      <ul class="coche"><li>Exclusif&nbsp;: transmis à vous seul</li><li>Remplacé s'il n'est pas conforme</li><li>Suivi en direct dans votre espace</li></ul>
     </article></div>
-    <div data-vu style="--i:1"><article class="type ultra" data-penche>
-      <span class="plus">2 critères de plus</span>
-      <p class="n">7<small>critères</small></p><h3>Lead ULTRA</h3><p class="acc">Vous savez à qui vous parlez avant d'appeler.</p>
-      <p class="px"><b data-prix="france,1,ultra"></b> le lead <s data-normal="france,1,ultra"></s></p>
-      <ul class="crit"><li>Les 5 critères du lead CARRÉ</li><li>Nombre de personnes dans le foyer</li><li>Tranche de revenus du foyer</li><li>Une idée de son profil&nbsp;: bleu, jaune, violet ou rose</li></ul>
+    <div data-vu style="--i:1"><article class="plan ultra">
+      <span class="plus">7 critères</span>
+      <h3>Lead ULTRA</h3><p class="acc">Vous savez à qui vous parlez avant d'appeler.</p>
+      <p class="prix"><b data-prix="france,1,ultra"></b><s data-normal="france,1,ultra"></s><span>le lead</span></p>
+      <p class="cond">7&nbsp;€ de plus que le lead CARRÉ.</p>
       <a class="btn j" href="commander/?lead=ultra">Commander des leads ULTRA</a>
+      <p class="inclus">Tout le lead CARRÉ, plus&nbsp;:</p>
+      <ul class="coche"><li>Nombre de personnes dans le foyer</li><li>Tranche de revenus du foyer</li><li>Une idée de son profil avant d'appeler&nbsp;: bleu, jaune, violet ou rose</li></ul>
     </article></div>
   </div>
   <div class="remp" data-vu><h3>Pas conforme&nbsp;? Remplacé.</h3><p>Chaque lead part chez vous seul, jamais revendu. Doublon, faux numéro, hors zone ou hors critères&nbsp;: vous le signalez dans votre espace et il est remplacé, sans frais.</p></div>
@@ -110,8 +117,8 @@
   <p>Monsieur Lead est une marque d'OZ Vizion.</p>
   <p class="liens"><a href="questions/">Questions</a><a href="conditions/">Conditions de commande</a><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
 </div></footer>
-<script src="commun.js?v=f9d4d914"></script>
+<script src="commun.js?v=2265afbd"></script>
 <script src="accueil.js?v=c5954237"></script>
-<script src="aide.js?v=e97b4c3b"></script>
+<script src="aide.js?v=c12fac7d"></script>
 </body>
 </html>

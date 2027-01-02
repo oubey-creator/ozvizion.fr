@@ -7,14 +7,17 @@ try { if (/[?&]vrai\b/.test(location.search)) sessionStorage.setItem("vrai", "1"
 /* Ailleurs que sur ozvizion.fr : démonstration, rien n'est envoyé. */
 const DEMO = !/(^|\.)ozvizion\.fr$/.test(location.hostname) && !(() => { try { return sessionStorage.getItem("vrai"); } catch { return ""; } })();
 
-/* LES PRIX viennent de build.py. Make a la même formule (module « Numéro, clé et prix ») : changer les deux. */
-const PROMO_FIN = "2027-01-10", TARIF = {"france": {"normal": [27, 24], "promo": [23, 20]}, "h1h2": {"normal": [27, 24], "promo": [23, 20]}, "h1": {"normal": [29, 26], "promo": [25, 22]}, "h2": {"normal": [30, 27], "promo": [26, 23]}, "deps": {"normal": [39, 35]}}, ULTRA = 7, VOLUME = 100, DEPS_MIN = 10;
+/* LES PRIX viennent de build.py. Shopify a les mêmes (prix des variantes, réductions « Promo 2027 ») : changer les deux. */
+const PROMO_FIN = "2027-01-10", TARIF = {"carre": {"france": {"normal": [27, 24], "promo": [23, 20]}, "h1h2": {"normal": [27, 24], "promo": [23, 20]}, "h1": {"normal": [29, 26], "promo": [25, 22]}, "h2": {"normal": [30, 27], "promo": [26, 23]}, "deps": {"normal": [39, 35]}}, "ultra": {"france": {"normal": [40, 37], "promo": [35, 32]}, "h1h2": {"normal": [40, 37], "promo": [35, 32]}, "h1": {"normal": [42, 39], "promo": [37, 34]}, "h2": {"normal": [43, 40], "promo": [38, 35]}, "deps": {"normal": [52, 48]}}}, VOLUME = 100, DEPS_MIN = 10;
+/* La boutique Shopify : une variante par lead, par zone et par palier de volume [5 à 99, 100 et plus]. */
+const BOUTIQUE = "00fv7w-ca.myshopify.com", VARIANTES = {"carre": {"france": [60151956898127, 60151956930895], "h1h2": [60151956963663, 60151956996431], "h1": [60151957029199, 60151957061967], "h2": [60151957094735, 60151957127503], "deps": [60151957160271, 60151957193039]}, "ultra": {"france": [60151959421263, 60151959454031], "h1h2": [60151959486799, 60151959519567], "h1": [60151959552335, 60151959585103], "h2": [60151959617871, 60151959650639], "deps": [60151959683407, 60151959716175]}};
 const ZONES = { france: "France entière", h1h2: "H1 + H2", h1: "H1", h2: "H2", deps: "Mes départements" };
 const TYPES = { carre: "CARRÉ", ultra: "ULTRA" };
 const jourParis = (d = new Date()) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(d);
 const enPromo = () => jourParis() <= PROMO_FIN;
-const prixNormal = (zone, n, type) => TARIF[zone].normal[n >= VOLUME ? 1 : 0] + (type === "ultra" ? ULTRA : 0);
-const prixLead = (zone, n, type) => ((enPromo() && TARIF[zone].promo) || TARIF[zone].normal)[n >= VOLUME ? 1 : 0] + (type === "ultra" ? ULTRA : 0);
+const palier = n => n >= VOLUME ? 1 : 0, tarifDe = (zone, type) => (TARIF[type] || TARIF.carre)[zone];
+const prixNormal = (zone, n, type) => tarifDe(zone, type).normal[palier(n)];
+const prixLead = (zone, n, type) => ((enPromo() && tarifDe(zone, type).promo) || tarifDe(zone, type).normal)[palier(n)];
 /* "21, 25 et 39" -> { bons, faux } */
 function lireDeps(t) {
   const l = [...new Set((String(t).toUpperCase().match(/\d{1,3}[AB]?/g) || []).map(d => /^\d$/.test(d) ? "0" + d : d))];
@@ -80,7 +83,7 @@ const Demo = (() => {
     const plus = Math.min(4, Math.floor((Date.now() - T0) / 9000)), L = [];
     for (let i = 0; i < plus; i++) L.unshift({ ...lead(8 + i, new Date(T0 + (i + 1) * 9000).toISOString(), "ex"), statut0: "" });
     AGES.forEach((a, i) => L.push({ ...lead(i, il(a), "ex"), statut0: ST[i], remplace: i === 6 }));
-    return { commandes: [{ numero: "ML-1024", etat: "Lancée", entreprise: "Votre entreprise", prenom: "", email: "", zone: "France entière", deps: "", type: "CARRÉ", nb: 20, prix: prixLead("france", 20, "carre"), total: prixLead("france", 20, "carre") * 20, rythme: "Hebdomadaire", depart: "", lien: "", leads: L }] };
+    return { commandes: [{ numero: "ML-1024", etat: "Lancée", entreprise: "Votre entreprise", prenom: "", email: "", zone: "France entière", deps: "", type: "CARRÉ", nb: 20, prix: prixLead("france", 20, "carre"), total: prixLead("france", 20, "carre") * 20, rythme: "Une fois", depart: "", lien: "", leads: L }] };
   };
   const comptes = {}, base = {}; let n = 1024;
   const cleDe = e => [...e.toLowerCase()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(8, "0").repeat(4);
@@ -137,20 +140,6 @@ function demanderCode(hote, email, p) {
     attendre(); hote.scrollIntoView({ block: "center" }); champ.focus({ preventScroll: true });
   });
 }
-/* Crée le compte, puis fait confirmer l'e-mail. Rend la clé de session. */
-async function inscrire(hote, qui, mdp, { panier = "", avant = () => {} } = {}) {
-  const p = await empreinte(qui.email, mdp);
-  try { const r = await serveur("compte", { ...qui, p, panier }); if (r.k) { session.ouvrir(r.k, qui); return r.k; } }
-  catch (x) {
-    if (x.code === "existe") { // un compte confirmé existe : on essaie ce mot de passe
-      try { const r = await serveur("connexion", { email: qui.email, p }); session.ouvrir(r.k, profil(r, qui.email)); return r.k; }
-      catch (y) { if (y.code !== "averifier") throw Object.assign(Error(ERREURS.existe), { connexion: 1 }); await serveur("renvoyer", { email: qui.email, p }); }
-    } else if (x.code !== "attente") throw x;
-    else if (+x.r.meme) await serveur("renvoyer", { email: qui.email, p }); // même mot de passe : on reprend là où il s'était arrêté
-    else { await serveur("lien", { email: qui.email }); throw Error("Un compte non confirmé existe déjà avec cet e-mail. Un lien de connexion vient de partir : ouvrez-le pour entrer et choisir votre mot de passe."); }
-  }
-  avant(); return (await demanderCode(hote, qui.email, p)).k;
-}
 /* Connexion. Si l'e-mail n'a jamais été confirmé, on passe par le code. */
 async function connecter(hote, email, mdp, avant = () => {}) {
   const p = await empreinte(email, mdp);
@@ -164,26 +153,9 @@ function prixDom(racine = document) {
   racine.querySelectorAll("[data-prix]").forEach(e => { const [z, n, t] = e.dataset.prix.split(","); e.textContent = euro(prixLead(z, +n, t)); });
   racine.querySelectorAll("[data-normal]").forEach(e => { const [z, n, t] = e.dataset.normal.split(","), a = prixNormal(z, +n, t); e.textContent = a > prixLead(z, +n, t) ? euro(a) : ""; e.hidden = !e.textContent; });
 }
-const vus = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); vus.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .12 }) : { observe: e => e.classList.add("vu"), unobserve() {} };
-/* Le trait de feutre jaune qui entoure un mot, comme dans le logo. */
-function cercles(racine = document) {
-  racine.querySelectorAll(".cercle:not([data-ok])").forEach(e => {
-    e.dataset.ok = 1; e.insertAdjacentHTML("beforeend", '<svg aria-hidden="true"><path pathLength="1"/></svg>');
-    const s = e.lastChild, trace = () => {
-      const w = s.clientWidth || s.getBoundingClientRect().width, h = s.clientHeight || s.getBoundingClientRect().height; if (!w) return; let d = "";
-      for (let i = 0; i <= 48; i++) { const t = i / 48, a = (-162 + 396 * t) * Math.PI / 180, g = 1 + .08 * (t - .5); d += (i ? "L" : "M") + (w / 2 + (w / 2 - 6) * g * Math.cos(a)).toFixed(1) + " " + (h / 2 + (h / 2 - 5) * (g + .08 * (t - .5)) * Math.sin(a)).toFixed(1); }
-      s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.firstChild.setAttribute("d", d);
-    };
-    trace(); if (window.ResizeObserver) new ResizeObserver(trace).observe(e); vus.observe(e);
-  });
-}
 function compteur(el, vers, fmt = euro) {
   const de = +el.dataset.v || 0; el.dataset.v = vers; if (de === vers || calme) return void (el.textContent = fmt(vers));
   const t0 = performance.now(); (function pas(t) { const k = Math.min(1, (t - t0) / 340), e = 1 - (1 - k) ** 3; el.textContent = fmt(Math.round(de + (vers - de) * e)); if (k < 1 && +el.dataset.v === vers) requestAnimationFrame(pas); })(t0);
 }
-prixDom(); cercles(); document.querySelectorAll("[data-vu],mark").forEach(e => vus.observe(e));
-if (matchMedia("(hover:hover)").matches && !calme) document.querySelectorAll("[data-penche]").forEach(e => {
-  e.addEventListener("pointermove", ev => { const r = e.getBoundingClientRect(); e.style.setProperty("--ry", ((ev.clientX - r.left) / r.width - .5) * 9 + "deg"); e.style.setProperty("--rx", (.5 - (ev.clientY - r.top) / r.height) * 9 + "deg"); });
-  e.addEventListener("pointerleave", () => { e.style.setProperty("--rx", "0deg"); e.style.setProperty("--ry", "0deg"); });
-});
-document.addEventListener("click", e => { const m = document.querySelector(".menu[open]"); if (m && !m.contains(e.target)) m.open = false; if (e.target.closest("[data-voir]")) { const b = e.target.closest("[data-voir]"), i = b.previousElementSibling, v = i.type === "password"; i.type = v ? "text" : "password"; b.textContent = v ? "Cacher" : "Voir"; } });
+prixDom();
+document.addEventListener("click", e => { const b = e.target.closest("[data-voir]"); if (b) { const i = b.previousElementSibling, v = i.type === "password"; i.type = v ? "text" : "password"; b.textContent = v ? "Cacher" : "Voir"; } });

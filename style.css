@@ -92,7 +92,7 @@ mark{background:var(--y);color:var(--ink);padding:0 .16em .04em;margin:0 -.16em;
 @keyframes pop{0%{transform:scale(.9);opacity:0}}
 
 /* la boutique */
-.boutique{background:var(--soft);scroll-margin-top:72px}
+.boutique{background:var(--soft);scroll-margin-top:-21px;padding-top:clamp(40px,5vw,64px)}
 .b-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:26px}.b-tete p{color:var(--txt);font-weight:600;font-size:18px}
 .b-g{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:22px;align-items:start}
 .b-choix{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.8vw,34px)}

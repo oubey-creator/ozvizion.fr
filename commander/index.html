@@ -1,2 +1,65 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Commander mes leads</title><meta name="robots" content="noindex"><link rel="canonical" href="https://ozvizion.fr/"><script>location.replace("../"+location.search+"#commande")</script><meta http-equiv="refresh" content="0;url=../#commande"></head><body><p><a href="../#commande">Commander mes leads</a></p></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre commande, Monsieur Lead</title>
+<meta name="description" content="Vos informations, puis le paiement par Apple Pay ou par carte.">
+<meta name="theme-color" content="#141414">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://ozvizion.fr/commander/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Monsieur Lead">
+<meta property="og:title" content="Monsieur Lead : votre pack de leads PAC">
+<meta property="og:description" content="Des propriétaires qui veulent une pompe à chaleur et qui ont demandé à être rappelés. Transmis à vous seul.">
+<meta property="og:url" content="https://ozvizion.fr/">
+<meta property="og:image" content="https://ozvizion.fr/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icone-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/bricolage.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=7ea3eb62">
+<script>(function(){var c="js";if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())<="2027-01-10")c+=" promo";try{if(/^[a-f0-9]{32}$/.test(localStorage.getItem("ml-cle")||""))c+=" connecte"}catch(e){}document.documentElement.className=c})();function mlNom(c){var n=String(c&&c.nom||"").trim();if(!n)return"";if(n===n.toUpperCase()||n===n.toLowerCase())n=n.toLowerCase().replace(/(^|[\s'-])([a-zà-ÿ])/g,function(a,b,l){return b+l.toUpperCase()});return(c.civ==="Mme"?"Mme ":"M. ")+n}function mlMoi(){var c={};try{c=JSON.parse(localStorage.getItem("ml-compte")||"{}")||{}}catch(e){}var n=mlNom(c)||"Mon espace",l=document.querySelectorAll("[data-moi]");for(var i=0;i<l.length;i++)l[i].textContent=n}</script>
+</head>
+<body class="p-commander">
+
+<header class="haut"><div class="barre-h">
+  <a href="../" class="logo" aria-label="Monsieur Lead, accueil"><img src="../logo.svg" width="1482" height="266" alt="Monsieur Lead"></a>
+  <nav aria-label="Menu principal"><span class="gros" style="display:contents"><a class="gros" href="../#comment">En savoir plus</a><a class="gros" href="../#commande">Les packs</a><a class="gros" href="../#avis">Avis</a><a class="gros" href="../questions/">Questions</a></span><a class="moi" href="../espace/" aria-label="Mon espace"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13.2" r="5.4"/><path d="M6.4 30.5c.9-6.5 5-10.2 10.6-10.2s9.7 3.7 10.6 10.2z"/></svg><span data-moi>Mon espace</span></a><a class="btn j s" href="../#commande">Commander</a>
+  <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="../#comment">En savoir plus</a><a href="../#commande">Les packs</a><a href="../#avis">Avis</a><a href="../questions/">Questions</a></div></details></nav>
+</div></header>
+<script>mlMoi()</script>
+<main class="paie"><div class="plis" aria-hidden="true"><i></i><i></i><i></i></div><div class="w">
+<ol class="fleche-f" aria-label="Les étapes"><li class="fait"><i>1</i><span>Votre pack</span></li><li class="ici"><i>2</i><span>Vos informations</span></li><li><i>3</i><span>Paiement</span></li><li><i>4</i><span>Votre espace</span></li></ol>
+<h1>Passer la commande</h1>
+<form id="p" class="paie-g" novalidate>
+  <div>
+    <div class="pbloc"><h2>Vos informations</h2><div class="grille">
+      <div class="civs l" role="radiogroup" aria-label="Civilité"><label><input type="radio" name="civ" value="M." checked>Monsieur</label><label><input type="radio" name="civ" value="Mme">Madame</label></div>
+      <label class="ch ">Prénom<input id="prenom" autocomplete="given-name" maxlength="60"><small class="err" id="prenom-e" role="alert"></small></label><label class="ch ">Nom<input id="nom" autocomplete="family-name" maxlength="60"><small class="err" id="nom-e" role="alert"></small></label>
+      <label class="ch ">Entreprise<input id="entreprise" autocomplete="organization" maxlength="90"><small class="err" id="entreprise-e" role="alert"></small></label><label class="ch ">SIRET<input id="siret" inputmode="numeric" maxlength="20" placeholder="14 chiffres"><small class="err" id="siret-e" role="alert"></small></label>
+      <label class="ch ">E-mail<input id="email" type="email" autocomplete="email" maxlength="90"><small class=aidec>Votre espace s'ouvre avec cette adresse.</small><small class="err" id="email-e" role="alert"></small></label><label class="ch ">Téléphone<input id="tel" type="tel" autocomplete="tel" maxlength="20"><small class="err" id="tel-e" role="alert"></small></label>
+    </div></div>
+    <div class="pbloc ensuite"><h2>Après votre paiement</h2><ol><li><img src="../o-message.webp" width="84" height="84" alt="" loading="lazy" decoding="async">Votre espace s'ouvre<small>L'e-mail part tout de suite. Vous créez votre mot de passe ou vous activez Face&nbsp;ID.</small></li><li><img src="../o-megaphone.webp" width="84" height="84" alt="" loading="lazy" decoding="async">Je lance la campagne<small>Pour vous seul, sur votre zone.</small></li><li><img src="../o-coche.webp" width="84" height="84" alt="" loading="lazy" decoding="async">Vos leads arrivent<small>Les premiers au plus tôt 48&nbsp;h après le paiement.</small></li></ol></div>
+  </div>
+  <aside class="pbloc recap"><h2>Votre commande</h2><div id="r"></div>
+    <button class="btn j" id="payer">Payer</button><small class="err" id="p-e" role="alert"></small><div class="ferme" id="ferme" hidden><b>Le paiement ouvre très bientôt.</b>Votre pack et vos informations sont gardés sur cet appareil. Revenez ici pour payer en un clic.</div>
+    <div class="moyens" aria-label="Moyens de paiement"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.03-2.85 2.33-4.22 2.43-4.28-1.33-1.94-3.39-2.2-4.12-2.23-1.75-.18-3.42 1.03-4.31 1.03-.89 0-2.26-1-3.72-.98-1.91.03-3.68 1.11-4.66 2.82-1.99 3.45-.51 8.55 1.43 11.35.95 1.37 2.08 2.9 3.56 2.85 1.43-.06 1.97-.92 3.7-.92 1.72 0 2.21.92 3.72.89 1.54-.03 2.51-1.39 3.45-2.77 1.09-1.59 1.54-3.13 1.56-3.21-.03-.01-2.99-1.15-3.02-4.55M14.21 4.18c.78-.95 1.31-2.27 1.17-3.58-1.13.05-2.5.75-3.31 1.7-.72.84-1.36 2.18-1.19 3.47 1.26.1 2.55-.64 3.33-1.59"/></svg>Pay</span><span>Carte bancaire</span></div>
+    <ul class="rassure"><li><img src="../o-cadenas.webp" width="36" height="36" alt="" loading="lazy" decoding="async">Paiement sécurisé par Shopify</li><li><img src="../o-bouclier.webp" width="36" height="36" alt="" loading="lazy" decoding="async">Un lead non conforme est remplacé</li><li><img src="../o-piece.webp" width="36" height="36" alt="" loading="lazy" decoding="async">Vous recevez une facture</li></ul>
+    <p class="cgv">En payant, vous commandez pour votre entreprise et vous acceptez les <a href="../conditions/">conditions de commande</a>.</p>
+  </aside>
+</form></div></main>
+<footer class="bas"><div class="w">
+  <img src="../logo-blanc.svg" width="1482" height="266" alt="Monsieur Lead" loading="lazy">
+  <p>Monsieur Lead est une marque d'OZ Vizion.</p>
+  <p class="liens"><a href="../questions/">Questions</a><a href="../conditions/">Conditions de commande</a><a href="../mentions-legales.html">Mentions légales et confidentialité</a><a href="https://www.tiktok.com/@monsieurlead" rel="noopener">TikTok</a></p>
+</div></footer>
+<script src="../commun.js?v=d05a9078"></script>
+<script src="../paiement.js?v=a3b49efd"></script>
+<script src="../aide.js?v=cad746f9"></script>
+</body>
+</html>
